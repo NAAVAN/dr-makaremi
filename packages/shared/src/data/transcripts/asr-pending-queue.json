@@ -1,1929 +1,3799 @@
 {
-  "generatedAt": "2026-11-24T16:25:38.194Z",
-  "pendingCount": 159,
-  "totalDurationHours": 36.72,
+  "generatedAt": "2026-12-02T19:09:17.261Z",
+  "pendingCount": 316,
+  "totalDurationHours": 156.35,
   "items": [
     {
-      "youtubeVideoId": "IT_QTphpPtk",
-      "slug": "video-6597",
+      "youtubeVideoId": "sbFIU6Ggdv4",
+      "slug": "nahideh-anzalichi-association-culture-sbfiu6ggdv4",
       "allSlugs": [
-        "video-6597"
+        "nahideh-anzalichi-association-culture-sbfiu6ggdv4"
       ],
       "sourceLang": "fa",
-      "durationSec": 217,
-      "titleFa": "دکتر حسن مکارمی: شاخص‌های مردم با شاخص‌های دولت جمهوری اسلامی و رهبری فرق می‌کند:",
-      "seriesSlug": "general",
-      "pillar": "psychoanalysis"
+      "durationSec": 16,
+      "titleFa": "Nahideh Anzalichi - Association Culture Libre - 23 fév. 2012",
+      "seriesSlug": "negah-be-jameeh",
+      "pillar": "cultural_strategy"
     },
     {
-      "youtubeVideoId": "jqM2AdFBNng",
-      "slug": "negahkhodkoshi",
+      "youtubeVideoId": "65rliQsgKKE",
+      "slug": "vid00008-mp4-65rliqsgkke",
       "allSlugs": [
-        "negahkhodkoshi"
+        "vid00008-mp4-65rliqsgkke"
       ],
       "sourceLang": "fa",
-      "durationSec": 491,
-      "titleFa": "نگاهی دیگر بر خودکشی : دکتر حسن مکارمی قسمت اول نوامبر ۲۰۱۹",
-      "seriesSlug": "general",
-      "pillar": "psychoanalysis"
+      "durationSec": 16,
+      "titleFa": "VID00008.MP4",
+      "seriesSlug": "khat-naghashi",
+      "pillar": "art_calligraphy"
     },
     {
-      "youtubeVideoId": "taIhTnGSFrU",
-      "slug": "video-6598",
+      "youtubeVideoId": "3ngWdg8S5JA",
+      "slug": "khat-naghashi-3ngwdg8s5ja",
       "allSlugs": [
-        "video-6598"
+        "khat-naghashi-3ngwdg8s5ja"
       ],
       "sourceLang": "fa",
-      "durationSec": 578,
-      "titleFa": "تاکید دکتر حسن مکارمی آموزش مردم در جهت رشد اندیشی و تبدیل به جامعه مدنی شدن",
+      "durationSec": 21,
+      "titleFa": "این باغ را هوا تویی",
+      "seriesSlug": "khat-naghashi",
+      "pillar": "art_calligraphy"
+    },
+    {
+      "youtubeVideoId": "Qhuti6ju7Uk",
+      "slug": "my-sky-qhuti6ju7uk",
+      "allSlugs": [
+        "my-sky-qhuti6ju7uk"
+      ],
+      "sourceLang": "fa",
+      "durationSec": 31,
+      "titleFa": "My sky",
       "seriesSlug": "general",
       "pillar": "cultural_strategy"
     },
     {
-      "youtubeVideoId": "HZ-h5xbGSvo",
-      "slug": "video-6651",
+      "youtubeVideoId": "0jq4Dg0tGEc",
+      "slug": "video-ts-0jq4dg0tgec",
       "allSlugs": [
-        "video-6651"
+        "video-ts-0jq4dg0tgec"
       ],
       "sourceLang": "fa",
-      "durationSec": 585,
-      "titleFa": "داستان مرگ در رختخواب دیگری ; نویسنده : مرضیه ابراهیمی",
-      "seriesSlug": "general",
+      "durationSec": 31,
+      "titleFa": "VIDEO TS",
+      "seriesSlug": "ravankavi-karbordi",
       "pillar": "psychoanalysis"
     },
     {
-      "youtubeVideoId": "uoD86xqHZeQ",
-      "slug": "chaharmin-rvanpajouhan-kyhan-video-fa",
+      "youtubeVideoId": "WjlnbGt0030",
+      "slug": "khat-naghashi-wjlnbgt0030",
       "allSlugs": [
-        "chaharmin-rvanpajouhan-kyhan-video-fa"
+        "khat-naghashi-wjlnbgt0030"
       ],
       "sourceLang": "fa",
-      "durationSec": 946,
-      "titleFa": "همایش روان‌پژوهان ایرانی در لندن: حرفه‌ای‌های غیرتجاری در برابر غیرحرفه‌ای‌های تجاری",
+      "durationSec": 40,
+      "titleFa": "از سری نامه سیاهی, تابلو ۳ : نامه سیاهی",
+      "seriesSlug": "khat-naghashi",
+      "pillar": "art_calligraphy"
+    },
+    {
+      "youtubeVideoId": "Pfy0cDUnwZA",
+      "slug": "nahideh-anzalichi-association-culture-pfy0cdunwza",
+      "allSlugs": [
+        "nahideh-anzalichi-association-culture-pfy0cdunwza"
+      ],
+      "sourceLang": "fa",
+      "durationSec": 40,
+      "titleFa": "Nahideh Anzalichi - Association Culture Libre - 23 fév. 2012 - Dr. Saberan",
+      "seriesSlug": "negah-be-jameeh",
+      "pillar": "cultural_strategy"
+    },
+    {
+      "youtubeVideoId": "obLekpUbGgw",
+      "slug": "tableau-3-serie-registre-des-actions-oblekpubggw",
+      "allSlugs": [
+        "tableau-3-serie-registre-des-actions-oblekpubggw"
+      ],
+      "sourceLang": "fa",
+      "durationSec": 44,
+      "titleFa": "tableau 3, série Registre des actions",
+      "seriesSlug": "khat-naghashi",
+      "pillar": "art_calligraphy"
+    },
+    {
+      "youtubeVideoId": "5qmTNxzpdJw",
+      "slug": "khat-naghashi-5qmtnxzpdjw",
+      "allSlugs": [
+        "khat-naghashi-5qmtnxzpdjw"
+      ],
+      "sourceLang": "fa",
+      "durationSec": 50,
+      "titleFa": "از سری نامه سیاهی, تابلو ۲",
+      "seriesSlug": "khat-naghashi",
+      "pillar": "art_calligraphy"
+    },
+    {
+      "youtubeVideoId": "2DJhylGLG-s",
+      "slug": "nahideh-anzalichi-association-culture-2djhylglgs",
+      "allSlugs": [
+        "nahideh-anzalichi-association-culture-2djhylglgs"
+      ],
+      "sourceLang": "fa",
+      "durationSec": 52,
+      "titleFa": "Nahideh Anzalichi - Association Culture Libre - le 18 mai 2017 - No. 6",
+      "seriesSlug": "negah-be-jameeh",
+      "pillar": "cultural_strategy"
+    },
+    {
+      "youtubeVideoId": "KkngfYGzEKk",
+      "slug": "nahideh-anzalichi-association-culture-kkngfygzekk",
+      "allSlugs": [
+        "nahideh-anzalichi-association-culture-kkngfygzekk"
+      ],
+      "sourceLang": "fa",
+      "durationSec": 54,
+      "titleFa": "Nahideh Anzalichi - Association Culture Libre - 23 fév. 2012",
+      "seriesSlug": "negah-be-jameeh",
+      "pillar": "cultural_strategy"
+    },
+    {
+      "youtubeVideoId": "ArAiVgdAoUk",
+      "slug": "mihman-irani-hassan-makaremi-araivgdaouk",
+      "allSlugs": [
+        "mihman-irani-hassan-makaremi-araivgdaouk"
+      ],
+      "sourceLang": "fa",
+      "durationSec": 60,
+      "titleFa": "Mihman Irani Hassan Makaremi حسن مکارمی میهمان ایرانی",
+      "seriesSlug": "sedaye-sokhan-eshgh-hafez",
+      "pillar": "art_calligraphy"
+    },
+    {
+      "youtubeVideoId": "2kbS4AwTnVs",
+      "slug": "video-1490053514-2kbs4awtnvs",
+      "allSlugs": [
+        "video-1490053514-2kbs4awtnvs"
+      ],
+      "sourceLang": "fa",
+      "durationSec": 60,
+      "titleFa": "video 1490053514",
+      "seriesSlug": "sedaye-sokhan-eshgh-hafez",
+      "pillar": "art_calligraphy"
+    },
+    {
+      "youtubeVideoId": "rrwkRQS1LRk",
+      "slug": "tableau-2-serie-registre-des-actions-rrwkrqs1lrk",
+      "allSlugs": [
+        "tableau-2-serie-registre-des-actions-rrwkrqs1lrk"
+      ],
+      "sourceLang": "fa",
+      "durationSec": 61,
+      "titleFa": "tableau 2 , série Registre des actions",
+      "seriesSlug": "khat-naghashi",
+      "pillar": "art_calligraphy"
+    },
+    {
+      "youtubeVideoId": "10NoRdvf9VA",
+      "slug": "exposition-hassan-makaremi-mairie-d-or-10nordvf9va",
+      "allSlugs": [
+        "exposition-hassan-makaremi-mairie-d-or-10nordvf9va"
+      ],
+      "sourceLang": "en",
+      "durationSec": 67,
+      "titleFa": "Exposition Hassan Makaremi Mairie d'Orsay 3",
+      "seriesSlug": "khat-naghashi",
+      "pillar": "art_calligraphy"
+    },
+    {
+      "youtubeVideoId": "BBa5iVbHcZY",
+      "slug": "khat-naghashi-bba5ivbhczy",
+      "allSlugs": [
+        "khat-naghashi-bba5ivbhczy"
+      ],
+      "sourceLang": "fa",
+      "durationSec": 68,
+      "titleFa": "از سری نامه سیاهی, تابلو ۱",
+      "seriesSlug": "khat-naghashi",
+      "pillar": "art_calligraphy"
+    },
+    {
+      "youtubeVideoId": "5l9rU-wVl80",
+      "slug": "exposition-hassan-makaremi-mairie-d-or-5l9ruwvl80",
+      "allSlugs": [
+        "exposition-hassan-makaremi-mairie-d-or-5l9ruwvl80"
+      ],
+      "sourceLang": "en",
+      "durationSec": 70,
+      "titleFa": "Exposition Hassan Makaremi Mairie d'Orsay 1",
+      "seriesSlug": "khat-naghashi",
+      "pillar": "art_calligraphy"
+    },
+    {
+      "youtubeVideoId": "mJd5_a1vkkc",
+      "slug": "khat-naghashi-mjd5a1vkkc",
+      "allSlugs": [
+        "khat-naghashi-mjd5a1vkkc"
+      ],
+      "sourceLang": "fa",
+      "durationSec": 72,
+      "titleFa": "از سری نامه سیاهی, تابلو ۴",
+      "seriesSlug": "khat-naghashi",
+      "pillar": "art_calligraphy"
+    },
+    {
+      "youtubeVideoId": "v-P7BtRs9hY",
+      "slug": "tableau-1-serie-registre-des-actions-vp7btrs9hy",
+      "allSlugs": [
+        "tableau-1-serie-registre-des-actions-vp7btrs9hy"
+      ],
+      "sourceLang": "fa",
+      "durationSec": 76,
+      "titleFa": "tableau 1 , série: Registre des actions",
+      "seriesSlug": "khat-naghashi",
+      "pillar": "art_calligraphy"
+    },
+    {
+      "youtubeVideoId": "cn55oStfnRc",
+      "slug": "nahideh-anzalichi-29-juillet-2010-asso-cn55ostfnrc",
+      "allSlugs": [
+        "nahideh-anzalichi-29-juillet-2010-asso-cn55ostfnrc"
+      ],
+      "sourceLang": "fa",
+      "durationSec": 76,
+      "titleFa": "Nahideh Anzalichi - 29 juillet 2010 Association Culture Libre M Makaremi 017",
+      "seriesSlug": "negah-be-jameeh",
+      "pillar": "cultural_strategy"
+    },
+    {
+      "youtubeVideoId": "It0b0I2ZfUg",
+      "slug": "nahideh-anzalichi-association-culture-it0b0i2zfug",
+      "allSlugs": [
+        "nahideh-anzalichi-association-culture-it0b0i2zfug"
+      ],
+      "sourceLang": "fa",
+      "durationSec": 83,
+      "titleFa": "Nahideh Anzalichi - Association Culture Libre - 23 fév. 2012",
+      "seriesSlug": "negah-be-jameeh",
+      "pillar": "cultural_strategy"
+    },
+    {
+      "youtubeVideoId": "s6zVr7xOErs",
+      "slug": "tableau-4-serie-n-inscris-pas-a-regist-s6zvr7xoers",
+      "allSlugs": [
+        "tableau-4-serie-n-inscris-pas-a-regist-s6zvr7xoers"
+      ],
+      "sourceLang": "fa",
+      "durationSec": 86,
+      "titleFa": "tableau 4, série \"N'inscris pas a Registre des actions",
+      "seriesSlug": "khat-naghashi",
+      "pillar": "art_calligraphy"
+    },
+    {
+      "youtubeVideoId": "tiqF4dPD_TQ",
+      "slug": "all-human-beings-tiqf4dpdtq",
+      "allSlugs": [
+        "all-human-beings-tiqf4dpdtq"
+      ],
+      "sourceLang": "fa",
+      "durationSec": 90,
+      "titleFa": "All human beings",
+      "seriesSlug": "human-rights-speeches",
+      "pillar": "human_rights_dadkhahi"
+    },
+    {
+      "youtubeVideoId": "HVgdA6o4TeQ",
+      "slug": "hafez-par-hafez-hvgda6o4teq",
+      "allSlugs": [
+        "hafez-par-hafez-hvgda6o4teq"
+      ],
+      "sourceLang": "fa",
+      "durationSec": 106,
+      "titleFa": "Hafez par Hafez",
+      "seriesSlug": "sedaye-sokhan-eshgh-hafez",
+      "pillar": "art_calligraphy"
+    },
+    {
+      "youtubeVideoId": "K_SVpSdncfU",
+      "slug": "nahideh-anzalichi-association-culture-ksvpsdncfu",
+      "allSlugs": [
+        "nahideh-anzalichi-association-culture-ksvpsdncfu"
+      ],
+      "sourceLang": "fa",
+      "durationSec": 107,
+      "titleFa": "Nahideh Anzalichi - Association Culture Libre - 23 fév. 2012 - M. Makaremi",
+      "seriesSlug": "negah-be-jameeh",
+      "pillar": "cultural_strategy"
+    },
+    {
+      "youtubeVideoId": "Xf5jaOFsmwU",
+      "slug": "white-paradis-of-alpes-xf5jaofsmwu",
+      "allSlugs": [
+        "white-paradis-of-alpes-xf5jaofsmwu"
+      ],
+      "sourceLang": "fa",
+      "durationSec": 111,
+      "titleFa": "White paradis of alpes",
       "seriesSlug": "general",
+      "pillar": "cultural_strategy"
+    },
+    {
+      "youtubeVideoId": "LQBOZXWu7Ns",
+      "slug": "piano-a-quatre-mains-pendant-la-soiree-lqbozxwu7ns",
+      "allSlugs": [
+        "piano-a-quatre-mains-pendant-la-soiree-lqbozxwu7ns"
+      ],
+      "sourceLang": "fa",
+      "durationSec": 120,
+      "titleFa": "Piano a quatre mains pendant la soiree Hafez par Hafez",
+      "seriesSlug": "sedaye-sokhan-eshgh-hafez",
+      "pillar": "art_calligraphy"
+    },
+    {
+      "youtubeVideoId": "XdcMToxCkDY",
+      "slug": "exposition-hassan-makaremi-mairie-orsa-xdcmtoxckdy",
+      "allSlugs": [
+        "exposition-hassan-makaremi-mairie-orsa-xdcmtoxckdy"
+      ],
+      "sourceLang": "en",
+      "durationSec": 126,
+      "titleFa": "Exposition Hassan Makaremi Mairie Orsay 4",
+      "seriesSlug": "khat-naghashi",
+      "pillar": "art_calligraphy"
+    },
+    {
+      "youtubeVideoId": "txQWr2WHPD4",
+      "slug": "drunk-by-carpette-txqwr2whpd4",
+      "allSlugs": [
+        "drunk-by-carpette-txqwr2whpd4"
+      ],
+      "sourceLang": "fa",
+      "durationSec": 128,
+      "titleFa": "Drunk by carpette وقتی برای مستی قالی",
+      "seriesSlug": "sedaye-sokhan-eshgh-hafez",
+      "pillar": "art_calligraphy"
+    },
+    {
+      "youtubeVideoId": "oskr8zyEQrw",
+      "slug": "nahideh-anzalichi-association-culture-oskr8zyeqrw",
+      "allSlugs": [
+        "nahideh-anzalichi-association-culture-oskr8zyeqrw"
+      ],
+      "sourceLang": "fa",
+      "durationSec": 136,
+      "titleFa": "Nahideh Anzalichi - Association Culture Libre -M Makaremi 019",
+      "seriesSlug": "negah-be-jameeh",
+      "pillar": "cultural_strategy"
+    },
+    {
+      "youtubeVideoId": "ysXIt6Q1Pa0",
+      "slug": "seyedmeysam-aghaseyedhosseini-ysxit6q1pa0",
+      "allSlugs": [
+        "seyedmeysam-aghaseyedhosseini-ysxit6q1pa0"
+      ],
+      "sourceLang": "fa",
+      "durationSec": 138,
+      "titleFa": "سیدمیثم آقاسیدحسینی، seyedmeysam aghaseyedhosseini",
+      "seriesSlug": "khat-naghashi",
+      "pillar": "art_calligraphy"
+    },
+    {
+      "youtubeVideoId": "kIk7J3d0bSY",
+      "slug": "the-iec-comes-to-veliky-novgorod-kik7j3d0bsy",
+      "allSlugs": [
+        "the-iec-comes-to-veliky-novgorod-kik7j3d0bsy"
+      ],
+      "sourceLang": "fa",
+      "durationSec": 140,
+      "titleFa": "В В. Новгороде побывала Международная выставка каллиграфии|The IEC comes to Veliky Novgorod",
+      "seriesSlug": "khat-naghashi",
+      "pillar": "art_calligraphy"
+    },
+    {
+      "youtubeVideoId": "9-Pi333W8_Q",
+      "slug": "iran-fm-zarif-met-with-protests-as-he-9pi333w8q",
+      "allSlugs": [
+        "iran-fm-zarif-met-with-protests-as-he-9pi333w8q"
+      ],
+      "sourceLang": "fa",
+      "durationSec": 145,
+      "titleFa": "Iran FM Zarif met with protests as he arrives to meet EU officials",
+      "seriesSlug": "negah-be-jameeh",
+      "pillar": "cultural_strategy"
+    },
+    {
+      "youtubeVideoId": "VEwcY6uY3Qo",
+      "slug": "nahideh-anzalichi-association-culture-vewcy6uy3qo",
+      "allSlugs": [
+        "nahideh-anzalichi-association-culture-vewcy6uy3qo"
+      ],
+      "sourceLang": "fa",
+      "durationSec": 147,
+      "titleFa": "Nahideh Anzalichi - Association Culture Libre - le 18 mai 2017 - No. 7",
+      "seriesSlug": "negah-be-jameeh",
+      "pillar": "cultural_strategy"
+    },
+    {
+      "youtubeVideoId": "k5NlJZDeHSs",
+      "slug": "nahideh-anzalichi-association-culture-k5nljzdehss",
+      "allSlugs": [
+        "nahideh-anzalichi-association-culture-k5nljzdehss"
+      ],
+      "sourceLang": "fa",
+      "durationSec": 171,
+      "titleFa": "Nahideh Anzalichi - Association Culture Libre - M Makaremi 004",
+      "seriesSlug": "negah-be-jameeh",
+      "pillar": "cultural_strategy"
+    },
+    {
+      "youtubeVideoId": "38SewJ9qv1c",
+      "slug": "nahideh-anzalichi-association-culture-38sewj9qv1c",
+      "allSlugs": [
+        "nahideh-anzalichi-association-culture-38sewj9qv1c"
+      ],
+      "sourceLang": "fa",
+      "durationSec": 172,
+      "titleFa": "Nahideh Anzalichi - Association Culture Libre - M Makaremi 014",
+      "seriesSlug": "negah-be-jameeh",
+      "pillar": "cultural_strategy"
+    },
+    {
+      "youtubeVideoId": "gLctiGZ7VZk",
+      "slug": "negah-jameeh-glctigz7vzk",
+      "allSlugs": [
+        "negah-jameeh-glctigz7vzk"
+      ],
+      "sourceLang": "fa",
+      "durationSec": 204,
+      "titleFa": "مصاحبه در مورد جلیقه زرد ها حسن مکارمی",
+      "seriesSlug": "negah-be-jameeh",
+      "pillar": "cultural_strategy"
+    },
+    {
+      "youtubeVideoId": "uKS_MFcD55E",
+      "slug": "nahideh-anzalichi-association-culture-uksmfcd55e",
+      "allSlugs": [
+        "nahideh-anzalichi-association-culture-uksmfcd55e"
+      ],
+      "sourceLang": "fa",
+      "durationSec": 218,
+      "titleFa": "Nahideh Anzalichi - Association Culture Libre - 23 fév. 2012 -Mme Homa Barazandeh",
+      "seriesSlug": "negah-be-jameeh",
+      "pillar": "cultural_strategy"
+    },
+    {
+      "youtubeVideoId": "FK8ry4NWZW0",
+      "slug": "semana-del-cine-irani-del-9-al-16-de-a-fk8ry4nwzw0",
+      "allSlugs": [
+        "semana-del-cine-irani-del-9-al-16-de-a-fk8ry4nwzw0"
+      ],
+      "sourceLang": "fa",
+      "durationSec": 219,
+      "titleFa": "Semana del Cine Iraní del 9 al 16 de abril 2012 : el pintor calígrafo Hassan Makaremi",
+      "seriesSlug": "khat-naghashi",
+      "pillar": "art_calligraphy"
+    },
+    {
+      "youtubeVideoId": "sruyMymoru8",
+      "slug": "exposition-hassan-makaremi-mairie-d-or-sruymymoru8",
+      "allSlugs": [
+        "exposition-hassan-makaremi-mairie-d-or-sruymymoru8"
+      ],
+      "sourceLang": "en",
+      "durationSec": 223,
+      "titleFa": "Exposition Hassan Makaremi Mairie d'Orsay 2",
+      "seriesSlug": "khat-naghashi",
+      "pillar": "art_calligraphy"
+    },
+    {
+      "youtubeVideoId": "E_xeZRvMAHw",
+      "slug": "some-minutes-with-damavand-the-nice-da-exezrvmahw",
+      "allSlugs": [
+        "some-minutes-with-damavand-the-nice-da-exezrvmahw"
+      ],
+      "sourceLang": "fa",
+      "durationSec": 226,
+      "titleFa": "Some minutes with DAMAVAND the nice Damavand",
+      "seriesSlug": "general",
+      "pillar": "cultural_strategy"
+    },
+    {
+      "youtubeVideoId": "QfPy5-UPbOw",
+      "slug": "mina-rad-present-michael-barry-parle-d-qfpy5upbow",
+      "allSlugs": [
+        "mina-rad-present-michael-barry-parle-d-qfpy5upbow"
+      ],
+      "sourceLang": "fa",
+      "durationSec": 228,
+      "titleFa": "mina rad présent: Michael Barry parle de Hassan Makaremi",
+      "seriesSlug": "khat-naghashi",
+      "pillar": "art_calligraphy"
+    },
+    {
+      "youtubeVideoId": "MHkx1HZ6iVg",
+      "slug": "nahideh-anzalichi-association-culture-mhkx1hz6ivg",
+      "allSlugs": [
+        "nahideh-anzalichi-association-culture-mhkx1hz6ivg"
+      ],
+      "sourceLang": "fa",
+      "durationSec": 231,
+      "titleFa": "Nahideh Anzalichi - Association Culture Libre - le 18 mai 2017 - No. 5",
+      "seriesSlug": "negah-be-jameeh",
+      "pillar": "cultural_strategy"
+    },
+    {
+      "youtubeVideoId": "ho9Ocpp1HCY",
+      "slug": "negah-jameeh-ho9ocpp1hcy",
+      "allSlugs": [
+        "negah-jameeh-ho9ocpp1hcy"
+      ],
+      "sourceLang": "fa",
+      "durationSec": 253,
+      "titleFa": "کنفرانس \"چشم انداز تغییر در ایران\" هامبورگ 2013",
+      "seriesSlug": "negah-be-jameeh",
+      "pillar": "cultural_strategy"
+    },
+    {
+      "youtubeVideoId": "JpL4eg5saUk",
+      "slug": "mina-rad-exhibition-2010-part-2-jpl4eg5sauk",
+      "allSlugs": [
+        "mina-rad-exhibition-2010-part-2-jpl4eg5sauk"
+      ],
+      "sourceLang": "fa",
+      "durationSec": 259,
+      "titleFa": "Mina Rad Exhibition 2010 part 2",
+      "seriesSlug": "khat-naghashi",
+      "pillar": "art_calligraphy"
+    },
+    {
+      "youtubeVideoId": "dyBwuSoTkqw",
+      "slug": "ravankavi-karbordi-dybwusotkqw",
+      "allSlugs": [
+        "ravankavi-karbordi-dybwusotkqw"
+      ],
+      "sourceLang": "fa",
+      "durationSec": 262,
+      "titleFa": "گفت و گو با حسن مکارمی درباره تحولات چند روز اخیر در ایران و زمینه های روان شناختی آن",
+      "seriesSlug": "ravankavi-karbordi",
       "pillar": "psychoanalysis"
     },
     {
-      "youtubeVideoId": "of-YJjsaWHA",
-      "slug": "video-6603",
+      "youtubeVideoId": "yINGzan0C3U",
+      "slug": "nahideh-anzalichi-association-culture-yingzan0c3u",
       "allSlugs": [
-        "video-6603"
+        "nahideh-anzalichi-association-culture-yingzan0c3u"
       ],
       "sourceLang": "fa",
-      "durationSec": 1246,
-      "titleFa": "در روان پژوهی: یک روانکاو لاکانی چگونه کار می‌کند:",
+      "durationSec": 263,
+      "titleFa": "Nahideh Anzalichi - Association Culture Libre - M Makaremi 003",
+      "seriesSlug": "negah-be-jameeh",
+      "pillar": "cultural_strategy"
+    },
+    {
+      "youtubeVideoId": "-uoc4SSoBlA",
+      "slug": "khat-naghashi-uoc4ssobla",
+      "allSlugs": [
+        "khat-naghashi-uoc4ssobla"
+      ],
+      "sourceLang": "fa",
+      "durationSec": 267,
+      "titleFa": "مایکل باری در باره نمایشگاه حسن مکارمی",
+      "seriesSlug": "khat-naghashi",
+      "pillar": "art_calligraphy"
+    },
+    {
+      "youtubeVideoId": "rw30fT1l2fE",
+      "slug": "khat-naghashi-rw30ft1l2fe",
+      "allSlugs": [
+        "khat-naghashi-rw30ft1l2fe"
+      ],
+      "sourceLang": "fa",
+      "durationSec": 267,
+      "titleFa": "مینا راد : مایکل باری در باره حسن مکارمی",
+      "seriesSlug": "khat-naghashi",
+      "pillar": "art_calligraphy"
+    },
+    {
+      "youtubeVideoId": "snTB-ChoV1E",
+      "slug": "nahideh-anzalichi-association-culture-sntbchov1e",
+      "allSlugs": [
+        "nahideh-anzalichi-association-culture-sntbchov1e"
+      ],
+      "sourceLang": "fa",
+      "durationSec": 274,
+      "titleFa": "Nahideh Anzalichi - Association Culture Libre - M Makaremi 013",
+      "seriesSlug": "negah-be-jameeh",
+      "pillar": "cultural_strategy"
+    },
+    {
+      "youtubeVideoId": "l2lnFlgBytQ",
+      "slug": "nahideh-anzalichi-association-culture-l2lnflgbytq",
+      "allSlugs": [
+        "nahideh-anzalichi-association-culture-l2lnflgbytq"
+      ],
+      "sourceLang": "fa",
+      "durationSec": 292,
+      "titleFa": "Nahideh Anzalichi - Association Culture Lilbre - 23 fév. 2012",
+      "seriesSlug": "negah-be-jameeh",
+      "pillar": "cultural_strategy"
+    },
+    {
+      "youtubeVideoId": "V6-IIi2yvtA",
+      "slug": "festival-diversite-culturel-unesco-201-v6iii2yvta",
+      "allSlugs": [
+        "festival-diversite-culturel-unesco-201-v6iii2yvta"
+      ],
+      "sourceLang": "fa",
+      "durationSec": 327,
+      "titleFa": "Festival diversité culturel unesco 2011 part 1",
+      "seriesSlug": "unesco-2009",
+      "pillar": "art_calligraphy"
+    },
+    {
+      "youtubeVideoId": "AkZX32PnROY",
+      "slug": "nahideh-anzalichi-association-culture-akzx32pnroy",
+      "allSlugs": [
+        "nahideh-anzalichi-association-culture-akzx32pnroy"
+      ],
+      "sourceLang": "fa",
+      "durationSec": 336,
+      "titleFa": "Nahideh Anzalichi - Association Culture Libre - M Makaremi 016",
+      "seriesSlug": "negah-be-jameeh",
+      "pillar": "cultural_strategy"
+    },
+    {
+      "youtubeVideoId": "AGJNehd6RVI",
+      "slug": "nahideh-anzalichi-association-culture-agjnehd6rvi",
+      "allSlugs": [
+        "nahideh-anzalichi-association-culture-agjnehd6rvi"
+      ],
+      "sourceLang": "fa",
+      "durationSec": 370,
+      "titleFa": "Nahideh Anzalichi - Association Culture Libre - le 26 sept. 2019 - No. 8",
+      "seriesSlug": "negah-be-jameeh",
+      "pillar": "cultural_strategy"
+    },
+    {
+      "youtubeVideoId": "CTYvWPuUFe0",
+      "slug": "exhibition-painting-mina-rad-2010-part-ctyvwpuufe0",
+      "allSlugs": [
+        "exhibition-painting-mina-rad-2010-part-ctyvwpuufe0"
+      ],
+      "sourceLang": "fa",
+      "durationSec": 406,
+      "titleFa": "Exhibition painting Mina RAD 2010 part 1",
+      "seriesSlug": "khat-naghashi",
+      "pillar": "art_calligraphy"
+    },
+    {
+      "youtubeVideoId": "moCR_pigxEs",
+      "slug": "arash-shirinbab-calligraphies-in-conve-mocrpigxes",
+      "allSlugs": [
+        "arash-shirinbab-calligraphies-in-conve-mocrpigxes"
+      ],
+      "sourceLang": "fa",
+      "durationSec": 408,
+      "titleFa": "Arash Shirinbab Calligraphies in Conversation at the San Francisco Public Library",
+      "seriesSlug": "khat-naghashi",
+      "pillar": "art_calligraphy"
+    },
+    {
+      "youtubeVideoId": "eo5VZSwz0EA",
+      "slug": "ravankavi-karbordi-eo5vzswz0ea",
+      "allSlugs": [
+        "ravankavi-karbordi-eo5vzswz0ea"
+      ],
+      "sourceLang": "fa",
+      "durationSec": 425,
+      "titleFa": "چهارمین همایش روان پژوه های ایرانی: دیگری و روان ما - بهار 2015 - شهر لندن 15",
+      "seriesSlug": "ravankavi-karbordi",
+      "pillar": "psychoanalysis"
+    },
+    {
+      "youtubeVideoId": "wzo3DpXSMxw",
+      "slug": "nahideh-anzalichi-association-culture-wzo3dpxsmxw",
+      "allSlugs": [
+        "nahideh-anzalichi-association-culture-wzo3dpxsmxw"
+      ],
+      "sourceLang": "fa",
+      "durationSec": 437,
+      "titleFa": "Nahideh Anzalichi - Association Culture Libre - 23 fév. 2012",
+      "seriesSlug": "negah-be-jameeh",
+      "pillar": "cultural_strategy"
+    },
+    {
+      "youtubeVideoId": "qqQm_xgNEyU",
+      "slug": "mina-rad-exhibitin-2010-part-2-qqqmxgneyu",
+      "allSlugs": [
+        "mina-rad-exhibitin-2010-part-2-qqqmxgneyu"
+      ],
+      "sourceLang": "fa",
+      "durationSec": 439,
+      "titleFa": "Mina Rad exhibitin 2010 part 2",
+      "seriesSlug": "khat-naghashi",
+      "pillar": "art_calligraphy"
+    },
+    {
+      "youtubeVideoId": "xXMAzbCW5Mc",
+      "slug": "mozart-oboe-concerto-adagio-non-troppo-xxmazbcw5mc",
+      "allSlugs": [
+        "mozart-oboe-concerto-adagio-non-troppo-xxmazbcw5mc"
+      ],
+      "sourceLang": "fa",
+      "durationSec": 445,
+      "titleFa": "Mozart Oboe Concerto (Adagio Non Troppo) in PerspolisHall Of Tehran",
+      "seriesSlug": "general",
+      "pillar": "cultural_strategy"
+    },
+    {
+      "youtubeVideoId": "qCaZT12yLfs",
+      "slug": "nahideh-anzalichi-association-culture-qcazt12ylfs",
+      "allSlugs": [
+        "nahideh-anzalichi-association-culture-qcazt12ylfs"
+      ],
+      "sourceLang": "fa",
+      "durationSec": 451,
+      "titleFa": "Nahideh Anzalichi - Association Culture Libre - 28 fév. 2013 016",
+      "seriesSlug": "negah-be-jameeh",
+      "pillar": "cultural_strategy"
+    },
+    {
+      "youtubeVideoId": "52RKYJAKbmg",
+      "slug": "ravankavi-karbordi-52rkyjakbmg",
+      "allSlugs": [
+        "ravankavi-karbordi-52rkyjakbmg"
+      ],
+      "sourceLang": "fa",
+      "durationSec": 452,
+      "titleFa": "چهارمین همایش روان پژوه های ایرانی: دیگری و روان ما - بهار 2015 - شهر لندن 11",
+      "seriesSlug": "ravankavi-karbordi",
+      "pillar": "psychoanalysis"
+    },
+    {
+      "youtubeVideoId": "FNkffyBAEC8",
+      "slug": "hassan-makaremi-fnkffybaec8",
+      "allSlugs": [
+        "hassan-makaremi-fnkffybaec8"
+      ],
+      "sourceLang": "fa",
+      "durationSec": 495,
+      "titleFa": "Hassan Makaremi سلامت روان در جامعه بحران‌زده ۱٫۲۳ دکتر حسن مکارمی، تابستان ۱۴۰",
+      "seriesSlug": "negah-be-jameeh",
+      "pillar": "cultural_strategy"
+    },
+    {
+      "youtubeVideoId": "CljwDFPeMEs",
+      "slug": "nahideh-anzalichi-association-culture-cljwdfpemes",
+      "allSlugs": [
+        "nahideh-anzalichi-association-culture-cljwdfpemes"
+      ],
+      "sourceLang": "fa",
+      "durationSec": 496,
+      "titleFa": "Nahideh Anzalichi - Association Culture Libre - le 18 mai 2017 - No. 1",
+      "seriesSlug": "negah-be-jameeh",
+      "pillar": "cultural_strategy"
+    },
+    {
+      "youtubeVideoId": "O5nv1C2pCEI",
+      "slug": "nahideh-anzalichi-25-juillet-2013-asso-o5nv1c2pcei",
+      "allSlugs": [
+        "nahideh-anzalichi-25-juillet-2013-asso-o5nv1c2pcei"
+      ],
+      "sourceLang": "fa",
+      "durationSec": 504,
+      "titleFa": "Nahideh Anzalichi 25 juillet 2013 Association Culture Libre 007",
+      "seriesSlug": "negah-be-jameeh",
+      "pillar": "cultural_strategy"
+    },
+    {
+      "youtubeVideoId": "M6p5YfshC3g",
+      "slug": "ravankavi-karbordi-m6p5yfshc3g",
+      "allSlugs": [
+        "ravankavi-karbordi-m6p5yfshc3g"
+      ],
+      "sourceLang": "fa",
+      "durationSec": 536,
+      "titleFa": "چهارمین همایش روان پژوه های ایرانی: دیگری و روان ما - بهار 2015 - شهر لندن 5",
+      "seriesSlug": "ravankavi-karbordi",
+      "pillar": "psychoanalysis"
+    },
+    {
+      "youtubeVideoId": "NfJTV-zwhbk",
+      "slug": "negah-jameeh-nfjtvzwhbk",
+      "allSlugs": [
+        "negah-jameeh-nfjtvzwhbk"
+      ],
+      "sourceLang": "fa",
+      "durationSec": 546,
+      "titleFa": "بروکسل : سخنرانی حسن مکارمی - بیست و یکمین سالگرد قتل عام تابستان ۶۷",
+      "seriesSlug": "negah-be-jameeh",
+      "pillar": "cultural_strategy"
+    },
+    {
+      "youtubeVideoId": "uIcAUHWbA4E",
+      "slug": "nahideh-anzalichi-association-culture-uicauhwba4e",
+      "allSlugs": [
+        "nahideh-anzalichi-association-culture-uicauhwba4e"
+      ],
+      "sourceLang": "fa",
+      "durationSec": 547,
+      "titleFa": "Nahideh Anzalichi - Association Culture Libre - M. Makaremi 002",
+      "seriesSlug": "negah-be-jameeh",
+      "pillar": "cultural_strategy"
+    },
+    {
+      "youtubeVideoId": "n0f3CGzXPkA",
+      "slug": "16-aout-2023-n0f3cgzxpka",
+      "allSlugs": [
+        "16-aout-2023-n0f3cgzxpka"
+      ],
+      "sourceLang": "fr",
+      "durationSec": 553,
+      "titleFa": "16 août 2023",
+      "seriesSlug": "general",
+      "pillar": "cultural_strategy"
+    },
+    {
+      "youtubeVideoId": "UlcivjUOpeo",
+      "slug": "nahideh-anzalichi-association-culture-ulcivjuopeo",
+      "allSlugs": [
+        "nahideh-anzalichi-association-culture-ulcivjuopeo"
+      ],
+      "sourceLang": "fa",
+      "durationSec": 561,
+      "titleFa": "Nahideh Anzalichi - Association Culture Libre - le 18 mai 2017 - No. 9",
+      "seriesSlug": "negah-be-jameeh",
+      "pillar": "cultural_strategy"
+    },
+    {
+      "youtubeVideoId": "EztbX5xcwvU",
+      "slug": "12-aout-2023-eztbx5xcwvu",
+      "allSlugs": [
+        "12-aout-2023-eztbx5xcwvu"
+      ],
+      "sourceLang": "fr",
+      "durationSec": 569,
+      "titleFa": "12 août 2023",
+      "seriesSlug": "general",
+      "pillar": "cultural_strategy"
+    },
+    {
+      "youtubeVideoId": "7V-MjsCWUFQ",
+      "slug": "nahideh-anzalichi-association-culture-7vmjscwufq",
+      "allSlugs": [
+        "nahideh-anzalichi-association-culture-7vmjscwufq"
+      ],
+      "sourceLang": "fa",
+      "durationSec": 600,
+      "titleFa": "Nahideh Anzalichi - Association Culture Libre - 23 fév. 2012",
+      "seriesSlug": "negah-be-jameeh",
+      "pillar": "cultural_strategy"
+    },
+    {
+      "youtubeVideoId": "npddG2IqkPE",
+      "slug": "nahideh-anzalichi-association-culture-npddg2iqkpe",
+      "allSlugs": [
+        "nahideh-anzalichi-association-culture-npddg2iqkpe"
+      ],
+      "sourceLang": "fa",
+      "durationSec": 600,
+      "titleFa": "Nahideh Anzalichi - Association Culture Libre : Mme Mina Rad & M. Makaremi",
+      "seriesSlug": "negah-be-jameeh",
+      "pillar": "cultural_strategy"
+    },
+    {
+      "youtubeVideoId": "amxgUhU28zU",
+      "slug": "mina-rad-exhibition-2010-part-1-amxguhu28zu",
+      "allSlugs": [
+        "mina-rad-exhibition-2010-part-1-amxguhu28zu"
+      ],
+      "sourceLang": "fa",
+      "durationSec": 621,
+      "titleFa": "Mina Rad Exhibition 2010 part 1",
+      "seriesSlug": "khat-naghashi",
+      "pillar": "art_calligraphy"
+    },
+    {
+      "youtubeVideoId": "UBr0NDMnMhM",
+      "slug": "with-hafez-part-1-ubr0ndmnmhm",
+      "allSlugs": [
+        "with-hafez-part-1-ubr0ndmnmhm"
+      ],
+      "sourceLang": "fa",
+      "durationSec": 632,
+      "titleFa": "With Hafez part 1",
+      "seriesSlug": "sedaye-sokhan-eshgh-hafez",
+      "pillar": "art_calligraphy"
+    },
+    {
+      "youtubeVideoId": "5iBs_adbA_M",
+      "slug": "nahideh-anzalichi-association-culture-5ibsadbam",
+      "allSlugs": [
+        "nahideh-anzalichi-association-culture-5ibsadbam"
+      ],
+      "sourceLang": "fa",
+      "durationSec": 635,
+      "titleFa": "Nahideh Anzalichi - Association Culture Libre - le 23 juillet 2015",
+      "seriesSlug": "negah-be-jameeh",
+      "pillar": "cultural_strategy"
+    },
+    {
+      "youtubeVideoId": "zUWmgAd-1eo",
+      "slug": "nahideh-anzalichi-association-culture-zuwmgad1eo",
+      "allSlugs": [
+        "nahideh-anzalichi-association-culture-zuwmgad1eo"
+      ],
+      "sourceLang": "fa",
+      "durationSec": 638,
+      "titleFa": "Nahideh Anzalichi - Association Culture Libre - le 23 juillet 2015",
+      "seriesSlug": "negah-be-jameeh",
+      "pillar": "cultural_strategy"
+    },
+    {
+      "youtubeVideoId": "kmPlOcNggrc",
+      "slug": "nahideh-anzalichi-association-culture-kmplocnggrc",
+      "allSlugs": [
+        "nahideh-anzalichi-association-culture-kmplocnggrc"
+      ],
+      "sourceLang": "fa",
+      "durationSec": 639,
+      "titleFa": "Nahideh Anzalichi - Association Culture Libre - le 23 juillet 2015",
+      "seriesSlug": "negah-be-jameeh",
+      "pillar": "cultural_strategy"
+    },
+    {
+      "youtubeVideoId": "c02Rjnl-TZI",
+      "slug": "nahideh-anzalichi-association-culture-c02rjnltzi",
+      "allSlugs": [
+        "nahideh-anzalichi-association-culture-c02rjnltzi"
+      ],
+      "sourceLang": "fa",
+      "durationSec": 653,
+      "titleFa": "Nahideh Anzalichi - Association Culture Libre - le 23 juillet 2015",
+      "seriesSlug": "negah-be-jameeh",
+      "pillar": "cultural_strategy"
+    },
+    {
+      "youtubeVideoId": "iLuxJIX8ctQ",
+      "slug": "nahideh-anzalichi-association-culture-iluxjix8ctq",
+      "allSlugs": [
+        "nahideh-anzalichi-association-culture-iluxjix8ctq"
+      ],
+      "sourceLang": "fa",
+      "durationSec": 661,
+      "titleFa": "Nahideh Anzalichi - Association Culture Libre - le 23 juillet 2015",
+      "seriesSlug": "negah-be-jameeh",
+      "pillar": "cultural_strategy"
+    },
+    {
+      "youtubeVideoId": "Dcg8X2WLhc0",
+      "slug": "action-for-bahareh-hedayat-in-internat-dcg8x2wlhc0",
+      "allSlugs": [
+        "action-for-bahareh-hedayat-in-internat-dcg8x2wlhc0"
+      ],
+      "sourceLang": "fa",
+      "durationSec": 669,
+      "titleFa": "Action for Bahareh Hedayat in International Women's Day , Genev , 08/03/2014",
+      "seriesSlug": "human-rights-speeches",
+      "pillar": "human_rights_dadkhahi"
+    },
+    {
+      "youtubeVideoId": "F34uKML_4L8",
+      "slug": "24-aout-2023-f34ukml4l8",
+      "allSlugs": [
+        "24-aout-2023-f34ukml4l8"
+      ],
+      "sourceLang": "fr",
+      "durationSec": 670,
+      "titleFa": "24 août 2023",
+      "seriesSlug": "general",
+      "pillar": "cultural_strategy"
+    },
+    {
+      "youtubeVideoId": "TRV4DQGWrAg",
+      "slug": "nahideh-anzalichi-association-culture-trv4dqgwrag",
+      "allSlugs": [
+        "nahideh-anzalichi-association-culture-trv4dqgwrag"
+      ],
+      "sourceLang": "fa",
+      "durationSec": 678,
+      "titleFa": "Nahideh Anzalichi - Association Culture Libre - le 23 juillet 2015",
+      "seriesSlug": "negah-be-jameeh",
+      "pillar": "cultural_strategy"
+    },
+    {
+      "youtubeVideoId": "8Jm1emZ-Ons",
+      "slug": "nahideh-anzalichi-association-culture-8jm1emzons",
+      "allSlugs": [
+        "nahideh-anzalichi-association-culture-8jm1emzons"
+      ],
+      "sourceLang": "fa",
+      "durationSec": 681,
+      "titleFa": "Nahideh Anzalichi - Association Culture Libre - le 23 juillet 2015",
+      "seriesSlug": "negah-be-jameeh",
+      "pillar": "cultural_strategy"
+    },
+    {
+      "youtubeVideoId": "GHUiTiKsmbc",
+      "slug": "nahideh-anzalichi-association-culture-ghuitiksmbc",
+      "allSlugs": [
+        "nahideh-anzalichi-association-culture-ghuitiksmbc"
+      ],
+      "sourceLang": "fa",
+      "durationSec": 693,
+      "titleFa": "Nahideh Anzalichi - Association Culture Libre - le 26 sept. 2019 - No. 2",
+      "seriesSlug": "negah-be-jameeh",
+      "pillar": "cultural_strategy"
+    },
+    {
+      "youtubeVideoId": "XPVxA9PWDus",
+      "slug": "hassan-makaremi-xpvxa9pwdus",
+      "allSlugs": [
+        "hassan-makaremi-xpvxa9pwdus"
+      ],
+      "sourceLang": "fa",
+      "durationSec": 697,
+      "titleFa": "Hassan Makaremi مصاحبه درمورد ریشه های خشونت در ایران دوشنبه ۱۰ مرداد ۱۳۹۶ دکتر حسن مکارمی",
+      "seriesSlug": "negah-be-jameeh",
+      "pillar": "cultural_strategy"
+    },
+    {
+      "youtubeVideoId": "uWJ8xyZKdhs",
+      "slug": "nahideh-anzalichi-association-culture-uwj8xyzkdhs",
+      "allSlugs": [
+        "nahideh-anzalichi-association-culture-uwj8xyzkdhs"
+      ],
+      "sourceLang": "fa",
+      "durationSec": 733,
+      "titleFa": "Nahideh Anzalichi - Association Culture Libre - le 18 mai 2017 - No 2",
+      "seriesSlug": "negah-be-jameeh",
+      "pillar": "cultural_strategy"
+    },
+    {
+      "youtubeVideoId": "NYM5KRzp2js",
+      "slug": "nahideh-anzalichi-association-culture-nym5krzp2js",
+      "allSlugs": [
+        "nahideh-anzalichi-association-culture-nym5krzp2js"
+      ],
+      "sourceLang": "fa",
+      "durationSec": 744,
+      "titleFa": "Nahideh Anzalichi - Association Culture Libre - le 18 mai 2017 - No. 3",
+      "seriesSlug": "negah-be-jameeh",
+      "pillar": "cultural_strategy"
+    },
+    {
+      "youtubeVideoId": "7o8Ef7G786o",
+      "slug": "nahideh-anzalichi-association-culture-7o8ef7g786o",
+      "allSlugs": [
+        "nahideh-anzalichi-association-culture-7o8ef7g786o"
+      ],
+      "sourceLang": "fa",
+      "durationSec": 754,
+      "titleFa": "Nahideh Anzalichi - Association Culture Libre - le 18 mai 2017 - No. 4",
+      "seriesSlug": "negah-be-jameeh",
+      "pillar": "cultural_strategy"
+    },
+    {
+      "youtubeVideoId": "vhH5FOn2gOM",
+      "slug": "nahideh-anzalichi-association-culture-vhh5fon2gom",
+      "allSlugs": [
+        "nahideh-anzalichi-association-culture-vhh5fon2gom"
+      ],
+      "sourceLang": "fa",
+      "durationSec": 761,
+      "titleFa": "Nahideh Anzalichi - Association Culture Libre - le 18 mai 2017 - No. 8",
+      "seriesSlug": "negah-be-jameeh",
+      "pillar": "cultural_strategy"
+    },
+    {
+      "youtubeVideoId": "RsLyy3ybxAs",
+      "slug": "interview-hassan-makaremi-rslyy3ybxas",
+      "allSlugs": [
+        "interview-hassan-makaremi-rslyy3ybxas"
+      ],
+      "sourceLang": "fa",
+      "durationSec": 777,
+      "titleFa": "interview Hassan Makaremi مصاحبه با دکتر حسن مکارمی سلامت و بهداشت روان ایرانیان امروز",
+      "seriesSlug": "negah-be-jameeh",
+      "pillar": "cultural_strategy"
+    },
+    {
+      "youtubeVideoId": "FUq0tStY584",
+      "slug": "vts-01-4-fuq0tsty584",
+      "allSlugs": [
+        "vts-01-4-fuq0tsty584"
+      ],
+      "sourceLang": "fa",
+      "durationSec": 792,
+      "titleFa": "VTS 01 4",
+      "seriesSlug": "ravankavi-karbordi",
+      "pillar": "psychoanalysis"
+    },
+    {
+      "youtubeVideoId": "WIoaPiuIWDQ",
+      "slug": "nahideh-anzalichi-association-culture-wioapiuiwdq",
+      "allSlugs": [
+        "nahideh-anzalichi-association-culture-wioapiuiwdq"
+      ],
+      "sourceLang": "fa",
+      "durationSec": 796,
+      "titleFa": "Nahideh Anzalichi - Association Culture Libre - le 26 sept. 2019 - No. 3",
+      "seriesSlug": "negah-be-jameeh",
+      "pillar": "cultural_strategy"
+    },
+    {
+      "youtubeVideoId": "nDrpJy_S13o",
+      "slug": "sudwind-23-session-of-hrc-human-rights-ndrpjys13o",
+      "allSlugs": [
+        "sudwind-23-session-of-hrc-human-rights-ndrpjys13o"
+      ],
+      "sourceLang": "fa",
+      "durationSec": 812,
+      "titleFa": "Sudwind , 23 Session of HRC , Human Rights & Access to Internet , Mahmoud Tajalimehr",
+      "seriesSlug": "human-rights-speeches",
+      "pillar": "human_rights_dadkhahi"
+    },
+    {
+      "youtubeVideoId": "oGoini-FD6E",
+      "slug": "sedaye-eshgh-ogoinifd6e",
+      "allSlugs": [
+        "sedaye-eshgh-ogoinifd6e"
+      ],
+      "sourceLang": "fa",
+      "durationSec": 815,
+      "titleFa": "معرفی برنامه صدای سخن عشق",
+      "seriesSlug": "sedaye-sokhan-eshgh-hafez",
+      "pillar": "art_calligraphy"
+    },
+    {
+      "youtubeVideoId": "QIo3GOx0uM0",
+      "slug": "hassan-makaremi-qio3gox0um0",
+      "allSlugs": [
+        "hassan-makaremi-qio3gox0um0"
+      ],
+      "sourceLang": "fa",
+      "durationSec": 818,
+      "titleFa": "آخرین نمایشگاه من در شیراز اسفند ماه Hassan Makaremi حسن مکارمی",
+      "seriesSlug": "khat-naghashi",
+      "pillar": "art_calligraphy"
+    },
+    {
+      "youtubeVideoId": "0W6gTsn8YLw",
+      "slug": "exhibition-masir-2022-shiraz-hassan-ma-0w6gtsn8ylw",
+      "allSlugs": [
+        "exhibition-masir-2022-shiraz-hassan-ma-0w6gtsn8ylw"
+      ],
+      "sourceLang": "fa",
+      "durationSec": 819,
+      "titleFa": "Exhibition \" Masir\" 2022 Shiraz Hassan Makaremi حسن مکارمی",
+      "seriesSlug": "khat-naghashi",
+      "pillar": "art_calligraphy"
+    },
+    {
+      "youtubeVideoId": "T-8Uf_Kd764",
+      "slug": "nahideh-anzalichi-association-culture-t8ufkd764",
+      "allSlugs": [
+        "nahideh-anzalichi-association-culture-t8ufkd764"
+      ],
+      "sourceLang": "fa",
+      "durationSec": 819,
+      "titleFa": "Nahideh Anzalichi - Association Culture Libre - le 26 sept. 2019 - No. 6",
+      "seriesSlug": "negah-be-jameeh",
+      "pillar": "cultural_strategy"
+    },
+    {
+      "youtubeVideoId": "_ZeliK7R6Mw",
+      "slug": "nahideh-anzalichi-association-culture-zelik7r6mw",
+      "allSlugs": [
+        "nahideh-anzalichi-association-culture-zelik7r6mw"
+      ],
+      "sourceLang": "fa",
+      "durationSec": 819,
+      "titleFa": "Nahideh Anzalichi - Association Culture Libre - le 26 sept. 2019 - No. 6",
+      "seriesSlug": "negah-be-jameeh",
+      "pillar": "cultural_strategy"
+    },
+    {
+      "youtubeVideoId": "nBjPGDFiudQ",
+      "slug": "nahideh-anzalichi-association-culture-nbjpgdfiudq",
+      "allSlugs": [
+        "nahideh-anzalichi-association-culture-nbjpgdfiudq"
+      ],
+      "sourceLang": "fa",
+      "durationSec": 848,
+      "titleFa": "Nahideh Anzalichi - Association Culture Libre - le 26 sept. 2019 - No. 7",
+      "seriesSlug": "negah-be-jameeh",
+      "pillar": "cultural_strategy"
+    },
+    {
+      "youtubeVideoId": "nFSFOXU-wdo",
+      "slug": "hassan-makaremi-nfsfoxuwdo",
+      "allSlugs": [
+        "hassan-makaremi-nfsfoxuwdo"
+      ],
+      "sourceLang": "fa",
+      "durationSec": 856,
+      "titleFa": "Hassan Makaremi نگاهی دیگر بر خودکشی : دکتر حسن مکارمی قسمت دوم نوامبر ۲۰۱۹",
+      "seriesSlug": "ravankavi-karbordi",
+      "pillar": "psychoanalysis"
+    },
+    {
+      "youtubeVideoId": "zXIaonA9PA0",
+      "slug": "21-aout-2023-zxiaona9pa0",
+      "allSlugs": [
+        "21-aout-2023-zxiaona9pa0"
+      ],
+      "sourceLang": "fr",
+      "durationSec": 875,
+      "titleFa": "21 août 2023",
+      "seriesSlug": "general",
+      "pillar": "cultural_strategy"
+    },
+    {
+      "youtubeVideoId": "ZuV49czy0jA",
+      "slug": "negah-jameeh-zuv49czy0ja",
+      "allSlugs": [
+        "negah-jameeh-zuv49czy0ja"
+      ],
+      "sourceLang": "fa",
+      "durationSec": 942,
+      "titleFa": "کیهان لندن- مظلوم‌نمایی، ترفند یا راهکار سیاسی؟!",
+      "seriesSlug": "negah-be-jameeh",
+      "pillar": "cultural_strategy"
+    },
+    {
+      "youtubeVideoId": "P7emMY6IbKU",
+      "slug": "sokhanrani-p7emmy6ibku",
+      "allSlugs": [
+        "sokhanrani-p7emmy6ibku"
+      ],
+      "sourceLang": "fa",
+      "durationSec": 980,
+      "titleFa": "نامها و یادها بخش پنجم – حسن مکارمی",
+      "seriesSlug": "general",
+      "pillar": "cultural_strategy"
+    },
+    {
+      "youtubeVideoId": "hk3WJ9D6dHU",
+      "slug": "sokhanrani-hk3wj9d6dhu",
+      "allSlugs": [
+        "sokhanrani-hk3wj9d6dhu"
+      ],
+      "sourceLang": "fa",
+      "durationSec": 982,
+      "titleFa": "نامها و یادها بخش دوم – حسن مکارمی",
+      "seriesSlug": "general",
+      "pillar": "cultural_strategy"
+    },
+    {
+      "youtubeVideoId": "oJ7nwK2Gf0E",
+      "slug": "sokhanrani-oj7nwk2gf0e",
+      "allSlugs": [
+        "sokhanrani-oj7nwk2gf0e"
+      ],
+      "sourceLang": "fa",
+      "durationSec": 999,
+      "titleFa": "نامها و یادها بخش چهارم – حسن مکارمی",
+      "seriesSlug": "general",
+      "pillar": "cultural_strategy"
+    },
+    {
+      "youtubeVideoId": "H9YNK5QOT-E",
+      "slug": "sokhanrani-h9ynk5qote",
+      "allSlugs": [
+        "sokhanrani-h9ynk5qote"
+      ],
+      "sourceLang": "fa",
+      "durationSec": 1015,
+      "titleFa": "نامها و یادها بخش اول – حسن مکارمی",
+      "seriesSlug": "general",
+      "pillar": "cultural_strategy"
+    },
+    {
+      "youtubeVideoId": "2uNkV2hCogs",
+      "slug": "sokhanrani-2unkv2hcogs",
+      "allSlugs": [
+        "sokhanrani-2unkv2hcogs"
+      ],
+      "sourceLang": "fa",
+      "durationSec": 1021,
+      "titleFa": "نامها و یادها بخش سوم – حسن مکارمی",
+      "seriesSlug": "general",
+      "pillar": "cultural_strategy"
+    },
+    {
+      "youtubeVideoId": "WUtC63nUm_4",
+      "slug": "ravankavi-karbordi-wutc63num4",
+      "allSlugs": [
+        "ravankavi-karbordi-wutc63num4"
+      ],
+      "sourceLang": "fa",
+      "durationSec": 1021,
+      "titleFa": "حسن مکارمی - غفلت همگانی - ششمین همایش روان پژوهان ایرانی",
+      "seriesSlug": "ravankavi-karbordi",
+      "pillar": "psychoanalysis"
+    },
+    {
+      "youtubeVideoId": "zL9WL61i7_I",
+      "slug": "sokhanrani-zl9wl61i7i",
+      "allSlugs": [
+        "sokhanrani-zl9wl61i7i"
+      ],
+      "sourceLang": "fa",
+      "durationSec": 1034,
+      "titleFa": "نقش فتواها در تحولات آیندهٔ ایران حسن مکارمی با سپاس از رادیو تلوزیون مانی",
+      "seriesSlug": "general",
+      "pillar": "cultural_strategy"
+    },
+    {
+      "youtubeVideoId": "C2Dy8XFC3XU",
+      "slug": "vts-01-3-c2dy8xfc3xu",
+      "allSlugs": [
+        "vts-01-3-c2dy8xfc3xu"
+      ],
+      "sourceLang": "fa",
+      "durationSec": 1087,
+      "titleFa": "VTS 01 3",
+      "seriesSlug": "ravankavi-karbordi",
+      "pillar": "psychoanalysis"
+    },
+    {
+      "youtubeVideoId": "dIJY-w7KR-8",
+      "slug": "dadkhahi-dijyw7kr8",
+      "allSlugs": [
+        "dadkhahi-dijyw7kr8"
+      ],
+      "sourceLang": "fa",
+      "durationSec": 1090,
+      "titleFa": "سخنان خانم شورا مکارمی در مراسم ۲۸مین سالگرد قتل عام زندانیان سیاسی و کشتارهای دهه ۶۰",
+      "seriesSlug": "human-rights-speeches",
+      "pillar": "human_rights_dadkhahi"
+    },
+    {
+      "youtubeVideoId": "VLLaeOOg6u4",
+      "slug": "vts-01-2-vllaeoog6u4",
+      "allSlugs": [
+        "vts-01-2-vllaeoog6u4"
+      ],
+      "sourceLang": "fa",
+      "durationSec": 1096,
+      "titleFa": "VTS 01 2",
+      "seriesSlug": "ravankavi-karbordi",
+      "pillar": "psychoanalysis"
+    },
+    {
+      "youtubeVideoId": "iI8uYOyNKvA",
+      "slug": "calligraphy-therapy-persian-english-su-ii8uyoynkva",
+      "allSlugs": [
+        "calligraphy-therapy-persian-english-su-ii8uyoynkva"
+      ],
+      "sourceLang": "fa",
+      "durationSec": 1097,
+      "titleFa": "Calligraphy therapy Persian English subtitle حسن مکارمی خوشنویسی درمانی",
+      "seriesSlug": "khat-naghashi",
+      "pillar": "art_calligraphy"
+    },
+    {
+      "youtubeVideoId": "xWoICAT0jXY",
+      "slug": "ravanpajoohi-xwoicat0jxy",
+      "allSlugs": [
+        "ravanpajoohi-xwoicat0jxy"
+      ],
+      "sourceLang": "fa",
+      "durationSec": 1162,
+      "titleFa": "در روان‌پژوهی: اگر به آموزه های ژاک لکان علاقمند هستید...",
       "seriesSlug": "dar-ravanpajoohi-ba-makaremi",
       "pillar": "psychoanalysis"
     },
     {
-      "youtubeVideoId": "LaAbTw2lmxs",
-      "slug": "video-6662",
+      "youtubeVideoId": "x5Je2pUl5Po",
+      "slug": "ravankavi-karbordi-x5je2pul5po",
       "allSlugs": [
-        "video-6662"
+        "ravankavi-karbordi-x5je2pul5po"
       ],
       "sourceLang": "fa",
-      "durationSec": 1363,
-      "titleFa": "نگاه روانکاو با دکتر حسن مکارمی: بخش شصت و هفت (روز معلم - روز کار)",
+      "durationSec": 1162,
+      "titleFa": "خشونت و ساختار روان ما - حسن مکارمی، روان‌کاو و پژوهشگر",
+      "seriesSlug": "ravankavi-karbordi",
+      "pillar": "psychoanalysis"
+    },
+    {
+      "youtubeVideoId": "0EWsZcllhsU",
+      "slug": "ravanpajoohi-0ewszcllhsu",
+      "allSlugs": [
+        "ravanpajoohi-0ewszcllhsu"
+      ],
+      "sourceLang": "fa",
+      "durationSec": 1203,
+      "titleFa": "در روان‌پژوهی: لاکان چه می گوید؟ رابطه ابژه مولد خواهش و شعری از سعدی گرامی",
+      "seriesSlug": "dar-ravanpajoohi-ba-makaremi",
+      "pillar": "psychoanalysis"
+    },
+    {
+      "youtubeVideoId": "EkSJTgBvo2g",
+      "slug": "ravankavi-karbordi-eksjtgbvo2g",
+      "allSlugs": [
+        "ravankavi-karbordi-eksjtgbvo2g"
+      ],
+      "sourceLang": "fa",
+      "durationSec": 1208,
+      "titleFa": "چهارمین همایش روان پژوه های ایرانی: دیگری و روان ما - بهار 2015 - شهر لندن 6",
+      "seriesSlug": "ravankavi-karbordi",
+      "pillar": "psychoanalysis"
+    },
+    {
+      "youtubeVideoId": "82QztlhcCOI",
+      "slug": "negah-ravankav-82qztlhccoi",
+      "allSlugs": [
+        "negah-ravankav-82qztlhccoi"
+      ],
+      "sourceLang": "fa",
+      "durationSec": 1218,
+      "titleFa": "نگاه روان‌کاو: ناموس چیست؟",
       "seriesSlug": "negah-e-ravankav",
       "pillar": "psychoanalysis"
     },
     {
-      "youtubeVideoId": "H1SkoIfyOfA",
-      "slug": "video-6757",
+      "youtubeVideoId": "9y-l4HVywTE",
+      "slug": "ravankavi-karbordi-9yl4hvywte",
       "allSlugs": [
-        "video-6757",
-        "video-6557"
+        "ravankavi-karbordi-9yl4hvywte"
+      ],
+      "sourceLang": "fa",
+      "durationSec": 1243,
+      "titleFa": "چهارمین همایش روان پژوه های ایرانی: دیگری و روان ما - بهار 2015 - شهر لندن 12",
+      "seriesSlug": "ravankavi-karbordi",
+      "pillar": "psychoanalysis"
+    },
+    {
+      "youtubeVideoId": "LYg1Cr1AGq8",
+      "slug": "festival-diversite-culturel-unesco-201-lyg1cr1agq8",
+      "allSlugs": [
+        "festival-diversite-culturel-unesco-201-lyg1cr1agq8"
+      ],
+      "sourceLang": "fa",
+      "durationSec": 1244,
+      "titleFa": "Festival diversité culturel unesco 2011 part 2",
+      "seriesSlug": "unesco-2009",
+      "pillar": "art_calligraphy"
+    },
+    {
+      "youtubeVideoId": "dpD0ebzXuWE",
+      "slug": "ravanpajoohi-dpd0ebzxuwe",
+      "allSlugs": [
+        "ravanpajoohi-dpd0ebzxuwe"
+      ],
+      "sourceLang": "fa",
+      "durationSec": 1249,
+      "titleFa": "در روان‌پژوهی: نقش روانکار در حضور اجتماعی",
+      "seriesSlug": "dar-ravanpajoohi-ba-makaremi",
+      "pillar": "psychoanalysis"
+    },
+    {
+      "youtubeVideoId": "qQXScrnh32Q",
+      "slug": "ravankavi-karbordi-qqxscrnh32q",
+      "allSlugs": [
+        "ravankavi-karbordi-qqxscrnh32q"
+      ],
+      "sourceLang": "fa",
+      "durationSec": 1279,
+      "titleFa": "چهارمین همایش روان پژوه های ایرانی: دیگری و روان ما - بهار 2015 - شهر لندن 14",
+      "seriesSlug": "ravankavi-karbordi",
+      "pillar": "psychoanalysis"
+    },
+    {
+      "youtubeVideoId": "7IzSuT8hOE8",
+      "slug": "ravankavi-karbordi-7izsut8hoe8",
+      "allSlugs": [
+        "ravankavi-karbordi-7izsut8hoe8"
+      ],
+      "sourceLang": "fa",
+      "durationSec": 1284,
+      "titleFa": "چهارمین همایش روان پژوه های ایرانی: دیگری و روان ما - بهار 2015 - شهر لندن 13",
+      "seriesSlug": "ravankavi-karbordi",
+      "pillar": "psychoanalysis"
+    },
+    {
+      "youtubeVideoId": "7fHX-XQv9S4",
+      "slug": "ravanpajoohi-7fhxxqv9s4",
+      "allSlugs": [
+        "ravanpajoohi-7fhxxqv9s4"
+      ],
+      "sourceLang": "fa",
+      "durationSec": 1300,
+      "titleFa": "در روان‌پژوهی: نمونه ای از مراجعین روانکاوان، پدری که نیست",
+      "seriesSlug": "dar-ravanpajoohi-ba-makaremi",
+      "pillar": "psychoanalysis"
+    },
+    {
+      "youtubeVideoId": "0jMPK-n488w",
+      "slug": "ravanpajoohi-0jmpkn488w",
+      "allSlugs": [
+        "ravanpajoohi-0jmpkn488w"
+      ],
+      "sourceLang": "fa",
+      "durationSec": 1311,
+      "titleFa": "در روان‌پژوهی: نمونه ای از مراجعین روانکاوان",
+      "seriesSlug": "dar-ravanpajoohi-ba-makaremi",
+      "pillar": "psychoanalysis"
+    },
+    {
+      "youtubeVideoId": "lneb9YnQ2As",
+      "slug": "ravanpajoohi-lneb9ynq2as",
+      "allSlugs": [
+        "ravanpajoohi-lneb9ynq2as"
+      ],
+      "sourceLang": "fa",
+      "durationSec": 1323,
+      "titleFa": "در روان‌پژوهی: همانطور که با خودم‌ حرف می زنم.",
+      "seriesSlug": "dar-ravanpajoohi-ba-makaremi",
+      "pillar": "psychoanalysis"
+    },
+    {
+      "youtubeVideoId": "8TibTZX2xU4",
+      "slug": "ravanpajoohi-8tibtzx2xu4",
+      "allSlugs": [
+        "ravanpajoohi-8tibtzx2xu4"
+      ],
+      "sourceLang": "fa",
+      "durationSec": 1327,
+      "titleFa": "در روان‌پژوهی: نقش رسانه‌ها در برقراری سلامت روان جامعه",
+      "seriesSlug": "dar-ravanpajoohi-ba-makaremi",
+      "pillar": "psychoanalysis"
+    },
+    {
+      "youtubeVideoId": "ki8UkbmmTP0",
+      "slug": "ravanpajoohi-ki8ukbmmtp0",
+      "allSlugs": [
+        "ravanpajoohi-ki8ukbmmtp0"
+      ],
+      "sourceLang": "fa",
+      "durationSec": 1330,
+      "titleFa": "در روان‌پژوهی: سوپرویزیون چیست؟",
+      "seriesSlug": "dar-ravanpajoohi-ba-makaremi",
+      "pillar": "psychoanalysis"
+    },
+    {
+      "youtubeVideoId": "CJ8o8EijOBQ",
+      "slug": "ravanpajoohi-cj8o8eijobq",
+      "allSlugs": [
+        "ravanpajoohi-cj8o8eijobq"
+      ],
+      "sourceLang": "fa",
+      "durationSec": 1343,
+      "titleFa": "در روان‌پژوهی: نقش شعر در فرهنگ ها",
+      "seriesSlug": "dar-ravanpajoohi-ba-makaremi",
+      "pillar": "psychoanalysis"
+    },
+    {
+      "youtubeVideoId": "yLwxiDf_3xY",
+      "slug": "ravankavi-karbordi-ylwxidf3xy",
+      "allSlugs": [
+        "ravankavi-karbordi-ylwxidf3xy"
+      ],
+      "sourceLang": "fa",
+      "durationSec": 1362,
+      "titleFa": "اعدام در ملاء عام از زاویه روانشناسی-مصاحبه با حسن مکارمی-۲۹ مه ۲۰۱۵",
+      "seriesSlug": "ravankavi-karbordi",
+      "pillar": "human_rights_dadkhahi"
+    },
+    {
+      "youtubeVideoId": "QrxtPrDuej8",
+      "slug": "ravanpajoohi-qrxtprduej8",
+      "allSlugs": [
+        "ravanpajoohi-qrxtprduej8"
+      ],
+      "sourceLang": "fa",
+      "durationSec": 1369,
+      "titleFa": "در روان‌پژوهی: هویت فردی در جامعه",
+      "seriesSlug": "dar-ravanpajoohi-ba-makaremi",
+      "pillar": "psychoanalysis"
+    },
+    {
+      "youtubeVideoId": "cONHyUCv6q8",
+      "slug": "negah-ravankav-conhyucv6q8",
+      "allSlugs": [
+        "negah-ravankav-conhyucv6q8"
+      ],
+      "sourceLang": "fa",
+      "durationSec": 1375,
+      "titleFa": "نگاه روان‌کاو: چرا در جهان امروز کرونا می تواند نقش بازی کند؟",
+      "seriesSlug": "negah-e-ravankav",
+      "pillar": "psychoanalysis"
+    },
+    {
+      "youtubeVideoId": "zIbR_f3HnQc",
+      "slug": "ravanpajoohi-zibrf3hnqc",
+      "allSlugs": [
+        "ravanpajoohi-zibrf3hnqc"
       ],
       "sourceLang": "fa",
       "durationSec": 1385,
-      "titleFa": "در روان پژوهی با دکتر حسن مکارمی: بخش شصت و چهار (نقش روانپژوهان در جامعه بحران)",
+      "titleFa": "در روان‌پژوهی: پاسخ به پرسش",
       "seriesSlug": "dar-ravanpajoohi-ba-makaremi",
       "pillar": "psychoanalysis"
     },
     {
-      "youtubeVideoId": "03-vM42Tbzc",
-      "slug": "video-6584",
+      "youtubeVideoId": "nJQ-Jl3de6w",
+      "slug": "ravanpajoohi-njqjl3de6w",
       "allSlugs": [
-        "video-6584"
+        "ravanpajoohi-njqjl3de6w"
       ],
       "sourceLang": "fa",
-      "durationSec": 1408,
-      "titleFa": "در روان پژوهی با دکتر حسن مکارمی: بخش شصت و سه (لایه‌های ترس)",
+      "durationSec": 1396,
+      "titleFa": "در روان‌پژوهی: شعر و کارکرد روان ما",
       "seriesSlug": "dar-ravanpajoohi-ba-makaremi",
       "pillar": "psychoanalysis"
     },
     {
-      "youtubeVideoId": "bO-c4D14sAQ",
-      "slug": "video-6582",
+      "youtubeVideoId": "AUNlSasTYq8",
+      "slug": "ravanpajoohi-aunlsastyq8",
       "allSlugs": [
-        "video-6582"
+        "ravanpajoohi-aunlsastyq8"
       ],
       "sourceLang": "fa",
-      "durationSec": 1430,
-      "titleFa": "در روان پژوهی با دکتر حسن مکارمی: بخش شصت و دو (میدانهای روان پژوهی)",
+      "durationSec": 1402,
+      "titleFa": "در روان‌پژوهی: شفافیت؛ هم راه و هم درمان",
       "seriesSlug": "dar-ravanpajoohi-ba-makaremi",
       "pillar": "psychoanalysis"
     },
     {
-      "youtubeVideoId": "670wrnELyu8",
-      "slug": "video-6623",
+      "youtubeVideoId": "P-qjHfK1QzU",
+      "slug": "negah-ravankav-pqjhfk1qzu",
       "allSlugs": [
-        "video-6623"
+        "negah-ravankav-pqjhfk1qzu"
       ],
       "sourceLang": "fa",
-      "durationSec": 1430,
-      "titleFa": "برنامه افق از صدای آمریکا(ظهور طبقه نوکیسه در ایران)",
-      "seriesSlug": "general",
-      "pillar": "psychoanalysis"
-    },
-    {
-      "youtubeVideoId": "wMcBStDEyEY",
-      "slug": "loshtar-67-hafezeh-tarykhi",
-      "allSlugs": [
-        "loshtar-67-hafezeh-tarykhi"
-      ],
-      "sourceLang": "fa",
-      "durationSec": 1432,
-      "titleFa": "کشتار ۶۷ - حافظه تاریخی",
-      "seriesSlug": "sedaye-sokhan-eshgh-hafez",
-      "pillar": "human_rights_dadkhahi"
-    },
-    {
-      "youtubeVideoId": "1RVQEa04oKQ",
-      "slug": "video-6580",
-      "allSlugs": [
-        "video-6580"
-      ],
-      "sourceLang": "fa",
-      "durationSec": 1448,
-      "titleFa": "نگاه روانکاو با دکتر حسن مکارمی: بخش شصت و دو (پیانو با چهار دست)",
+      "durationSec": 1402,
+      "titleFa": "نگاه روان‌کاو: بحران مدیریت در جامعه ایران",
       "seriesSlug": "negah-e-ravankav",
       "pillar": "psychoanalysis"
     },
     {
-      "youtubeVideoId": "Gtrq10VhSGg",
-      "slug": "video-6755",
+      "youtubeVideoId": "37Mq8-T7jo4",
+      "slug": "ravanpajoohi-37mq8t7jo4",
       "allSlugs": [
-        "video-6755",
-        "video-6555"
+        "ravanpajoohi-37mq8t7jo4"
+      ],
+      "sourceLang": "fa",
+      "durationSec": 1403,
+      "titleFa": "در روان‌پژوهی: روان و پدیده تحمل",
+      "seriesSlug": "dar-ravanpajoohi-ba-makaremi",
+      "pillar": "psychoanalysis"
+    },
+    {
+      "youtubeVideoId": "MTL2yM6irSE",
+      "slug": "negah-ravankav-mtl2ym6irse",
+      "allSlugs": [
+        "negah-ravankav-mtl2ym6irse"
+      ],
+      "sourceLang": "fa",
+      "durationSec": 1407,
+      "titleFa": "نگاه روان‌کاو: سنت قدرت",
+      "seriesSlug": "negah-e-ravankav",
+      "pillar": "psychoanalysis"
+    },
+    {
+      "youtubeVideoId": "I7_7fNP9mB0",
+      "slug": "ravanpajoohi-i77fnp9mb0",
+      "allSlugs": [
+        "ravanpajoohi-i77fnp9mb0"
+      ],
+      "sourceLang": "fa",
+      "durationSec": 1411,
+      "titleFa": "در روان‌پژوهی: همجنس خواهی در ایران امروز",
+      "seriesSlug": "dar-ravanpajoohi-ba-makaremi",
+      "pillar": "psychoanalysis"
+    },
+    {
+      "youtubeVideoId": "Qa_tKpEnG4s",
+      "slug": "ravanpajoohi-qatkpeng4s",
+      "allSlugs": [
+        "ravanpajoohi-qatkpeng4s"
+      ],
+      "sourceLang": "fa",
+      "durationSec": 1412,
+      "titleFa": "در روان‌پژوهی: بی تفاوتی فرهنگی",
+      "seriesSlug": "dar-ravanpajoohi-ba-makaremi",
+      "pillar": "psychoanalysis"
+    },
+    {
+      "youtubeVideoId": "HQLe4_4BuIQ",
+      "slug": "hassan-makaremi-hqle44buiq",
+      "allSlugs": [
+        "hassan-makaremi-hqle44buiq"
+      ],
+      "sourceLang": "fa",
+      "durationSec": 1436,
+      "titleFa": "Hassan Makaremi نگاهی دیگر بر خودکشی : دکتر حسن مکارمی قسمت سوم نوامبر ۲۰۱۹",
+      "seriesSlug": "ravankavi-karbordi",
+      "pillar": "psychoanalysis"
+    },
+    {
+      "youtubeVideoId": "iTi9wQhxiOs",
+      "slug": "ravanpajoohi-iti9wqhxios",
+      "allSlugs": [
+        "ravanpajoohi-iti9wqhxios"
+      ],
+      "sourceLang": "fa",
+      "durationSec": 1442,
+      "titleFa": "در روان‌پژوهی: بی طرفی روان‌کاو",
+      "seriesSlug": "dar-ravanpajoohi-ba-makaremi",
+      "pillar": "psychoanalysis"
+    },
+    {
+      "youtubeVideoId": "gEm-NkFiKeU",
+      "slug": "ravanpajoohi-gemnkfikeu",
+      "allSlugs": [
+        "ravanpajoohi-gemnkfikeu"
+      ],
+      "sourceLang": "fa",
+      "durationSec": 1444,
+      "titleFa": "در روان‌پژوهی: روان، تن، جان، ژوئیسانس",
+      "seriesSlug": "dar-ravanpajoohi-ba-makaremi",
+      "pillar": "psychoanalysis"
+    },
+    {
+      "youtubeVideoId": "fdQIMhmjiq4",
+      "slug": "ravanpajoohi-fdqimhmjiq4",
+      "allSlugs": [
+        "ravanpajoohi-fdqimhmjiq4"
+      ],
+      "sourceLang": "fa",
+      "durationSec": 1444,
+      "titleFa": "در روان‌پژوهی: چاپ یک کتاب؛ درآمدی بر خوانش لکان نوشته ژویل در",
+      "seriesSlug": "dar-ravanpajoohi-ba-makaremi",
+      "pillar": "psychoanalysis"
+    },
+    {
+      "youtubeVideoId": "c0h-iSgAHvY",
+      "slug": "negah-ravankav-c0hisgahvy",
+      "allSlugs": [
+        "negah-ravankav-c0hisgahvy"
+      ],
+      "sourceLang": "fa",
+      "durationSec": 1446,
+      "titleFa": "نگاه روان‌کاو: قدرت سنت",
+      "seriesSlug": "negah-e-ravankav",
+      "pillar": "psychoanalysis"
+    },
+    {
+      "youtubeVideoId": "C5uraAbRt6g",
+      "slug": "ravanpajoohi-c5uraabrt6g",
+      "allSlugs": [
+        "ravanpajoohi-c5uraabrt6g"
+      ],
+      "sourceLang": "fa",
+      "durationSec": 1447,
+      "titleFa": "در روان‌پژوهی: باز هم در مورد حوزه های روانشناختی",
+      "seriesSlug": "dar-ravanpajoohi-ba-makaremi",
+      "pillar": "psychoanalysis"
+    },
+    {
+      "youtubeVideoId": "JbYeL1T_sc4",
+      "slug": "ravanpajoohi-jbyel1tsc4",
+      "allSlugs": [
+        "ravanpajoohi-jbyel1tsc4"
+      ],
+      "sourceLang": "fa",
+      "durationSec": 1450,
+      "titleFa": "در روان‌پژوهی: جنگ و روان ما",
+      "seriesSlug": "dar-ravanpajoohi-ba-makaremi",
+      "pillar": "psychoanalysis"
+    },
+    {
+      "youtubeVideoId": "ceyL09BqoeU",
+      "slug": "ravanpajoohi-ceyl09bqoeu",
+      "allSlugs": [
+        "ravanpajoohi-ceyl09bqoeu"
+      ],
+      "sourceLang": "fa",
+      "durationSec": 1454,
+      "titleFa": "در روان‌پژوهی: موضع روان ما",
+      "seriesSlug": "dar-ravanpajoohi-ba-makaremi",
+      "pillar": "psychoanalysis"
+    },
+    {
+      "youtubeVideoId": "WDahsxdrhLk",
+      "slug": "ravanpajoohi-wdahsxdrhlk",
+      "allSlugs": [
+        "ravanpajoohi-wdahsxdrhlk"
+      ],
+      "sourceLang": "fa",
+      "durationSec": 1455,
+      "titleFa": "در روان‌پژوهی: آیا ساختار ناخودآگاه بر مبنای اختلاف فرهنگی تغییر می کند؟",
+      "seriesSlug": "dar-ravanpajoohi-ba-makaremi",
+      "pillar": "psychoanalysis"
+    },
+    {
+      "youtubeVideoId": "32XE65Mnvms",
+      "slug": "ravanpajoohi-32xe65mnvms",
+      "allSlugs": [
+        "ravanpajoohi-32xe65mnvms"
+      ],
+      "sourceLang": "fa",
+      "durationSec": 1463,
+      "titleFa": "در روان‌پژوهی: انتخاب روان‌کاو",
+      "seriesSlug": "dar-ravanpajoohi-ba-makaremi",
+      "pillar": "psychoanalysis"
+    },
+    {
+      "youtubeVideoId": "vApJjxmyqSg",
+      "slug": "negah-jameeh-vapjjxmyqsg",
+      "allSlugs": [
+        "negah-jameeh-vapjjxmyqsg"
+      ],
+      "sourceLang": "fa",
+      "durationSec": 1464,
+      "titleFa": "آیا ساختار روانی آدمی در پیدایش و رشد خشونت های جمعی نقشی دارد؟",
+      "seriesSlug": "negah-be-jameeh",
+      "pillar": "cultural_strategy"
+    },
+    {
+      "youtubeVideoId": "kM1iFI_Mm_o",
+      "slug": "ravanpajoohi-km1ifimmo",
+      "allSlugs": [
+        "ravanpajoohi-km1ifimmo"
       ],
       "sourceLang": "fa",
       "durationSec": 1466,
-      "titleFa": "در روان پژوهی با دکتر حسن مکارمی: بخش شصت و پنج (روان ما و مرگ)",
+      "titleFa": "در روان‌پژوهی: تجربه آموزش روانکاوان در ایران عزیز",
       "seriesSlug": "dar-ravanpajoohi-ba-makaremi",
       "pillar": "psychoanalysis"
     },
     {
-      "youtubeVideoId": "Tv6T741JxKk",
-      "slug": "video-6672",
+      "youtubeVideoId": "vGGYlBLY984",
+      "slug": "ravanpajoohi-vggylbly984",
       "allSlugs": [
-        "video-6672"
+        "ravanpajoohi-vggylbly984"
       ],
       "sourceLang": "fa",
-      "durationSec": 1481,
-      "titleFa": "در روان پژوهی: بررسی گفتارها ۲:",
+      "durationSec": 1472,
+      "titleFa": "در روان‌پژوهی: یک روانکار کیست؟",
       "seriesSlug": "dar-ravanpajoohi-ba-makaremi",
       "pillar": "psychoanalysis"
     },
     {
-      "youtubeVideoId": "ybbDHHhx_ds",
-      "slug": "video-6658",
+      "youtubeVideoId": "Or6pykneLtI",
+      "slug": "ravanpajoohi-or6pyknelti",
       "allSlugs": [
-        "video-6658"
+        "ravanpajoohi-or6pyknelti"
       ],
       "sourceLang": "fa",
-      "durationSec": 1491,
-      "titleFa": "نگاه روانکاو با دکتر حسن مکارمی: بخش پنجاه و چهار (نامه شماره ۴۵)",
+      "durationSec": 1476,
+      "titleFa": "در روان‌پژوهی: چرا نام افراد تا این حد مهم است؟",
+      "seriesSlug": "dar-ravanpajoohi-ba-makaremi",
+      "pillar": "psychoanalysis"
+    },
+    {
+      "youtubeVideoId": "lldOEnUg1_c",
+      "slug": "ravankavi-karbordi-lldoenug1c",
+      "allSlugs": [
+        "ravankavi-karbordi-lldoenug1c"
+      ],
+      "sourceLang": "fa",
+      "durationSec": 1483,
+      "titleFa": "سومین همایش روان پژوه های ایرانی: خشونت و روان ما - بهار 2014 - شهر کلن 6",
+      "seriesSlug": "ravankavi-karbordi",
+      "pillar": "psychoanalysis"
+    },
+    {
+      "youtubeVideoId": "fcVXWTVUNB0",
+      "slug": "ravanpajoohi-fcvxwtvunb0",
+      "allSlugs": [
+        "ravanpajoohi-fcvxwtvunb0"
+      ],
+      "sourceLang": "fa",
+      "durationSec": 1497,
+      "titleFa": "در روان‌پژوهی: شناخت روان و آسیب های آن برای زندگی مناسب تر",
+      "seriesSlug": "dar-ravanpajoohi-ba-makaremi",
+      "pillar": "psychoanalysis"
+    },
+    {
+      "youtubeVideoId": "Yw4jpobEm2I",
+      "slug": "ravanpajoohi-yw4jpobem2i",
+      "allSlugs": [
+        "ravanpajoohi-yw4jpobem2i"
+      ],
+      "sourceLang": "fa",
+      "durationSec": 1500,
+      "titleFa": "در روان‌پژوهی: بهداشت روان و جامعه ما",
+      "seriesSlug": "dar-ravanpajoohi-ba-makaremi",
+      "pillar": "psychoanalysis"
+    },
+    {
+      "youtubeVideoId": "KOukY7VRxAc",
+      "slug": "ravanpajoohi-kouky7vrxac",
+      "allSlugs": [
+        "ravanpajoohi-kouky7vrxac"
+      ],
+      "sourceLang": "fa",
+      "durationSec": 1505,
+      "titleFa": "در روان‌پژوهی: تاریکی های امر جنسی",
+      "seriesSlug": "dar-ravanpajoohi-ba-makaremi",
+      "pillar": "psychoanalysis"
+    },
+    {
+      "youtubeVideoId": "zSk9N8hXls8",
+      "slug": "ravanpajoohi-zsk9n8hxls8",
+      "allSlugs": [
+        "ravanpajoohi-zsk9n8hxls8"
+      ],
+      "sourceLang": "fa",
+      "durationSec": 1505,
+      "titleFa": "در روان‌پژوهی: نقش زمان در کار بر روان",
+      "seriesSlug": "dar-ravanpajoohi-ba-makaremi",
+      "pillar": "psychoanalysis"
+    },
+    {
+      "youtubeVideoId": "yQC28EGHI8o",
+      "slug": "negah-ravankav-yqc28eghi8o",
+      "allSlugs": [
+        "negah-ravankav-yqc28eghi8o"
+      ],
+      "sourceLang": "fa",
+      "durationSec": 1509,
+      "titleFa": "نگاه روان‌کاو: سرزمین فرهنگی ایران ۵",
       "seriesSlug": "negah-e-ravankav",
       "pillar": "psychoanalysis"
     },
     {
-      "youtubeVideoId": "Z6XjWKOooGs",
-      "slug": "video-6661",
+      "youtubeVideoId": "k56UyV22VUE",
+      "slug": "ravanpajoohi-k56uyv22vue",
       "allSlugs": [
-        "video-6661"
+        "ravanpajoohi-k56uyv22vue"
       ],
       "sourceLang": "fa",
-      "durationSec": 1494,
-      "titleFa": "در روان پژوهی با دکتر حسن مکارمی: بخش شصت و شش (روان ما پیش و پس از کرونا ویروس)",
+      "durationSec": 1511,
+      "titleFa": "در روان‌پژوهی: انتهای یک روان‌کاوی ۲",
       "seriesSlug": "dar-ravanpajoohi-ba-makaremi",
       "pillar": "psychoanalysis"
     },
     {
-      "youtubeVideoId": "1P4QUP2aiPg",
-      "slug": "video-6592",
+      "youtubeVideoId": "uOWDt0f9sC8",
+      "slug": "ravanpajoohi-uowdt0f9sc8",
       "allSlugs": [
-        "video-6592"
+        "ravanpajoohi-uowdt0f9sc8"
       ],
       "sourceLang": "fa",
-      "durationSec": 1512,
-      "titleFa": "در روان پژوهی با دکتر حسن مکارمی: بخش شصت و یک (رابطه سنت و خرافات)",
+      "durationSec": 1511,
+      "titleFa": "در روان‌پژوهی: آیا صاحبان حرفه های وابسته به بهداشت و سلامت روان خود مصون از هر لغزش هستند",
       "seriesSlug": "dar-ravanpajoohi-ba-makaremi",
       "pillar": "psychoanalysis"
     },
     {
-      "youtubeVideoId": "aGYsHa6QvIU",
-      "slug": "video-6691",
+      "youtubeVideoId": "a3Rl3TP-qaY",
+      "slug": "sokhanrani-a3rl3tpqay",
       "allSlugs": [
-        "video-6691"
+        "sokhanrani-a3rl3tpqay"
       ],
       "sourceLang": "fa",
-      "durationSec": 1517,
-      "titleFa": "در روان پژوهی با دکتر حسن مکارمی: بخش پنجاه و دو (ارزش‌های انسانی)",
-      "seriesSlug": "dar-ravanpajoohi-ba-makaremi",
-      "pillar": "psychoanalysis"
-    },
-    {
-      "youtubeVideoId": "c4-d0-rUfHU",
-      "slug": "video-6702",
-      "allSlugs": [
-        "video-6702"
-      ],
-      "sourceLang": "fa",
-      "durationSec": 1539,
-      "titleFa": "در روان پژوهی: روان‌کاوی کاربردی",
-      "seriesSlug": "dar-ravanpajoohi-ba-makaremi",
-      "pillar": "psychoanalysis"
-    },
-    {
-      "youtubeVideoId": "goeDZO2Mrlg",
-      "slug": "hadesebeirut",
-      "allSlugs": [
-        "hadesebeirut"
-      ],
-      "sourceLang": "fa",
-      "durationSec": 1557,
-      "titleFa": "نگاه روانکاو: بررسی و نتیجه گیری از حادثه بندر بیروت",
-      "seriesSlug": "negah-e-ravankav",
-      "pillar": "psychoanalysis"
-    },
-    {
-      "youtubeVideoId": "4_JmQ5HntN8",
-      "slug": "video-6627",
-      "allSlugs": [
-        "video-6627"
-      ],
-      "sourceLang": "fa",
-      "durationSec": 1562,
-      "titleFa": "در روان پژوهی با دکتر حسن مکارمی: بخش پنجاه و نه (باستان شناسی شناخت)",
-      "seriesSlug": "dar-ravanpajoohi-ba-makaremi",
-      "pillar": "psychoanalysis"
-    },
-    {
-      "youtubeVideoId": "er4RVWPJtZY",
-      "slug": "video-6645",
-      "allSlugs": [
-        "video-6645"
-      ],
-      "sourceLang": "fa",
-      "durationSec": 1573,
-      "titleFa": "در روان پژوهی با دکتر حسن مکارمی: بخش پنجاه و هفت (رابطه روانکار و مراجع در فرهنگ ما)",
-      "seriesSlug": "dar-ravanpajoohi-ba-makaremi",
-      "pillar": "psychoanalysis"
-    },
-    {
-      "youtubeVideoId": "vxfCch2wzcA",
-      "slug": "video-6667",
-      "allSlugs": [
-        "video-6667"
-      ],
-      "sourceLang": "fa",
-      "durationSec": 1581,
-      "titleFa": "در روان پژوهی: سره و ناسره در روان پژوهی",
-      "seriesSlug": "dar-ravanpajoohi-ba-makaremi",
-      "pillar": "psychoanalysis"
-    },
-    {
-      "youtubeVideoId": "2PsBwO18R4g",
-      "slug": "video-6668",
-      "allSlugs": [
-        "video-6668"
-      ],
-      "sourceLang": "fa",
-      "durationSec": 1581,
-      "titleFa": "نگاه روانکاو با دکتر حسن مکارمی: بخش پنجاه و پنج (حوادث اخیر در ایران)",
-      "seriesSlug": "negah-e-ravankav",
-      "pillar": "psychoanalysis"
-    },
-    {
-      "youtubeVideoId": "2yNredLYZ3U",
-      "slug": "video-6604",
-      "allSlugs": [
-        "video-6604"
-      ],
-      "sourceLang": "fa",
-      "durationSec": 1590,
-      "titleFa": "نگاه روانکاو: تاثیر کرونا در رابطه خرافات و علم در جامعه مدنی",
-      "seriesSlug": "negah-e-ravankav",
-      "pillar": "psychoanalysis"
-    },
-    {
-      "youtubeVideoId": "TiAh-bna_og",
-      "slug": "video-6650",
-      "allSlugs": [
-        "video-6650"
-      ],
-      "sourceLang": "fa",
-      "durationSec": 1592,
-      "titleFa": "در روان پژوهی با دکتر حسن مکارمی: بخش پنجاه و شش : جامعه در بحران دروغ",
-      "seriesSlug": "dar-ravanpajoohi-ba-makaremi",
-      "pillar": "psychoanalysis"
-    },
-    {
-      "youtubeVideoId": "l6Y2ikfDjsk",
-      "slug": "video-6693",
-      "allSlugs": [
-        "video-6693"
-      ],
-      "sourceLang": "fa",
-      "durationSec": 1599,
-      "titleFa": "نگاه روانکاو: سرزمین فرهنگی ایران ۵",
-      "seriesSlug": "negah-e-ravankav",
+      "durationSec": 1516,
+      "titleFa": "زیر آسمان پاریس هفتم دسامبر 325",
+      "seriesSlug": "general",
       "pillar": "cultural_strategy"
     },
     {
-      "youtubeVideoId": "ChUP0ersSQs",
-      "slug": "video-6649",
+      "youtubeVideoId": "R_KaGvfZ-Ys",
+      "slug": "negah-ravankav-rkagvfzys",
       "allSlugs": [
-        "video-6649"
+        "negah-ravankav-rkagvfzys"
       ],
       "sourceLang": "fa",
-      "durationSec": 1630,
-      "titleFa": "نگاه روانکاو: سرزمین فرهنگی ایران ۷",
+      "durationSec": 1518,
+      "titleFa": "نگاه روان‌کاو: بخش هشتاد (تناقض در نگاه به ایران)",
       "seriesSlug": "negah-e-ravankav",
-      "pillar": "cultural_strategy"
+      "pillar": "psychoanalysis"
     },
     {
-      "youtubeVideoId": "OWExTp3e7m8",
-      "slug": "video-6594",
+      "youtubeVideoId": "X6HqhFbQBi8",
+      "slug": "ravanpajoohi-x6hqhfbqbi8",
       "allSlugs": [
-        "video-6594"
+        "ravanpajoohi-x6hqhfbqbi8"
+      ],
+      "sourceLang": "fa",
+      "durationSec": 1528,
+      "titleFa": "در روان‌پژوهی: اعتماد و روان ما",
+      "seriesSlug": "dar-ravanpajoohi-ba-makaremi",
+      "pillar": "psychoanalysis"
+    },
+    {
+      "youtubeVideoId": "Enepv6KFIh0",
+      "slug": "negah-ravankav-enepv6kfih0",
+      "allSlugs": [
+        "negah-ravankav-enepv6kfih0"
+      ],
+      "sourceLang": "fa",
+      "durationSec": 1534,
+      "titleFa": "نگاه روان‌کاو: رابطه تنگاتنگ، امنیت و آزادی",
+      "seriesSlug": "negah-e-ravankav",
+      "pillar": "psychoanalysis"
+    },
+    {
+      "youtubeVideoId": "9GHlAWSUnp4",
+      "slug": "negah-ravankav-9ghlawsunp4",
+      "allSlugs": [
+        "negah-ravankav-9ghlawsunp4"
+      ],
+      "sourceLang": "fa",
+      "durationSec": 1535,
+      "titleFa": "نگاه روان‌کاو: امید",
+      "seriesSlug": "negah-e-ravankav",
+      "pillar": "psychoanalysis"
+    },
+    {
+      "youtubeVideoId": "vakvuvXu6Do",
+      "slug": "negah-ravankav-vakvuvxu6do",
+      "allSlugs": [
+        "negah-ravankav-vakvuvxu6do"
+      ],
+      "sourceLang": "fa",
+      "durationSec": 1546,
+      "titleFa": "نگاه روان‌کاو: فرق مدرنیته و مدرنیزاسیون",
+      "seriesSlug": "negah-e-ravankav",
+      "pillar": "psychoanalysis"
+    },
+    {
+      "youtubeVideoId": "HPbL_gFwIy4",
+      "slug": "ravanpajoohi-hpblgfwiy4",
+      "allSlugs": [
+        "ravanpajoohi-hpblgfwiy4"
+      ],
+      "sourceLang": "fa",
+      "durationSec": 1550,
+      "titleFa": "در روان‌پژوهی: رابطه بین عرفان و روان ۲",
+      "seriesSlug": "dar-ravanpajoohi-ba-makaremi",
+      "pillar": "psychoanalysis"
+    },
+    {
+      "youtubeVideoId": "nYmn34bX4eY",
+      "slug": "negah-ravankav-nymn34bx4ey",
+      "allSlugs": [
+        "negah-ravankav-nymn34bx4ey"
+      ],
+      "sourceLang": "fa",
+      "durationSec": 1559,
+      "titleFa": "نگاه روان‌کاو: نگاه سیاسی و زیر بنای ارزشهای انسانی",
+      "seriesSlug": "negah-e-ravankav",
+      "pillar": "psychoanalysis"
+    },
+    {
+      "youtubeVideoId": "cl5-77e4aXI",
+      "slug": "ravanpajoohi-cl577e4axi",
+      "allSlugs": [
+        "ravanpajoohi-cl577e4axi"
+      ],
+      "sourceLang": "fa",
+      "durationSec": 1567,
+      "titleFa": "در روان‌پژوهی: روان ما و قدرت",
+      "seriesSlug": "dar-ravanpajoohi-ba-makaremi",
+      "pillar": "psychoanalysis"
+    },
+    {
+      "youtubeVideoId": "CoxbEORFoss",
+      "slug": "ravanpajoohi-coxbeorfoss",
+      "allSlugs": [
+        "ravanpajoohi-coxbeorfoss"
+      ],
+      "sourceLang": "fa",
+      "durationSec": 1568,
+      "titleFa": "در روان‌پژوهی: انسان به کجا میرود؟",
+      "seriesSlug": "dar-ravanpajoohi-ba-makaremi",
+      "pillar": "psychoanalysis"
+    },
+    {
+      "youtubeVideoId": "uUQgFe26wi4",
+      "slug": "negah-ravankav-uuqgfe26wi4",
+      "allSlugs": [
+        "negah-ravankav-uuqgfe26wi4"
+      ],
+      "sourceLang": "fa",
+      "durationSec": 1568,
+      "titleFa": "نگاه روان‌کاو: دوران کنونی ما",
+      "seriesSlug": "negah-e-ravankav",
+      "pillar": "psychoanalysis"
+    },
+    {
+      "youtubeVideoId": "DIy5l-hf61o",
+      "slug": "negah-ravankav-diy5lhf61o",
+      "allSlugs": [
+        "negah-ravankav-diy5lhf61o"
+      ],
+      "sourceLang": "fa",
+      "durationSec": 1575,
+      "titleFa": "نگاه روان‌کاو: نقش شبکه های اجتماعی",
+      "seriesSlug": "negah-e-ravankav",
+      "pillar": "psychoanalysis"
+    },
+    {
+      "youtubeVideoId": "IaWioDt-nWs",
+      "slug": "ravankavi-karbordi-iawiodtnws",
+      "allSlugs": [
+        "ravankavi-karbordi-iawiodtnws"
+      ],
+      "sourceLang": "fa",
+      "durationSec": 1580,
+      "titleFa": "چهارمین همایش روان پژوه های ایرانی: دیگری و روان ما - بهار 2015 - شهر لندن 10",
+      "seriesSlug": "ravankavi-karbordi",
+      "pillar": "psychoanalysis"
+    },
+    {
+      "youtubeVideoId": "IwpyCVpzQ1s",
+      "slug": "ravankavi-karbordi-iwpycvpzq1s",
+      "allSlugs": [
+        "ravankavi-karbordi-iwpycvpzq1s"
+      ],
+      "sourceLang": "fa",
+      "durationSec": 1580,
+      "titleFa": "چهارمین همایش روان پژوه های ایرانی: دیگری و روان ما - بهار 2015 - شهر لندن 9",
+      "seriesSlug": "ravankavi-karbordi",
+      "pillar": "psychoanalysis"
+    },
+    {
+      "youtubeVideoId": "dUz-SWDEu1g",
+      "slug": "ravankavi-karbordi-duzswdeu1g",
+      "allSlugs": [
+        "ravankavi-karbordi-duzswdeu1g"
+      ],
+      "sourceLang": "fa",
+      "durationSec": 1580,
+      "titleFa": "چهارمین همایش روان پژوه های ایرانی: دیگری و روان ما - بهار 2015 - شهر لندن 8",
+      "seriesSlug": "ravankavi-karbordi",
+      "pillar": "psychoanalysis"
+    },
+    {
+      "youtubeVideoId": "VDaLLsAi4O8",
+      "slug": "ravanpajoohi-vdallsai4o8",
+      "allSlugs": [
+        "ravanpajoohi-vdallsai4o8"
+      ],
+      "sourceLang": "fa",
+      "durationSec": 1581,
+      "titleFa": "در روان‌پژوهی: خودکشی",
+      "seriesSlug": "dar-ravanpajoohi-ba-makaremi",
+      "pillar": "psychoanalysis"
+    },
+    {
+      "youtubeVideoId": "YIbdszCTuwU",
+      "slug": "ravankavi-karbordi-yibdszctuwu",
+      "allSlugs": [
+        "ravankavi-karbordi-yibdszctuwu"
+      ],
+      "sourceLang": "fa",
+      "durationSec": 1581,
+      "titleFa": "چهارمین همایش روان پژوه های ایرانی: دیگری و روان ما - بهار 2015 - شهر لندن 7",
+      "seriesSlug": "ravankavi-karbordi",
+      "pillar": "psychoanalysis"
+    },
+    {
+      "youtubeVideoId": "jD2YZAR4RTE",
+      "slug": "negah-ravankav-jd2yzar4rte",
+      "allSlugs": [
+        "negah-ravankav-jd2yzar4rte"
+      ],
+      "sourceLang": "fa",
+      "durationSec": 1584,
+      "titleFa": "نگاه روان‌کاو: باز هم از همبستگی بگوییم",
+      "seriesSlug": "negah-e-ravankav",
+      "pillar": "psychoanalysis"
+    },
+    {
+      "youtubeVideoId": "Gog-sSI1tJo",
+      "slug": "negah-ravankav-gogssi1tjo",
+      "allSlugs": [
+        "negah-ravankav-gogssi1tjo"
+      ],
+      "sourceLang": "fa",
+      "durationSec": 1589,
+      "titleFa": "نگاه روان‌کاو: نوآوری یا پیوستگی در سیاست؟",
+      "seriesSlug": "negah-e-ravankav",
+      "pillar": "psychoanalysis"
+    },
+    {
+      "youtubeVideoId": "f5D53dosjws",
+      "slug": "ravanpajoohi-f5d53dosjws",
+      "allSlugs": [
+        "ravanpajoohi-f5d53dosjws"
+      ],
+      "sourceLang": "fa",
+      "durationSec": 1593,
+      "titleFa": "در روان‌پژوهی: آیا ما زاده می شویم؟",
+      "seriesSlug": "dar-ravanpajoohi-ba-makaremi",
+      "pillar": "psychoanalysis"
+    },
+    {
+      "youtubeVideoId": "0DRgcCxVhUI",
+      "slug": "ravanpajoohi-0drgccxvhui",
+      "allSlugs": [
+        "ravanpajoohi-0drgccxvhui"
+      ],
+      "sourceLang": "fa",
+      "durationSec": 1597,
+      "titleFa": "در روان‌پژوهی: زیگموند فروید",
+      "seriesSlug": "dar-ravanpajoohi-ba-makaremi",
+      "pillar": "psychoanalysis"
+    },
+    {
+      "youtubeVideoId": "JB7c6tYmTDI",
+      "slug": "negah-ravankav-jb7c6tymtdi",
+      "allSlugs": [
+        "negah-ravankav-jb7c6tymtdi"
+      ],
+      "sourceLang": "fa",
+      "durationSec": 1602,
+      "titleFa": "نگاه روان‌کاو: اسرار حضور انسان در هستی",
+      "seriesSlug": "negah-e-ravankav",
+      "pillar": "psychoanalysis"
+    },
+    {
+      "youtubeVideoId": "BoJk45B47cM",
+      "slug": "negah-ravankav-bojk45b47cm",
+      "allSlugs": [
+        "negah-ravankav-bojk45b47cm"
+      ],
+      "sourceLang": "fa",
+      "durationSec": 1607,
+      "titleFa": "نگاه روان‌کاو: پاسخ گویی مدیران ارشد سیاسی جامعه و نهادهای جامعه مدنی",
+      "seriesSlug": "negah-e-ravankav",
+      "pillar": "psychoanalysis"
+    },
+    {
+      "youtubeVideoId": "yHF3TwvyZwE",
+      "slug": "negah-ravankav-yhf3twvyzwe",
+      "allSlugs": [
+        "negah-ravankav-yhf3twvyzwe"
+      ],
+      "sourceLang": "fa",
+      "durationSec": 1609,
+      "titleFa": "نگاه روان‌کاو: استراتژی سیاسی توسعه پایدار فرهنگ محور و اقلیم نگر \"چرا توسعه\"",
+      "seriesSlug": "negah-e-ravankav",
+      "pillar": "psychoanalysis"
+    },
+    {
+      "youtubeVideoId": "nocY7I46EmI",
+      "slug": "negah-ravankav-nocy7i46emi",
+      "allSlugs": [
+        "negah-ravankav-nocy7i46emi"
+      ],
+      "sourceLang": "fa",
+      "durationSec": 1614,
+      "titleFa": "نگاه روان‌کاو: فراروی منافع ملی",
+      "seriesSlug": "negah-e-ravankav",
+      "pillar": "psychoanalysis"
+    },
+    {
+      "youtubeVideoId": "6Ubci1zqYBE",
+      "slug": "negah-ravankav-6ubci1zqybe",
+      "allSlugs": [
+        "negah-ravankav-6ubci1zqybe"
+      ],
+      "sourceLang": "fa",
+      "durationSec": 1618,
+      "titleFa": "نگاه روان‌کاو: جهان به کجا می رود",
+      "seriesSlug": "negah-e-ravankav",
+      "pillar": "psychoanalysis"
+    },
+    {
+      "youtubeVideoId": "gIncwkenvdA",
+      "slug": "negah-ravankav-gincwkenvda",
+      "allSlugs": [
+        "negah-ravankav-gincwkenvda"
+      ],
+      "sourceLang": "fa",
+      "durationSec": 1623,
+      "titleFa": "نگاه روان‌کاو: استراتژی سیاسی توسعه پایدار فرهنگ محور و اقلیم نگر و نهاد های جامعه مدنی",
+      "seriesSlug": "negah-e-ravankav",
+      "pillar": "psychoanalysis"
+    },
+    {
+      "youtubeVideoId": "qaRpl3gSlrA",
+      "slug": "ravanpajoohi-qarpl3gslra",
+      "allSlugs": [
+        "ravanpajoohi-qarpl3gslra"
+      ],
+      "sourceLang": "fa",
+      "durationSec": 1632,
+      "titleFa": "در روان‌پژوهی: مفهوم عمیق آزادی",
+      "seriesSlug": "dar-ravanpajoohi-ba-makaremi",
+      "pillar": "psychoanalysis"
+    },
+    {
+      "youtubeVideoId": "H1hOakNk3nM",
+      "slug": "negah-ravankav-h1hoaknk3nm",
+      "allSlugs": [
+        "negah-ravankav-h1hoaknk3nm"
+      ],
+      "sourceLang": "fa",
+      "durationSec": 1633,
+      "titleFa": "نگاه روان‌کاو: ارزشهای امروزین جامعه ایرانی",
+      "seriesSlug": "negah-e-ravankav",
+      "pillar": "psychoanalysis"
+    },
+    {
+      "youtubeVideoId": "UyyXi_mHFck",
+      "slug": "ravanpajoohi-uyyximhfck",
+      "allSlugs": [
+        "ravanpajoohi-uyyximhfck"
+      ],
+      "sourceLang": "fa",
+      "durationSec": 1648,
+      "titleFa": "در روان‌پژوهی: روانشناختی و شکل گیری و کاربرد لطیفه و طنز و هجو",
+      "seriesSlug": "dar-ravanpajoohi-ba-makaremi",
+      "pillar": "psychoanalysis"
+    },
+    {
+      "youtubeVideoId": "fEzWfBYVUZc",
+      "slug": "sedaye-eshgh-fezwfbyvuzc",
+      "allSlugs": [
+        "sedaye-eshgh-fezwfbyvuzc"
       ],
       "sourceLang": "fa",
       "durationSec": 1650,
-      "titleFa": "نگاه روانکاو: مشکلات بنیادی جمهوری اسلامی \"خودی\" غیرخودی:",
+      "titleFa": "صدای سخن عشق، بخش نخست: عشق",
+      "seriesSlug": "sedaye-sokhan-eshgh-hafez",
+      "pillar": "art_calligraphy"
+    },
+    {
+      "youtubeVideoId": "MBGIxrVUEvc",
+      "slug": "negah-ravankav-mbgixrvuevc",
+      "allSlugs": [
+        "negah-ravankav-mbgixrvuevc"
+      ],
+      "sourceLang": "fa",
+      "durationSec": 1653,
+      "titleFa": "نگاه روان‌کاو: بحران امروز ایران و جهان",
       "seriesSlug": "negah-e-ravankav",
       "pillar": "psychoanalysis"
     },
     {
-      "youtubeVideoId": "K3lMhzYzY0M",
-      "slug": "video-6642",
+      "youtubeVideoId": "cwyZ4tDSzUo",
+      "slug": "negah-ravankav-cwyz4tdszuo",
       "allSlugs": [
-        "video-6642"
+        "negah-ravankav-cwyz4tdszuo"
       ],
       "sourceLang": "fa",
-      "durationSec": 1671,
-      "titleFa": "نگاه روانکاو: لیست مشکلات بنیادی جمهوری اسلامی ایران",
+      "durationSec": 1664,
+      "titleFa": "نگاه روان‌کاو: خروج از بن بست و حرکت به سوی مدرنیته برای ایران عزیز بخش یک",
       "seriesSlug": "negah-e-ravankav",
-      "pillar": "cultural_strategy"
+      "pillar": "psychoanalysis"
     },
     {
-      "youtubeVideoId": "jTyhmHZWm9M",
-      "slug": "video-6677",
+      "youtubeVideoId": "5qET4Z52Wpk",
+      "slug": "negah-ravankav-5qet4z52wpk",
       "allSlugs": [
-        "video-6677"
+        "negah-ravankav-5qet4z52wpk"
+      ],
+      "sourceLang": "fa",
+      "durationSec": 1673,
+      "titleFa": "نگاه روان‌کاو: همدلی های یک روان‌کاو",
+      "seriesSlug": "negah-e-ravankav",
+      "pillar": "psychoanalysis"
+    },
+    {
+      "youtubeVideoId": "8fN8Sytru0w",
+      "slug": "negah-ravankav-8fn8sytru0w",
+      "allSlugs": [
+        "negah-ravankav-8fn8sytru0w"
+      ],
+      "sourceLang": "fa",
+      "durationSec": 1677,
+      "titleFa": "نگاه روان‌کاو: پیش از نه نیازمند آری هستیم",
+      "seriesSlug": "negah-e-ravankav",
+      "pillar": "psychoanalysis"
+    },
+    {
+      "youtubeVideoId": "NMXpHRM6WzU",
+      "slug": "ravanpajoohi-nmxphrm6wzu",
+      "allSlugs": [
+        "ravanpajoohi-nmxphrm6wzu"
       ],
       "sourceLang": "fa",
       "durationSec": 1679,
-      "titleFa": "نگاه روانکاو: سرزمین فرهنگی ایران ۶",
-      "seriesSlug": "negah-e-ravankav",
-      "pillar": "cultural_strategy"
-    },
-    {
-      "youtubeVideoId": "SmVTI--yOdY",
-      "slug": "video-6630",
-      "allSlugs": [
-        "video-6630"
-      ],
-      "sourceLang": "fa",
-      "durationSec": 1714,
-      "titleFa": "نگاه روانکاو با دکتر حسن مکارمی: بخش پنجاه و هشت (باز هم رای گیری و نه انتخابات)",
-      "seriesSlug": "negah-e-ravankav",
-      "pillar": "psychoanalysis"
-    },
-    {
-      "youtubeVideoId": "K1HepNXpx_c",
-      "slug": "video-6676",
-      "allSlugs": [
-        "video-6676"
-      ],
-      "sourceLang": "fa",
-      "durationSec": 1776,
-      "titleFa": "در روان پژوهی: بررسی گفتارها",
+      "titleFa": "در روان‌پژوهی: سخنی در مورد مراجعین حوزه روان در ایران امروز(۱)",
       "seriesSlug": "dar-ravanpajoohi-ba-makaremi",
       "pillar": "psychoanalysis"
     },
     {
-      "youtubeVideoId": "mRHlRNbel24",
-      "slug": "video-6674",
+      "youtubeVideoId": "T5A1m-t6i7Q",
+      "slug": "negah-ravankav-t5a1mt6i7q",
       "allSlugs": [
-        "video-6674"
+        "negah-ravankav-t5a1mt6i7q"
       ],
       "sourceLang": "fa",
-      "durationSec": 1788,
-      "titleFa": "نگاه روانکاو: آیا مطلوب ممکن، ممکن است؟",
+      "durationSec": 1687,
+      "titleFa": "نگاه روان‌کاو: همیاری در سازندگی ایران عزیز",
       "seriesSlug": "negah-e-ravankav",
       "pillar": "psychoanalysis"
     },
     {
-      "youtubeVideoId": "Ceetj-9fJSs",
-      "slug": "video-6660",
+      "youtubeVideoId": "vgka0sQff5I",
+      "slug": "negah-ravankav-vgka0sqff5i",
       "allSlugs": [
-        "video-6660"
+        "negah-ravankav-vgka0sqff5i"
+      ],
+      "sourceLang": "fa",
+      "durationSec": 1689,
+      "titleFa": "ارزش رقم و شاخص در گفتمان مدیران ارشد سیاسی ایران عزیز",
+      "seriesSlug": "negah-e-ravankav",
+      "pillar": "psychoanalysis"
+    },
+    {
+      "youtubeVideoId": "zpUdf0R4Pa0",
+      "slug": "ravankavi-karbordi-zpudf0r4pa0",
+      "allSlugs": [
+        "ravankavi-karbordi-zpudf0r4pa0"
+      ],
+      "sourceLang": "fa",
+      "durationSec": 1701,
+      "titleFa": "برنامه تلویزیونی پرشیانا تاک - قسمت سوم - گفتگو با دکتر حسن مکارمی، روان‌کاو و پژوهشگر",
+      "seriesSlug": "ravankavi-karbordi",
+      "pillar": "psychoanalysis"
+    },
+    {
+      "youtubeVideoId": "zA93OJKz_L0",
+      "slug": "negah-ravankav-za93ojkzl0",
+      "allSlugs": [
+        "negah-ravankav-za93ojkzl0"
+      ],
+      "sourceLang": "fa",
+      "durationSec": 1712,
+      "titleFa": "نگاه روان‌کاو: چگونه می توان بهتر زیست؟",
+      "seriesSlug": "negah-e-ravankav",
+      "pillar": "psychoanalysis"
+    },
+    {
+      "youtubeVideoId": "kwPK-tlAKp4",
+      "slug": "ravanpajoohi-kwpktlakp4",
+      "allSlugs": [
+        "ravanpajoohi-kwpktlakp4"
+      ],
+      "sourceLang": "fa",
+      "durationSec": 1722,
+      "titleFa": "در روان‌پژوهی: انتهای یک روان‌کاوی",
+      "seriesSlug": "dar-ravanpajoohi-ba-makaremi",
+      "pillar": "psychoanalysis"
+    },
+    {
+      "youtubeVideoId": "x3w0a0Vi3PY",
+      "slug": "negah-ravankav-x3w0a0vi3py",
+      "allSlugs": [
+        "negah-ravankav-x3w0a0vi3py"
+      ],
+      "sourceLang": "fa",
+      "durationSec": 1727,
+      "titleFa": "نگاه روان‌کاو: چگونگی نگاه روان‌کاو",
+      "seriesSlug": "negah-e-ravankav",
+      "pillar": "psychoanalysis"
+    },
+    {
+      "youtubeVideoId": "_IF7kKWhML4",
+      "slug": "negah-ravankav-if7kkwhml4",
+      "allSlugs": [
+        "negah-ravankav-if7kkwhml4"
+      ],
+      "sourceLang": "fa",
+      "durationSec": 1730,
+      "titleFa": "نگاه روان‌کاو: ارزیابی ۹۹ برنامه گذشته",
+      "seriesSlug": "negah-e-ravankav",
+      "pillar": "psychoanalysis"
+    },
+    {
+      "youtubeVideoId": "uszG9sITVec",
+      "slug": "negah-ravankav-uszg9sitvec",
+      "allSlugs": [
+        "negah-ravankav-uszg9sitvec"
+      ],
+      "sourceLang": "fa",
+      "durationSec": 1731,
+      "titleFa": "نگاه روان‌کاو: فقط منافع ملی و منافع مردم ایران",
+      "seriesSlug": "negah-e-ravankav",
+      "pillar": "psychoanalysis"
+    },
+    {
+      "youtubeVideoId": "H4BZcUToBmc",
+      "slug": "ravanpajoohi-h4bzcutobmc",
+      "allSlugs": [
+        "ravanpajoohi-h4bzcutobmc"
+      ],
+      "sourceLang": "fa",
+      "durationSec": 1734,
+      "titleFa": "در روان‌پژوهی: روان نه روح",
+      "seriesSlug": "dar-ravanpajoohi-ba-makaremi",
+      "pillar": "psychoanalysis"
+    },
+    {
+      "youtubeVideoId": "265NPOkWlSg",
+      "slug": "ravanpajoohi-265npokwlsg",
+      "allSlugs": [
+        "ravanpajoohi-265npokwlsg"
+      ],
+      "sourceLang": "fa",
+      "durationSec": 1746,
+      "titleFa": "در روان‌پژوهی: دیوانه, دیوانگی و فرهنگ",
+      "seriesSlug": "dar-ravanpajoohi-ba-makaremi",
+      "pillar": "psychoanalysis"
+    },
+    {
+      "youtubeVideoId": "D5SZExAMiQk",
+      "slug": "ravanpajoohi-d5szexamiqk",
+      "allSlugs": [
+        "ravanpajoohi-d5szexamiqk"
+      ],
+      "sourceLang": "fa",
+      "durationSec": 1746,
+      "titleFa": "در روان‌پژوهی: روانشناختی بین رشته ای",
+      "seriesSlug": "dar-ravanpajoohi-ba-makaremi",
+      "pillar": "psychoanalysis"
+    },
+    {
+      "youtubeVideoId": "qxSWBE0SygY",
+      "slug": "ravanpajoohi-qxswbe0sygy",
+      "allSlugs": [
+        "ravanpajoohi-qxswbe0sygy"
+      ],
+      "sourceLang": "fa",
+      "durationSec": 1754,
+      "titleFa": "در روان‌پژوهی: شنیدن صدای خود",
+      "seriesSlug": "dar-ravanpajoohi-ba-makaremi",
+      "pillar": "psychoanalysis"
+    },
+    {
+      "youtubeVideoId": "urLfG_JSg5s",
+      "slug": "negah-ravankav-urlfgjsg5s",
+      "allSlugs": [
+        "negah-ravankav-urlfgjsg5s"
+      ],
+      "sourceLang": "fa",
+      "durationSec": 1763,
+      "titleFa": "نگاه روان‌کاو: همبستگی ملی",
+      "seriesSlug": "negah-e-ravankav",
+      "pillar": "psychoanalysis"
+    },
+    {
+      "youtubeVideoId": "gFvIrO8XOM8",
+      "slug": "ravanpajoohi-gfviro8xom8",
+      "allSlugs": [
+        "ravanpajoohi-gfviro8xom8"
+      ],
+      "sourceLang": "fa",
+      "durationSec": 1786,
+      "titleFa": "در روان‌پژوهی: نکته هایی در مورد مشاوره در روانشناختی ۱",
+      "seriesSlug": "dar-ravanpajoohi-ba-makaremi",
+      "pillar": "psychoanalysis"
+    },
+    {
+      "youtubeVideoId": "scMGbBFtqFs",
+      "slug": "sedaye-eshgh-scmgbbftqfs",
+      "allSlugs": [
+        "sedaye-eshgh-scmgbbftqfs"
+      ],
+      "sourceLang": "fa",
+      "durationSec": 1802,
+      "titleFa": "صدای سخن عشق (حافظ): بخش سی و یک",
+      "seriesSlug": "sedaye-sokhan-eshgh-hafez",
+      "pillar": "art_calligraphy"
+    },
+    {
+      "youtubeVideoId": "3HA2niDJgMw",
+      "slug": "negah-ravankav-3ha2nidjgmw",
+      "allSlugs": [
+        "negah-ravankav-3ha2nidjgmw"
+      ],
+      "sourceLang": "fa",
+      "durationSec": 1803,
+      "titleFa": "نگاه روان‌کاو: ابعاد آزادی انسانی",
+      "seriesSlug": "negah-e-ravankav",
+      "pillar": "psychoanalysis"
+    },
+    {
+      "youtubeVideoId": "zkyuOw9mZ1Q",
+      "slug": "ravanpajoohi-zkyuow9mz1q",
+      "allSlugs": [
+        "ravanpajoohi-zkyuow9mz1q"
       ],
       "sourceLang": "fa",
       "durationSec": 1817,
-      "titleFa": "نگاه روانکاو با دکتر حسن مکارمی: بخش شصت و پنج (کرونا و جهان امروز ما)",
+      "titleFa": "در روان‌پژوهی: الزامات آموزش یک روان‌کاو",
+      "seriesSlug": "dar-ravanpajoohi-ba-makaremi",
+      "pillar": "psychoanalysis"
+    },
+    {
+      "youtubeVideoId": "YWe864h-ZBk",
+      "slug": "negah-ravankav-ywe864hzbk",
+      "allSlugs": [
+        "negah-ravankav-ywe864hzbk"
+      ],
+      "sourceLang": "fa",
+      "durationSec": 1825,
+      "titleFa": "نگاه روان‌کاو: استراتژی سیاسی توسعه پایدار فرهنگ محور و اقلیم نگر “چرا پایدار”",
       "seriesSlug": "negah-e-ravankav",
       "pillar": "psychoanalysis"
     },
     {
-      "youtubeVideoId": "7TZB4sv8kYM",
-      "slug": "ma-v-ma-rojehhalat-fa",
+      "youtubeVideoId": "KVr_EAJGbMY",
+      "slug": "negah-ravankav-kvreajgbmy",
       "allSlugs": [
-        "ma-v-ma-rojehhalat-fa"
+        "negah-ravankav-kvreajgbmy"
       ],
       "sourceLang": "fa",
-      "durationSec": 1829,
-      "titleFa": "ما و ما -زنان و آموزش، قسمت دوم",
-      "seriesSlug": "human-rights-speeches",
-      "pillar": "human_rights_dadkhahi"
-    },
-    {
-      "youtubeVideoId": "4MMa5lC-IGE",
-      "slug": "jaygahzanan4-fa",
-      "allSlugs": [
-        "jaygahzanan4-fa"
-      ],
-      "sourceLang": "fa",
-      "durationSec": 1835,
-      "titleFa": "ما و ما -جایگاه‌ زنان در ساختار اجتماعی، قسمت چهارم",
-      "seriesSlug": "general",
-      "pillar": "cultural_strategy"
-    },
-    {
-      "youtubeVideoId": "bD2_Z5NpMsg",
-      "slug": "video-6673",
-      "allSlugs": [
-        "video-6673"
-      ],
-      "sourceLang": "fa",
-      "durationSec": 1876,
-      "titleFa": "نگاه روانکاو با دکتر حسن مکارمی: بخش شصت و شش (تعریف مردم سالاری برای امروز ایران عزیز)",
+      "durationSec": 1854,
+      "titleFa": "نگاه روان‌کاو: تناقضات درونی حاکمیت سیاسی",
       "seriesSlug": "negah-e-ravankav",
       "pillar": "psychoanalysis"
     },
     {
-      "youtubeVideoId": "zF_JsQqCuhM",
-      "slug": "video-6756",
+      "youtubeVideoId": "0TdlsGtKCLM",
+      "slug": "poesie-budapest-hassan-makaremi-0tdlsgtkclm",
       "allSlugs": [
-        "video-6756",
-        "video-6556"
+        "poesie-budapest-hassan-makaremi-0tdlsgtkclm"
+      ],
+      "sourceLang": "fa",
+      "durationSec": 1864,
+      "titleFa": "Poésie Budapest : شعر بلند : وهم سروده حسن مکارمی Hassan Makaremi",
+      "seriesSlug": "sedaye-sokhan-eshgh-hafez",
+      "pillar": "art_calligraphy"
+    },
+    {
+      "youtubeVideoId": "Glw0-GHulAU",
+      "slug": "ravankavi-karbordi-glw0ghulau",
+      "allSlugs": [
+        "ravankavi-karbordi-glw0ghulau"
+      ],
+      "sourceLang": "fa",
+      "durationSec": 1902,
+      "titleFa": "چهارمین همایش روان پژوه های ایرانی: دیگری و روان ما - بهار 2015 - شهر لندن 4",
+      "seriesSlug": "ravankavi-karbordi",
+      "pillar": "psychoanalysis"
+    },
+    {
+      "youtubeVideoId": "EyGlXapqm8c",
+      "slug": "ravankavi-karbordi-eyglxapqm8c",
+      "allSlugs": [
+        "ravankavi-karbordi-eyglxapqm8c"
+      ],
+      "sourceLang": "fa",
+      "durationSec": 1902,
+      "titleFa": "چهارمین همایش روان پژوه های ایرانی: دیگری و روان ما - بهار 2015 - شهر لندن 3",
+      "seriesSlug": "ravankavi-karbordi",
+      "pillar": "psychoanalysis"
+    },
+    {
+      "youtubeVideoId": "AhUyFZeOAwQ",
+      "slug": "ravankavi-karbordi-ahuyfzeoawq",
+      "allSlugs": [
+        "ravankavi-karbordi-ahuyfzeoawq"
+      ],
+      "sourceLang": "fa",
+      "durationSec": 1902,
+      "titleFa": "چهارمین همایش روان پژوه های ایرانی: دیگری و روان ما - بهار 2015 - شهر لندن 1",
+      "seriesSlug": "ravankavi-karbordi",
+      "pillar": "psychoanalysis"
+    },
+    {
+      "youtubeVideoId": "L5pPW_UrCZM",
+      "slug": "ravankavi-karbordi-l5ppwurczm",
+      "allSlugs": [
+        "ravankavi-karbordi-l5ppwurczm"
       ],
       "sourceLang": "fa",
       "durationSec": 1903,
-      "titleFa": "نگاه روانکاو با دکتر حسن مکارمی: بخش شصت و چهار (بحران کرونا و ساختار زبان)",
+      "titleFa": "چهارمین همایش روان پژوه های ایرانی: دیگری و روان ما - بهار 2015 - شهر لندن 2",
+      "seriesSlug": "ravankavi-karbordi",
+      "pillar": "psychoanalysis"
+    },
+    {
+      "youtubeVideoId": "JCSWUo3eB_A",
+      "slug": "negah-ravankav-jcswuo3eba",
+      "allSlugs": [
+        "negah-ravankav-jcswuo3eba"
+      ],
+      "sourceLang": "fa",
+      "durationSec": 1912,
+      "titleFa": "نگاه روان‌کاو: انقلاب و انقلابی",
       "seriesSlug": "negah-e-ravankav",
       "pillar": "psychoanalysis"
     },
     {
-      "youtubeVideoId": "GYp259GdD-o",
-      "slug": "video-6585",
+      "youtubeVideoId": "wGlH9WTRuzE",
+      "slug": "negah-ravankav-wglh9wtruze",
       "allSlugs": [
-        "video-6585"
+        "negah-ravankav-wglh9wtruze"
       ],
       "sourceLang": "fa",
-      "durationSec": 1937,
-      "titleFa": "نگاه روانکاو با دکتر حسن مکارمی: بخش شصت و یک (نوروز نو آور)",
+      "durationSec": 1912,
+      "titleFa": "تناقض بین فرهنگ غنی و قدیمی و عمیق از یک سو و فقدان مطالعه در جامعه ایران امروز",
       "seriesSlug": "negah-e-ravankav",
       "pillar": "psychoanalysis"
     },
     {
-      "youtubeVideoId": "VRuJu18wKJs",
-      "slug": "video-6583",
+      "youtubeVideoId": "z9DejbETUOs",
+      "slug": "negah-ravankav-z9dejbetuos",
       "allSlugs": [
-        "video-6583"
+        "negah-ravankav-z9dejbetuos"
       ],
       "sourceLang": "fa",
-      "durationSec": 1964,
-      "titleFa": "نگاه روانکاو با دکتر حسن مکارمی: بخش شصت و سه (کرونا ویروس و جامعه مدنی)",
+      "durationSec": 1966,
+      "titleFa": "نگاه روان‌کاو: رابطه مدیران سیاسی امروز ایران و واقعیت",
       "seriesSlug": "negah-e-ravankav",
-      "pillar": "cultural_strategy"
+      "pillar": "psychoanalysis"
     },
     {
-      "youtubeVideoId": "k9lNs05LNSQ",
-      "slug": "jayegahzanan3-fa",
+      "youtubeVideoId": "UD_rsg5DS5s",
+      "slug": "atelier-univers-univers-workshop-ir-an-udrsg5ds5s",
       "allSlugs": [
-        "jayegahzanan3-fa"
+        "atelier-univers-univers-workshop-ir-an-udrsg5ds5s"
       ],
       "sourceLang": "fa",
-      "durationSec": 1964,
-      "titleFa": "ما و ما -جایگاه‌ زنان در ساختار اجتماعی، قسمت سوم",
+      "durationSec": 2049,
+      "titleFa": "Atelier Univers , Univers Workshop IR and EN Hassan Makaremi کارگاه هستی حسن مکارمی",
       "seriesSlug": "general",
       "pillar": "cultural_strategy"
     },
     {
-      "youtubeVideoId": "1nCU1stsvRk",
-      "slug": "moearfi-ketab-htma-rahy-hst-fa",
+      "youtubeVideoId": "qibg0bl_38U",
+      "slug": "unesco-miradas-entre-cruzadas-sobre-la-qibg0bl38u",
       "allSlugs": [
-        "moearfi-ketab-htma-rahy-hst-fa"
+        "unesco-miradas-entre-cruzadas-sobre-la-qibg0bl38u"
       ],
       "sourceLang": "fa",
-      "durationSec": 1975,
-      "titleFa": "معرفی کتاب حتما راهی هست",
-      "seriesSlug": "general",
+      "durationSec": 2049,
+      "titleFa": "UNESCO : Miradas entre-cruzadas sobre la caligrafía Hassan Makaremi",
+      "seriesSlug": "unesco-2009",
+      "pillar": "art_calligraphy"
+    },
+    {
+      "youtubeVideoId": "prIpbC3m9cM",
+      "slug": "ravankavi-karbordi-pripbc3m9cm",
+      "allSlugs": [
+        "ravankavi-karbordi-pripbc3m9cm"
+      ],
+      "sourceLang": "fa",
+      "durationSec": 2072,
+      "titleFa": "سومین همایش روان پژوه های ایرانی: خشونت و روان ما - بهار 2014 - شهر کلن 3",
+      "seriesSlug": "ravankavi-karbordi",
+      "pillar": "psychoanalysis"
+    },
+    {
+      "youtubeVideoId": "KliQHEzUNW8",
+      "slug": "raha-tv-shabnameh-18-mar-14-kliqhezunw8",
+      "allSlugs": [
+        "raha-tv-shabnameh-18-mar-14-kliqhezunw8"
+      ],
+      "sourceLang": "fa",
+      "durationSec": 2089,
+      "titleFa": "Raha TV | شبنامه - Shabnameh (18 Mar 14)",
+      "seriesSlug": "negah-be-jameeh",
       "pillar": "cultural_strategy"
     },
     {
-      "youtubeVideoId": "j8S74i7ztWo",
-      "slug": "sakhtarzanan-fa",
+      "youtubeVideoId": "9qoK_glqBUA",
+      "slug": "negah-jameeh-9qokglqbua",
       "allSlugs": [
-        "sakhtarzanan-fa"
+        "negah-jameeh-9qokglqbua"
       ],
       "sourceLang": "fa",
-      "durationSec": 2234,
-      "titleFa": "ما و ما -جایگاه‌ زنان در ساختار اجتماعی، قسمت اول",
-      "seriesSlug": "general",
+      "durationSec": 2095,
+      "titleFa": "خشونت در جامعه ایران امروز با شرکت دکتر حسن مکارمی : تفسیر خبر دوشنبه ۱۷ مهر",
+      "seriesSlug": "negah-be-jameeh",
       "pillar": "cultural_strategy"
     },
     {
-      "youtubeVideoId": "DAGphtneVFo",
-      "slug": "mavmaadyanchaharom-fa",
+      "youtubeVideoId": "ut3ih9Qxfnw",
+      "slug": "sedaye-eshgh-ut3ih9qxfnw",
       "allSlugs": [
-        "mavmaadyanchaharom-fa"
+        "sedaye-eshgh-ut3ih9qxfnw"
       ],
       "sourceLang": "fa",
-      "durationSec": 2295,
-      "titleFa": "ما و ما -جایگاه‌ زنان در ادیان، قسمت چهارم",
-      "seriesSlug": "human-rights-speeches",
-      "pillar": "human_rights_dadkhahi"
+      "durationSec": 2142,
+      "titleFa": "صدای سخن عشق (حافظ): بخش دهم",
+      "seriesSlug": "sedaye-sokhan-eshgh-hafez",
+      "pillar": "art_calligraphy"
     },
     {
-      "youtubeVideoId": "J5jMxK2HQjk",
-      "slug": "mav-maadyansvm-fa",
+      "youtubeVideoId": "IZej0ujDo_A",
+      "slug": "negah-ravankav-izej0ujdoa",
       "allSlugs": [
-        "mav-maadyansvm-fa"
+        "negah-ravankav-izej0ujdoa"
       ],
       "sourceLang": "fa",
-      "durationSec": 2300,
-      "titleFa": "ما و ما -جایگاه‌ زنان در ادیان، قسمت سوم",
-      "seriesSlug": "general",
+      "durationSec": 2145,
+      "titleFa": "نگاه روان‌کاو: تفاوت سنت و مذهب",
+      "seriesSlug": "negah-e-ravankav",
+      "pillar": "psychoanalysis"
+    },
+    {
+      "youtubeVideoId": "4DhvNJELQPs",
+      "slug": "sedaye-eshgh-4dhvnjelqps",
+      "allSlugs": [
+        "sedaye-eshgh-4dhvnjelqps"
+      ],
+      "sourceLang": "fa",
+      "durationSec": 2203,
+      "titleFa": "صدای سخن عشق (حافظ): بخش سی",
+      "seriesSlug": "sedaye-sokhan-eshgh-hafez",
+      "pillar": "art_calligraphy"
+    },
+    {
+      "youtubeVideoId": "4VKRb_UvaGQ",
+      "slug": "negah-jameeh-4vkrbuvagq",
+      "allSlugs": [
+        "negah-jameeh-4vkrbuvagq"
+      ],
+      "sourceLang": "fa",
+      "durationSec": 2237,
+      "titleFa": "زاویەها، مدرنیتە، پارەی جهارم دکتر اسعد رشیدی، دکتر حسن مکارمی، حسن شریعتمداری، رضا علیجانی",
+      "seriesSlug": "negah-be-jameeh",
       "pillar": "cultural_strategy"
     },
     {
-      "youtubeVideoId": "2yU2_OdBkP4",
-      "slug": "ma-va-ma-16-zanan-adyan-fa",
+      "youtubeVideoId": "gkqP2ueAbxk",
+      "slug": "raha-tv-shabnameh-27-nov-13-gkqp2ueabxk",
       "allSlugs": [
-        "ma-va-ma-16-zanan-adyan-fa"
+        "raha-tv-shabnameh-27-nov-13-gkqp2ueabxk"
       ],
       "sourceLang": "fa",
-      "durationSec": 2503,
-      "titleFa": "Ma Va Ma 16-ما و ما -جایگاه‌ زنان در ادیان، قسمت اول",
-      "seriesSlug": "general",
+      "durationSec": 2272,
+      "titleFa": "Raha TV | شبنامه - Shabnameh (27 Nov 13)",
+      "seriesSlug": "negah-be-jameeh",
       "pillar": "cultural_strategy"
     },
     {
-      "youtubeVideoId": "VlY2mixB328",
-      "slug": "tajjaavzdarirn",
+      "youtubeVideoId": "07K_sSUjXc0",
+      "slug": "negah-jameeh-07kssujxc0",
       "allSlugs": [
-        "tajjaavzdarirn"
+        "negah-jameeh-07kssujxc0"
       ],
       "sourceLang": "fa",
-      "durationSec": 2523,
-      "titleFa": "چشم انداز: آزار جنسی و تجاوز در ایران؛ روایت سکوت‌هایی که شکستند",
-      "seriesSlug": "general",
+      "durationSec": 2276,
+      "titleFa": "ریشه های خشونت در جامعه ایران همراه با آقای دکتر حسن مکارمی",
+      "seriesSlug": "negah-be-jameeh",
       "pillar": "cultural_strategy"
     },
     {
-      "youtubeVideoId": "jm13XugAvrs",
-      "slug": "video-6579",
+      "youtubeVideoId": "o3tqmyXsJDc",
+      "slug": "sedaye-eshgh-o3tqmyxsjdc",
       "allSlugs": [
-        "video-6579"
+        "sedaye-eshgh-o3tqmyxsjdc"
+      ],
+      "sourceLang": "fa",
+      "durationSec": 2290,
+      "titleFa": "صدای سخن عشق (حافظ): بخش بیست و هشت",
+      "seriesSlug": "sedaye-sokhan-eshgh-hafez",
+      "pillar": "art_calligraphy"
+    },
+    {
+      "youtubeVideoId": "apfVf7cYBXE",
+      "slug": "exposition-hassan-makaremi-marie-d-ors-apfvf7cybxe",
+      "allSlugs": [
+        "exposition-hassan-makaremi-marie-d-ors-apfvf7cybxe"
+      ],
+      "sourceLang": "en",
+      "durationSec": 2296,
+      "titleFa": "Exposition Hassan Makaremi Marie d'Orsay",
+      "seriesSlug": "khat-naghashi",
+      "pillar": "art_calligraphy"
+    },
+    {
+      "youtubeVideoId": "cZdFFq0NZWw",
+      "slug": "sedaye-eshgh-czdffq0nzww",
+      "allSlugs": [
+        "sedaye-eshgh-czdffq0nzww"
+      ],
+      "sourceLang": "fa",
+      "durationSec": 2339,
+      "titleFa": "صدای سخن عشق (حافظ): بخش ششم",
+      "seriesSlug": "sedaye-sokhan-eshgh-hafez",
+      "pillar": "art_calligraphy"
+    },
+    {
+      "youtubeVideoId": "8kb7J_J9Rec",
+      "slug": "negah-ravankav-8kb7jj9rec",
+      "allSlugs": [
+        "negah-ravankav-8kb7jj9rec"
+      ],
+      "sourceLang": "fa",
+      "durationSec": 2355,
+      "titleFa": "نگاه روان‌کاو: تصویری روشن از ایران امروز",
+      "seriesSlug": "negah-e-ravankav",
+      "pillar": "psychoanalysis"
+    },
+    {
+      "youtubeVideoId": "KsAVexrw1eQ",
+      "slug": "sedaye-eshgh-ksavexrw1eq",
+      "allSlugs": [
+        "sedaye-eshgh-ksavexrw1eq"
+      ],
+      "sourceLang": "fa",
+      "durationSec": 2377,
+      "titleFa": "صدای سخن عشق (حافظ): بخش دوازدهم",
+      "seriesSlug": "sedaye-sokhan-eshgh-hafez",
+      "pillar": "art_calligraphy"
+    },
+    {
+      "youtubeVideoId": "fxt9UlQbMdc",
+      "slug": "sedaye-eshgh-fxt9ulqbmdc",
+      "allSlugs": [
+        "sedaye-eshgh-fxt9ulqbmdc"
+      ],
+      "sourceLang": "fa",
+      "durationSec": 2407,
+      "titleFa": "صدای سخن عشق: بخش سوم",
+      "seriesSlug": "sedaye-sokhan-eshgh-hafez",
+      "pillar": "art_calligraphy"
+    },
+    {
+      "youtubeVideoId": "FlwHwRZ1lwU",
+      "slug": "negah-ravankav-flwhwrz1lwu",
+      "allSlugs": [
+        "negah-ravankav-flwhwrz1lwu"
+      ],
+      "sourceLang": "fa",
+      "durationSec": 2431,
+      "titleFa": "نگاه روان‌کاو: استراتژی سیاسی توسعه پایدار فرهنگ محور و اقلیم نگر",
+      "seriesSlug": "negah-e-ravankav",
+      "pillar": "psychoanalysis"
+    },
+    {
+      "youtubeVideoId": "hEyrWNesO48",
+      "slug": "sedaye-eshgh-heyrwneso48",
+      "allSlugs": [
+        "sedaye-eshgh-heyrwneso48"
+      ],
+      "sourceLang": "fa",
+      "durationSec": 2462,
+      "titleFa": "صدای سخن عشق (حافظ): بخش بیست و چهار",
+      "seriesSlug": "sedaye-sokhan-eshgh-hafez",
+      "pillar": "art_calligraphy"
+    },
+    {
+      "youtubeVideoId": "kqWp4fwSoOc",
+      "slug": "sedaye-eshgh-kqwp4fwsooc",
+      "allSlugs": [
+        "sedaye-eshgh-kqwp4fwsooc"
+      ],
+      "sourceLang": "fa",
+      "durationSec": 2556,
+      "titleFa": "صدای سخن عشق (حافظ): بخش نهم",
+      "seriesSlug": "sedaye-sokhan-eshgh-hafez",
+      "pillar": "art_calligraphy"
+    },
+    {
+      "youtubeVideoId": "GfDZPGSkXis",
+      "slug": "sedaye-eshgh-gfdzpgskxis",
+      "allSlugs": [
+        "sedaye-eshgh-gfdzpgskxis"
       ],
       "sourceLang": "fa",
       "durationSec": 2570,
-      "titleFa": "صدای سخن عشق (حافظ): بخش هجدهم",
+      "titleFa": "صدای سخن عشق: بخش دوم",
       "seriesSlug": "sedaye-sokhan-eshgh-hafez",
       "pillar": "art_calligraphy"
     },
     {
-      "youtubeVideoId": "ZgGTQECebIk",
-      "slug": "hafezcharda",
+      "youtubeVideoId": "_IRW4mx30po",
+      "slug": "raha-tv-shabnameh-18-dec-13-irw4mx30po",
       "allSlugs": [
-        "hafezcharda",
-        "video-6694"
+        "raha-tv-shabnameh-18-dec-13-irw4mx30po"
       ],
       "sourceLang": "fa",
-      "durationSec": 2622,
-      "titleFa": "صدای سخن عشق (حافظ): بخش چهاردهم",
+      "durationSec": 2658,
+      "titleFa": "Raha TV | شبنامه - Shabnameh (18 Dec 13)",
+      "seriesSlug": "negah-be-jameeh",
+      "pillar": "cultural_strategy"
+    },
+    {
+      "youtubeVideoId": "MmpV-AhLOJI",
+      "slug": "sedaye-eshgh-mmpvahloji",
+      "allSlugs": [
+        "sedaye-eshgh-mmpvahloji"
+      ],
+      "sourceLang": "fa",
+      "durationSec": 2685,
+      "titleFa": "صدای سخن عشق (حافظ): بخش هشتم",
       "seriesSlug": "sedaye-sokhan-eshgh-hafez",
       "pillar": "art_calligraphy"
     },
     {
-      "youtubeVideoId": "7YdV58d8coE",
-      "slug": "video-6625",
+      "youtubeVideoId": "HKS5PdreVIc",
+      "slug": "sedaye-eshgh-hks5pdrevic",
       "allSlugs": [
-        "video-6625"
+        "sedaye-eshgh-hks5pdrevic"
       ],
       "sourceLang": "fa",
-      "durationSec": 2662,
-      "titleFa": "صدای سخن عشق (حافظ): بخش هفدهم",
+      "durationSec": 2690,
+      "titleFa": "صدای سخن عشق (حافظ): بخش بیست و نه",
       "seriesSlug": "sedaye-sokhan-eshgh-hafez",
       "pillar": "art_calligraphy"
     },
     {
-      "youtubeVideoId": "8Fq4jc0ROto",
-      "slug": "sakhtarejtemaeideux-fa",
+      "youtubeVideoId": "1PNCmXxy_jE",
+      "slug": "sedaye-eshgh-1pncmxxyje",
       "allSlugs": [
-        "sakhtarejtemaeideux-fa"
+        "sedaye-eshgh-1pncmxxyje"
       ],
       "sourceLang": "fa",
-      "durationSec": 2671,
-      "titleFa": "ما و ما -جایگاه‌ زنان در ساختار اجتماعی، قسمت دوم",
+      "durationSec": 2721,
+      "titleFa": "صدای سخن عشق (حافظ): بخش بیست و شش",
+      "seriesSlug": "sedaye-sokhan-eshgh-hafez",
+      "pillar": "art_calligraphy"
+    },
+    {
+      "youtubeVideoId": "Vak-4TTdP4k",
+      "slug": "sedaye-eshgh-vak4ttdp4k",
+      "allSlugs": [
+        "sedaye-eshgh-vak4ttdp4k"
+      ],
+      "sourceLang": "fa",
+      "durationSec": 2780,
+      "titleFa": "صدای سخن عشق (حافظ): بخش هفتم",
+      "seriesSlug": "sedaye-sokhan-eshgh-hafez",
+      "pillar": "art_calligraphy"
+    },
+    {
+      "youtubeVideoId": "U7otykKtyKk",
+      "slug": "sedaye-eshgh-u7otykktykk",
+      "allSlugs": [
+        "sedaye-eshgh-u7otykktykk"
+      ],
+      "sourceLang": "fa",
+      "durationSec": 2805,
+      "titleFa": "صدای سخن عشق (حافظ): بخش نوزدهم",
+      "seriesSlug": "sedaye-sokhan-eshgh-hafez",
+      "pillar": "art_calligraphy"
+    },
+    {
+      "youtubeVideoId": "0Vj6jd7Dr6U",
+      "slug": "ravankavi-karbordi-0vj6jd7dr6u",
+      "allSlugs": [
+        "ravankavi-karbordi-0vj6jd7dr6u"
+      ],
+      "sourceLang": "fa",
+      "durationSec": 2814,
+      "titleFa": "نقش #روان‌کاوی در جامعهٔ ایران. جلال ایجادی و حسن مکارمی",
+      "seriesSlug": "ravankavi-karbordi",
+      "pillar": "psychoanalysis"
+    },
+    {
+      "youtubeVideoId": "Ktiie4WBXJs",
+      "slug": "total-bm-version-longue-ktiie4wbxjs",
+      "allSlugs": [
+        "total-bm-version-longue-ktiie4wbxjs"
+      ],
+      "sourceLang": "fa",
+      "durationSec": 2829,
+      "titleFa": "Total BM version longue",
+      "seriesSlug": "negah-be-jameeh",
+      "pillar": "cultural_strategy"
+    },
+    {
+      "youtubeVideoId": "G_3UqgVc71I",
+      "slug": "sedaye-eshgh-g3uqgvc71i",
+      "allSlugs": [
+        "sedaye-eshgh-g3uqgvc71i"
+      ],
+      "sourceLang": "fa",
+      "durationSec": 2901,
+      "titleFa": "صدای سخن عشق (حافظ): بخش بیست و سه",
+      "seriesSlug": "sedaye-sokhan-eshgh-hafez",
+      "pillar": "art_calligraphy"
+    },
+    {
+      "youtubeVideoId": "B6LJw209xT0",
+      "slug": "sedaye-eshgh-b6ljw209xt0",
+      "allSlugs": [
+        "sedaye-eshgh-b6ljw209xt0"
+      ],
+      "sourceLang": "fa",
+      "durationSec": 2958,
+      "titleFa": "صدای سخن عشق (حافظ): بخش بیست و یکم",
+      "seriesSlug": "sedaye-sokhan-eshgh-hafez",
+      "pillar": "art_calligraphy"
+    },
+    {
+      "youtubeVideoId": "r5RFjS3ULRk",
+      "slug": "sedaye-eshgh-r5rfjs3ulrk",
+      "allSlugs": [
+        "sedaye-eshgh-r5rfjs3ulrk"
+      ],
+      "sourceLang": "fa",
+      "durationSec": 2996,
+      "titleFa": "صدای سخن عشق (حافظ): بخش بیستم",
+      "seriesSlug": "sedaye-sokhan-eshgh-hafez",
+      "pillar": "art_calligraphy"
+    },
+    {
+      "youtubeVideoId": "5Owoendky3g",
+      "slug": "sedaye-eshgh-5owoendky3g",
+      "allSlugs": [
+        "sedaye-eshgh-5owoendky3g"
+      ],
+      "sourceLang": "fa",
+      "durationSec": 3005,
+      "titleFa": "صدای سخن عشق: بخش چهارم",
+      "seriesSlug": "sedaye-sokhan-eshgh-hafez",
+      "pillar": "art_calligraphy"
+    },
+    {
+      "youtubeVideoId": "YFl_N2Ltvco",
+      "slug": "gem-iranian-guest-eps-25-25-yfln2ltvco",
+      "allSlugs": [
+        "gem-iranian-guest-eps-25-25-yfln2ltvco"
+      ],
+      "sourceLang": "fa",
+      "durationSec": 3030,
+      "titleFa": "GEM Iranian Guest EPs 25 برنامه میهمان ایرانی، قسمت 25 ، گروه تولید جم",
       "seriesSlug": "general",
       "pillar": "cultural_strategy"
     },
     {
-      "youtubeVideoId": "dnNU7NjyfDc",
-      "slug": "zananejtemai5-fa",
+      "youtubeVideoId": "W3xj4FhaiIE",
+      "slug": "sedaye-eshgh-w3xj4fhaiie",
       "allSlugs": [
-        "zananejtemai5-fa"
+        "sedaye-eshgh-w3xj4fhaiie"
       ],
       "sourceLang": "fa",
-      "durationSec": 2715,
-      "titleFa": "ما و ما -جایگاه‌ زنان در ساختار اجتماعی، قسمت پنچم",
-      "seriesSlug": "general",
+      "durationSec": 3032,
+      "titleFa": "صدای سخن عشق (حافظ): بخش بیست و هفت",
+      "seriesSlug": "sedaye-sokhan-eshgh-hafez",
+      "pillar": "art_calligraphy"
+    },
+    {
+      "youtubeVideoId": "g_cqQsCtzB8",
+      "slug": "exposition-orsay-hassan-makaremi-gcqqsctzb8",
+      "allSlugs": [
+        "exposition-orsay-hassan-makaremi-gcqqsctzb8"
+      ],
+      "sourceLang": "fa",
+      "durationSec": 3121,
+      "titleFa": "Exposition Orsay Hassan Makaremi نمایشگاه حسن مکارمی",
+      "seriesSlug": "khat-naghashi",
+      "pillar": "art_calligraphy"
+    },
+    {
+      "youtubeVideoId": "pWjS32oxxGs",
+      "slug": "negah-jameeh-pwjs32oxxgs",
+      "allSlugs": [
+        "negah-jameeh-pwjs32oxxgs"
+      ],
+      "sourceLang": "fa",
+      "durationSec": 3130,
+      "titleFa": "آیا چیزی به اسم جامعه‌ی افسرده داریم؟ پرگار",
+      "seriesSlug": "negah-be-jameeh",
       "pillar": "cultural_strategy"
     },
     {
-      "youtubeVideoId": "o0LIGIzuMG8",
-      "slug": "ma-v-ma-rojehhalat1-fa",
+      "youtubeVideoId": "TMme8CblmIY",
+      "slug": "negah-jameeh-tmme8cblmiy",
       "allSlugs": [
-        "ma-v-ma-rojehhalat1-fa"
+        "negah-jameeh-tmme8cblmiy"
       ],
       "sourceLang": "fa",
-      "durationSec": 2726,
-      "titleFa": "ما و ما -زنان و آموزش، قسمت اول",
-      "seriesSlug": "human-rights-speeches",
-      "pillar": "human_rights_dadkhahi"
-    },
-    {
-      "youtubeVideoId": "0rHUgu5t3Cc",
-      "slug": "hafezsizda",
-      "allSlugs": [
-        "hafezsizda"
-      ],
-      "sourceLang": "fa",
-      "durationSec": 2757,
-      "titleFa": "صدای سخن عشق (حافظ): بخش سیزدهم",
-      "seriesSlug": "sedaye-sokhan-eshgh-hafez",
-      "pillar": "art_calligraphy"
-    },
-    {
-      "youtubeVideoId": "ZEvbM5VduN0",
-      "slug": "video-6644",
-      "allSlugs": [
-        "video-6644"
-      ],
-      "sourceLang": "fa",
-      "durationSec": 2786,
-      "titleFa": "صدای سخن عشق (حافظ): بخش شانزدهم:",
-      "seriesSlug": "sedaye-sokhan-eshgh-hafez",
-      "pillar": "art_calligraphy"
-    },
-    {
-      "youtubeVideoId": "xO9TW1ylnFI",
-      "slug": "video-6692",
-      "allSlugs": [
-        "video-6692"
-      ],
-      "sourceLang": "fa",
-      "durationSec": 2946,
-      "titleFa": "صدای سخن عشق (حافظ): بخش پانزدهم",
-      "seriesSlug": "sedaye-sokhan-eshgh-hafez",
-      "pillar": "art_calligraphy"
-    },
-    {
-      "youtubeVideoId": "8_QfMLLwcl4",
-      "slug": "raha-khshounat-fa",
-      "allSlugs": [
-        "raha-khshounat-fa"
-      ],
-      "sourceLang": "fa",
-      "durationSec": 3110,
-      "titleFa": "شبنامه: خشونت در ایران",
-      "seriesSlug": "general",
+      "durationSec": 3130,
+      "titleFa": "پرگار: آیا چیزی به اسم جامعه‌ی افسرده داریم؟",
+      "seriesSlug": "negah-be-jameeh",
       "pillar": "cultural_strategy"
     },
     {
-      "youtubeVideoId": "8GlxzAJrFBI",
-      "slug": "gftgoo-ba-hassan-makaremi-hafez",
+      "youtubeVideoId": "V9Qj2EDSO2Q",
+      "slug": "sedaye-eshgh-v9qj2edso2q",
       "allSlugs": [
-        "gftgoo-ba-hassan-makaremi-hafez"
+        "sedaye-eshgh-v9qj2edso2q"
+      ],
+      "sourceLang": "fa",
+      "durationSec": 3132,
+      "titleFa": "صدای سخن عشق (حافظ): بخش بیست و دو",
+      "seriesSlug": "sedaye-sokhan-eshgh-hafez",
+      "pillar": "art_calligraphy"
+    },
+    {
+      "youtubeVideoId": "6JKq7eHF0Ao",
+      "slug": "copie-de-6jkq7ehf0ao",
+      "allSlugs": [
+        "copie-de-6jkq7ehf0ao"
+      ],
+      "sourceLang": "fa",
+      "durationSec": 3155,
+      "titleFa": "Copie de حسن مکارمی : جامعه مدنی: هم استراتژی , هم تاکتیک",
+      "seriesSlug": "negah-be-jameeh",
+      "pillar": "cultural_strategy"
+    },
+    {
+      "youtubeVideoId": "LNkKJnbAH9Y",
+      "slug": "ravankavi-karbordi-lnkkjnbah9y",
+      "allSlugs": [
+        "ravankavi-karbordi-lnkkjnbah9y"
+      ],
+      "sourceLang": "fa",
+      "durationSec": 3157,
+      "titleFa": "زورق ادبیات در آبهای دور: شادی سابجی گفت و گو با حسن مکارمی قسمت 28",
+      "seriesSlug": "ravankavi-karbordi",
+      "pillar": "psychoanalysis"
+    },
+    {
+      "youtubeVideoId": "XfW020VX0KU",
+      "slug": "ravankavi-karbordi-xfw020vx0ku",
+      "allSlugs": [
+        "ravankavi-karbordi-xfw020vx0ku"
+      ],
+      "sourceLang": "fa",
+      "durationSec": 3157,
+      "titleFa": "زورق ادبیات در آبهای دور /بیست وهشتم: شادی سابجی گفت و گو با حسن مکارمی در مورد کتابش",
+      "seriesSlug": "ravankavi-karbordi",
+      "pillar": "psychoanalysis"
+    },
+    {
+      "youtubeVideoId": "s6TKvqgx7oE",
+      "slug": "sedaye-eshgh-s6tkvqgx7oe",
+      "allSlugs": [
+        "sedaye-eshgh-s6tkvqgx7oe"
+      ],
+      "sourceLang": "fa",
+      "durationSec": 3183,
+      "titleFa": "صدای سخن عشق (حافظ): بخش بیست و پنج",
+      "seriesSlug": "sedaye-sokhan-eshgh-hafez",
+      "pillar": "art_calligraphy"
+    },
+    {
+      "youtubeVideoId": "gbFxOw2i92Y",
+      "slug": "ravankavi-karbordi-gbfxow2i92y",
+      "allSlugs": [
+        "ravankavi-karbordi-gbfxow2i92y"
+      ],
+      "sourceLang": "fa",
+      "durationSec": 3184,
+      "titleFa": "چشم انداز: چرا آیت‌الله خامنه‌ای تئوری‌های توطئه درباره کرونا را مطرح می‌کند؟",
+      "seriesSlug": "ravankavi-karbordi",
+      "pillar": "psychoanalysis"
+    },
+    {
+      "youtubeVideoId": "fzf9usfHJi4",
+      "slug": "ravankavi-karbordi-fzf9usfhji4",
+      "allSlugs": [
+        "ravankavi-karbordi-fzf9usfhji4"
+      ],
+      "sourceLang": "fa",
+      "durationSec": 3219,
+      "titleFa": "01 - سفر به لایه های روان گفتگوی ژاکلین سلیمانی با دکتر حسن مکارمی",
+      "seriesSlug": "ravankavi-karbordi",
+      "pillar": "psychoanalysis"
+    },
+    {
+      "youtubeVideoId": "pC2W6Mf7_xM",
+      "slug": "negah-jameeh-pc2w6mf7xm",
+      "allSlugs": [
+        "negah-jameeh-pc2w6mf7xm"
+      ],
+      "sourceLang": "fa",
+      "durationSec": 3223,
+      "titleFa": "تفسیر خبر دوشنبه ۲۴ آبان",
+      "seriesSlug": "negah-be-jameeh",
+      "pillar": "cultural_strategy"
+    },
+    {
+      "youtubeVideoId": "7WT287myz3g",
+      "slug": "ravankavi-karbordi-7wt287myz3g",
+      "allSlugs": [
+        "ravankavi-karbordi-7wt287myz3g"
+      ],
+      "sourceLang": "fa",
+      "durationSec": 3230,
+      "titleFa": "02 - انسان یک میلیون ساله! برنامه روانشناسی اجتماعی. دکتر حسن مکارمی و ژاکلین سلیمانی",
+      "seriesSlug": "ravankavi-karbordi",
+      "pillar": "psychoanalysis"
+    },
+    {
+      "youtubeVideoId": "expvj2_jG5g",
+      "slug": "3afe7f68-5ecc-4c1b-bb53-1cdc7a2e41b9-m-expvj2jg5g",
+      "allSlugs": [
+        "3afe7f68-5ecc-4c1b-bb53-1cdc7a2e41b9-m-expvj2jg5g"
+      ],
+      "sourceLang": "fa",
+      "durationSec": 3243,
+      "titleFa": "3afe7f68 5ecc 4c1b bb53 1cdc7a2e41b9 mobile",
+      "seriesSlug": "negah-be-jameeh",
+      "pillar": "cultural_strategy"
+    },
+    {
+      "youtubeVideoId": "ilEoZ3DeINA",
+      "slug": "ravankavi-karbordi-ileoz3deina",
+      "allSlugs": [
+        "ravankavi-karbordi-ileoz3deina"
+      ],
+      "sourceLang": "fa",
+      "durationSec": 3245,
+      "titleFa": "چشم‌انداز: ریشه خشم مردم ایران در چیست؟",
+      "seriesSlug": "ravankavi-karbordi",
+      "pillar": "psychoanalysis"
+    },
+    {
+      "youtubeVideoId": "V4A2RPmw3Lg",
+      "slug": "negah-jameeh-v4a2rpmw3lg",
+      "allSlugs": [
+        "negah-jameeh-v4a2rpmw3lg"
+      ],
+      "sourceLang": "fa",
+      "durationSec": 3258,
+      "titleFa": "تفسیر خبر سه شنبه ۳۰ آبان",
+      "seriesSlug": "negah-be-jameeh",
+      "pillar": "cultural_strategy"
+    },
+    {
+      "youtubeVideoId": "zQEnIhZXap4",
+      "slug": "sedaye-eshgh-zqenihzxap4",
+      "allSlugs": [
+        "sedaye-eshgh-zqenihzxap4"
       ],
       "sourceLang": "fa",
       "durationSec": 3300,
-      "titleFa": "گفتگو با حسن مکارمی نویسنده و روانکاو : کتاب نگرشی دیگر بر راز حافظ",
+      "titleFa": "زورق ادبیات در آبهای دور با شادی سابجی گفتگو با حسن مکارمی نویسنده و روانکا قسمت 5",
       "seriesSlug": "sedaye-sokhan-eshgh-hafez",
       "pillar": "art_calligraphy"
     },
     {
-      "youtubeVideoId": "udmFDIIFiY0",
-      "slug": "aedamdarjahan-aslam-fa",
+      "youtubeVideoId": "XE61OjzgfBk",
+      "slug": "negah-jameeh-xe61ojzgfbk",
       "allSlugs": [
-        "aedamdarjahan-aslam-fa"
+        "negah-jameeh-xe61ojzgfbk"
       ],
       "sourceLang": "fa",
-      "durationSec": 3923,
-      "titleFa": "اعدام در جهان اسلام",
+      "durationSec": 3301,
+      "titleFa": "تفسیر خبر سه شنبه ۲۷ مهر",
+      "seriesSlug": "negah-be-jameeh",
+      "pillar": "cultural_strategy"
+    },
+    {
+      "youtubeVideoId": "6Aavf2t-haw",
+      "slug": "negah-jameeh-6aavf2thaw",
+      "allSlugs": [
+        "negah-jameeh-6aavf2thaw"
+      ],
+      "sourceLang": "fa",
+      "durationSec": 3392,
+      "titleFa": "تفسیر خبر دوشنبه ۲۳ مرداد",
+      "seriesSlug": "negah-be-jameeh",
+      "pillar": "cultural_strategy"
+    },
+    {
+      "youtubeVideoId": "FRRnszoRo7A",
+      "slug": "sedaye-eshgh-frrnszoro7a",
+      "allSlugs": [
+        "sedaye-eshgh-frrnszoro7a"
+      ],
+      "sourceLang": "fa",
+      "durationSec": 3395,
+      "titleFa": "صدای سخن عشق (حافظ): بخش یازدهم",
+      "seriesSlug": "sedaye-sokhan-eshgh-hafez",
+      "pillar": "art_calligraphy"
+    },
+    {
+      "youtubeVideoId": "PVDhnSdUT3M",
+      "slug": "ravankavi-karbordi-pvdhnsdut3m",
+      "allSlugs": [
+        "ravankavi-karbordi-pvdhnsdut3m"
+      ],
+      "sourceLang": "fa",
+      "durationSec": 3442,
+      "titleFa": "سومین همایش روان پژوه های ایرانی: خشونت و روان ما - بهار 2014 - شهر کلن 2",
+      "seriesSlug": "ravankavi-karbordi",
+      "pillar": "psychoanalysis"
+    },
+    {
+      "youtubeVideoId": "Rb8jCqxurzk",
+      "slug": "negah-jameeh-rb8jcqxurzk",
+      "allSlugs": [
+        "negah-jameeh-rb8jcqxurzk"
+      ],
+      "sourceLang": "fa",
+      "durationSec": 3451,
+      "titleFa": "تفسیر خبر دوشنبه ۱۷ مهر",
+      "seriesSlug": "negah-be-jameeh",
+      "pillar": "cultural_strategy"
+    },
+    {
+      "youtubeVideoId": "b9gOqeDIbKo",
+      "slug": "hassan-makaremi-b9goqedibko",
+      "allSlugs": [
+        "hassan-makaremi-b9goqedibko"
+      ],
+      "sourceLang": "fa",
+      "durationSec": 3456,
+      "titleFa": "#hassan_makaremi کتاب نگرشی دیگر بر راز حافظ #حسن _مکارمی",
+      "seriesSlug": "sedaye-sokhan-eshgh-hafez",
+      "pillar": "art_calligraphy"
+    },
+    {
+      "youtubeVideoId": "a5KPeEtsLvw",
+      "slug": "sedaye-eshgh-a5kpeetslvw",
+      "allSlugs": [
+        "sedaye-eshgh-a5kpeetslvw"
+      ],
+      "sourceLang": "fa",
+      "durationSec": 3464,
+      "titleFa": "صدای سخن عشق: بخش پنجم",
+      "seriesSlug": "sedaye-sokhan-eshgh-hafez",
+      "pillar": "art_calligraphy"
+    },
+    {
+      "youtubeVideoId": "7vPhl8fXZqI",
+      "slug": "ravankavi-karbordi-7vphl8fxzqi",
+      "allSlugs": [
+        "ravankavi-karbordi-7vphl8fxzqi"
+      ],
+      "sourceLang": "fa",
+      "durationSec": 3476,
+      "titleFa": "آیا براستی چیزی به نام جان و روان وجود دارد؟ حسن مکارمی روان‌کاو و مانی",
+      "seriesSlug": "ravankavi-karbordi",
+      "pillar": "psychoanalysis"
+    },
+    {
+      "youtubeVideoId": "Gchojyjm4zA",
+      "slug": "ravankavi-karbordi-gchojyjm4za",
+      "allSlugs": [
+        "ravankavi-karbordi-gchojyjm4za"
+      ],
+      "sourceLang": "fa",
+      "durationSec": 3506,
+      "titleFa": "زورق ادبیات در آبهای دور برنامه سی ام : شادی سابجی گفت و گو با حسن مکارمی در مورد کتابش",
+      "seriesSlug": "ravankavi-karbordi",
+      "pillar": "psychoanalysis"
+    },
+    {
+      "youtubeVideoId": "y6pVeEN92mQ",
+      "slug": "negah-jameeh-y6pveen92mq",
+      "allSlugs": [
+        "negah-jameeh-y6pveen92mq"
+      ],
+      "sourceLang": "fa",
+      "durationSec": 3506,
+      "titleFa": "زورق ادبیات در آبهای دور: شادی سابجی گفت و گو با حسن مکارمی- قسمت30",
+      "seriesSlug": "negah-be-jameeh",
+      "pillar": "cultural_strategy"
+    },
+    {
+      "youtubeVideoId": "wPWekmoFD7w",
+      "slug": "negah-jameeh-wpwekmofd7w",
+      "allSlugs": [
+        "negah-jameeh-wpwekmofd7w"
+      ],
+      "sourceLang": "fa",
+      "durationSec": 3512,
+      "titleFa": "تفسیر خبر دوشنبه ۹ مرداد",
+      "seriesSlug": "negah-be-jameeh",
+      "pillar": "cultural_strategy"
+    },
+    {
+      "youtubeVideoId": "vCgM4Mv89O0",
+      "slug": "negah-jameeh-vcgm4mv89o0",
+      "allSlugs": [
+        "negah-jameeh-vcgm4mv89o0"
+      ],
+      "sourceLang": "fa",
+      "durationSec": 3527,
+      "titleFa": "03 - از باستانشناسی شناخت .دکتر حسن مکارمی و ژاکلین سلیمانی",
+      "seriesSlug": "negah-be-jameeh",
+      "pillar": "cultural_strategy"
+    },
+    {
+      "youtubeVideoId": "x2lCRvNDvmo",
+      "slug": "ravankavi-karbordi-x2lcrvndvmo",
+      "allSlugs": [
+        "ravankavi-karbordi-x2lcrvndvmo"
+      ],
+      "sourceLang": "fa",
+      "durationSec": 3610,
+      "titleFa": "خدایی که به دام انسان افتاد. گفتگوی حسن مکارمی و مانی",
+      "seriesSlug": "ravankavi-karbordi",
+      "pillar": "psychoanalysis"
+    },
+    {
+      "youtubeVideoId": "J1S1Jr750lo",
+      "slug": "ravankavi-karbordi-j1s1jr750lo",
+      "allSlugs": [
+        "ravankavi-karbordi-j1s1jr750lo"
+      ],
+      "sourceLang": "fa",
+      "durationSec": 3614,
+      "titleFa": "سیاست از منظر جامعه شناختی و روان‌کاوی. حسن مکارمی، جلال ایجادی و جهانشاه رشیدیان",
+      "seriesSlug": "ravankavi-karbordi",
+      "pillar": "psychoanalysis"
+    },
+    {
+      "youtubeVideoId": "Io28BrcFFCU",
+      "slug": "negah-jameeh-io28brcffcu",
+      "allSlugs": [
+        "negah-jameeh-io28brcffcu"
+      ],
+      "sourceLang": "fa",
+      "durationSec": 3653,
+      "titleFa": "عقب ماندگی ایران در کجاست؟ جلال ایجادی، عطا هودشتیان و حسن مکارمی",
+      "seriesSlug": "negah-be-jameeh",
+      "pillar": "cultural_strategy"
+    },
+    {
+      "youtubeVideoId": "h-Vl9-dnKQw",
+      "slug": "dadkhahi-hvl9dnkqw",
+      "allSlugs": [
+        "dadkhahi-hvl9dnkqw"
+      ],
+      "sourceLang": "fa",
+      "durationSec": 3666,
+      "titleFa": "آخرین بخش از روایت زندگی دکتر حسن مکارمی",
       "seriesSlug": "human-rights-speeches",
       "pillar": "human_rights_dadkhahi"
     },
     {
-      "youtubeVideoId": "5tE5vj6lBTg",
-      "slug": "video-6626",
+      "youtubeVideoId": "GIWsD9jxe4g",
+      "slug": "hassan-makaremi-jacques-lacan-giwsd9jxe4g",
       "allSlugs": [
-        "video-6626"
+        "hassan-makaremi-jacques-lacan-giwsd9jxe4g"
+      ],
+      "sourceLang": "fa",
+      "durationSec": 3687,
+      "titleFa": "وبینار آموزه های ژاک لکان حسن مکارمی Hassan Makaremi, Jacques Lacan",
+      "seriesSlug": "ravankavi-karbordi",
+      "pillar": "psychoanalysis"
+    },
+    {
+      "youtubeVideoId": "_U90wnI6yTY",
+      "slug": "ravankavi-karbordi-u90wni6yty",
+      "allSlugs": [
+        "ravankavi-karbordi-u90wni6yty"
+      ],
+      "sourceLang": "fa",
+      "durationSec": 3775,
+      "titleFa": "زورق ادبیات در آبهای دور: شادی سابجی گفت و گو با حسن مکارمی -قسمت31",
+      "seriesSlug": "ravankavi-karbordi",
+      "pillar": "psychoanalysis"
+    },
+    {
+      "youtubeVideoId": "OKrcLoNBDjc",
+      "slug": "ravankavi-karbordi-okrclonbdjc",
+      "allSlugs": [
+        "ravankavi-karbordi-okrclonbdjc"
+      ],
+      "sourceLang": "fa",
+      "durationSec": 3775,
+      "titleFa": "زورق ادبیات در آبهای دور برنامه سی یکم : شادی سابجی گفت و گو با حسن مکارمی در مورد کتابش 2",
+      "seriesSlug": "ravankavi-karbordi",
+      "pillar": "psychoanalysis"
+    },
+    {
+      "youtubeVideoId": "tRKpcn88jMc",
+      "slug": "lacan-the-importants-concepts-trkpcn88jmc",
+      "allSlugs": [
+        "lacan-the-importants-concepts-trkpcn88jmc"
+      ],
+      "sourceLang": "fa",
+      "durationSec": 3883,
+      "titleFa": "Lacan , the importants concepts",
+      "seriesSlug": "ravankavi-karbordi",
+      "pillar": "psychoanalysis"
+    },
+    {
+      "youtubeVideoId": "C5y1eDtQ5lE",
+      "slug": "ravankavi-karbordi-c5y1edtq5le",
+      "allSlugs": [
+        "ravankavi-karbordi-c5y1edtq5le"
+      ],
+      "sourceLang": "fa",
+      "durationSec": 3908,
+      "titleFa": "گفت وگوی ویژه با حسن مکارمی همراه با معرفی کتاب- زورق 69",
+      "seriesSlug": "ravankavi-karbordi",
+      "pillar": "psychoanalysis"
+    },
+    {
+      "youtubeVideoId": "3mAhDPtFkB4",
+      "slug": "ravankavi-karbordi-3mahdptfkb4",
+      "allSlugs": [
+        "ravankavi-karbordi-3mahdptfkb4"
+      ],
+      "sourceLang": "fa",
+      "durationSec": 3908,
+      "titleFa": "گفت وگوی ویژه با حسن مکارمی همراه با معرفی کتاب - زورق 69",
+      "seriesSlug": "ravankavi-karbordi",
+      "pillar": "psychoanalysis"
+    },
+    {
+      "youtubeVideoId": "9Pp2Lp7MTsE",
+      "slug": "ravankavi-karbordi-9pp2lp7mtse",
+      "allSlugs": [
+        "ravankavi-karbordi-9pp2lp7mtse"
       ],
       "sourceLang": "fa",
       "durationSec": 4031,
-      "titleFa": "شماره نخست : یادی از برنامه‌های گذشته ( چهارسال پیش) :",
-      "seriesSlug": "general",
+      "titleFa": "سومین همایش روان پژوه های ایرانی: خشونت و روان ما - بهار 2014 - شهر کلن 5",
+      "seriesSlug": "ravankavi-karbordi",
       "pillar": "psychoanalysis"
     },
     {
-      "youtubeVideoId": "kprparO7DNQ",
-      "slug": "moghadameh-ravankavi-karbordi-1",
+      "youtubeVideoId": "iWAdVbPSPjs",
+      "slug": "ravankavi-karbordi-iwadvbpspjs",
       "allSlugs": [
-        "moghadameh-ravankavi-karbordi-1"
+        "ravankavi-karbordi-iwadvbpspjs"
       ],
       "sourceLang": "fa",
-      "durationSec": 4144,
-      "titleFa": "مقدمه ای بر روان‌کاوی کاربردی در هنر ، تاریخ و ادبیات سخنرانی : دکتر حسن مکارمی",
-      "seriesSlug": "general",
+      "durationSec": 4128,
+      "titleFa": "سومین همایش روان پژوه های ایرانی: خشونت و روان ما - بهار 2014 - شهر کلن 4",
+      "seriesSlug": "ravankavi-karbordi",
       "pillar": "psychoanalysis"
     },
     {
-      "youtubeVideoId": "sug_sgKPweI",
-      "slug": "video-6581",
+      "youtubeVideoId": "_XHTASkaN7Y",
+      "slug": "sedaye-eshgh-xhtaskan7y",
       "allSlugs": [
-        "video-6581"
+        "sedaye-eshgh-xhtaskan7y"
       ],
       "sourceLang": "fa",
-      "durationSec": 5486,
-      "titleFa": "در گفتاورد این هفته میزبان جناب آقای دکتر حسن مکارمی هستیم با موضوع سنت و خرافات",
-      "seriesSlug": "general",
-      "pillar": "psychoanalysis"
-    },
-    {
-      "youtubeVideoId": "vUibnGpyzkY",
-      "slug": "video-6659",
-      "allSlugs": [
-        "video-6659"
-      ],
-      "sourceLang": "fa",
-      "durationSec": 5797,
-      "titleFa": "مصاحبه تلویزیونی ژاک لکان",
-      "seriesSlug": "general",
-      "pillar": "psychoanalysis"
-    },
-    {
-      "youtubeVideoId": "E4U9B7Tcvwk",
-      "slug": "ghalimanchehsabzmamroz-fa",
-      "allSlugs": [
-        "ghalimanchehsabzmamroz-fa"
-      ],
-      "sourceLang": "fa",
-      "durationSec": 0,
-      "titleFa": "قالی : من چه سبزم امروز",
-      "seriesSlug": "general",
-      "pillar": "art_calligraphy"
-    },
-    {
-      "youtubeVideoId": "9etwB9e6m7o",
-      "slug": "tapie-je-suis-si-vert-aujour-fa",
-      "allSlugs": [
-        "tapie-je-suis-si-vert-aujour-fa"
-      ],
-      "sourceLang": "fr",
-      "durationSec": 0,
-      "titleFa": "tapie: Je suis si vert aujourd'hui",
-      "seriesSlug": "general",
-      "pillar": "art_calligraphy"
-    },
-    {
-      "youtubeVideoId": "wmBU0C4jHgw",
-      "slug": "barrsysabzlink1video-fa",
-      "allSlugs": [
-        "barrsysabzlink1video-fa"
-      ],
-      "sourceLang": "fa",
-      "durationSec": 0,
-      "titleFa": "بررسی وضعیت ایران و تحلیل روانکاوانه در 9 قسمت : قسمت ۱ 2011",
-      "seriesSlug": "general",
-      "pillar": "cultural_strategy"
-    },
-    {
-      "youtubeVideoId": "VNFnFB1S49A",
-      "slug": "barrsysbzlinkvideo2-fa",
-      "allSlugs": [
-        "barrsysbzlinkvideo2-fa"
-      ],
-      "sourceLang": "fa",
-      "durationSec": 0,
-      "titleFa": "بررسی وضعیت ایران و تحلیل روانکاوانه در 9 قسمت : قسمت2 2011",
-      "seriesSlug": "general",
-      "pillar": "cultural_strategy"
-    },
-    {
-      "youtubeVideoId": "IdJIb9rnuM4",
-      "slug": "brrsysabzlinkvideo3-fa",
-      "allSlugs": [
-        "brrsysabzlinkvideo3-fa"
-      ],
-      "sourceLang": "fa",
-      "durationSec": 0,
-      "titleFa": "بررسی وضعیت ایران و تحلیل روانکاوانه در 9 قسمت : قسمت 3 2011",
-      "seriesSlug": "general",
-      "pillar": "cultural_strategy"
-    },
-    {
-      "youtubeVideoId": "9_WC5DmlFe8",
-      "slug": "barrsysabzlinkvideo-fa",
-      "allSlugs": [
-        "barrsysabzlinkvideo-fa"
-      ],
-      "sourceLang": "fa",
-      "durationSec": 0,
-      "titleFa": "بررسی وضعیت ایران و تحلیل روانکاوانه در 9 قسمت : قسمت 4 2011",
-      "seriesSlug": "general",
-      "pillar": "cultural_strategy"
-    },
-    {
-      "youtubeVideoId": "Jw3ZZci1kd8",
-      "slug": "brrsisabzlinkvideo-fa",
-      "allSlugs": [
-        "brrsisabzlinkvideo-fa"
-      ],
-      "sourceLang": "fa",
-      "durationSec": 0,
-      "titleFa": "بررسی وضعیت ایران و تحلیل روانکاوانه در 9 قسمت : قسمت 5 2011",
-      "seriesSlug": "general",
-      "pillar": "cultural_strategy"
-    },
-    {
-      "youtubeVideoId": "UIffusYtx6Y",
-      "slug": "barasysabzlinkvideo-fa",
-      "allSlugs": [
-        "barasysabzlinkvideo-fa"
-      ],
-      "sourceLang": "fa",
-      "durationSec": 0,
-      "titleFa": "بررسی وضعیت ایران و تحلیل روانکاوانه در 9 قسمت : قسمت 6 2011",
-      "seriesSlug": "general",
-      "pillar": "cultural_strategy"
-    },
-    {
-      "youtubeVideoId": "jlD6JIgKQRk",
-      "slug": "barrasisabzlinkvideo-fa",
-      "allSlugs": [
-        "barrasisabzlinkvideo-fa"
-      ],
-      "sourceLang": "fa",
-      "durationSec": 0,
-      "titleFa": "بررسی وضعیت ایران و تحلیل روانکاوانه در 9 قسمت : قسمت 7 2011",
-      "seriesSlug": "general",
-      "pillar": "cultural_strategy"
-    },
-    {
-      "youtubeVideoId": "SDLZRhmomzg",
-      "slug": "video-5551",
-      "allSlugs": [
-        "video-5551"
-      ],
-      "sourceLang": "fa",
-      "durationSec": 0,
-      "titleFa": "بررسی وضعیت ایران و تحلیل روانکاوانه در 9 قسمت : قسمت8 2011",
-      "seriesSlug": "general",
-      "pillar": "cultural_strategy"
-    },
-    {
-      "youtubeVideoId": "KopssWbzNfU",
-      "slug": "barasysabzlink8video-fa",
-      "allSlugs": [
-        "barasysabzlink8video-fa"
-      ],
-      "sourceLang": "fa",
-      "durationSec": 0,
-      "titleFa": "بررسی وضعیت ایران و تحلیل روانکاوانه در 9 قسمت : قسمت 9 2011",
-      "seriesSlug": "general",
-      "pillar": "cultural_strategy"
-    },
-    {
-      "youtubeVideoId": "gVjJ3jVEtIk",
-      "slug": "ma-va-a-rojehalat-3-fa",
-      "allSlugs": [
-        "ma-va-a-rojehalat-3-fa"
-      ],
-      "sourceLang": "fa",
-      "durationSec": 0,
-      "titleFa": "ما و ما -زنان و آموزش، قسمت سوم",
-      "seriesSlug": "human-rights-speeches",
-      "pillar": "human_rights_dadkhahi"
-    },
-    {
-      "youtubeVideoId": "nabm-ntGtgs",
-      "slug": "ma-va-ma-rojehhalat-fa",
-      "allSlugs": [
-        "ma-va-ma-rojehhalat-fa"
-      ],
-      "sourceLang": "fa",
-      "durationSec": 0,
-      "titleFa": "ما و ما -زنان و آموزش، قسمت چهارم",
-      "seriesSlug": "human-rights-speeches",
-      "pillar": "human_rights_dadkhahi"
-    },
-    {
-      "youtubeVideoId": "X1iCgsO9-Sg",
-      "slug": "eedam-dr-mala-eam-fa",
-      "allSlugs": [
-        "eedam-dr-mala-eam-fa"
-      ],
-      "sourceLang": "fa",
-      "durationSec": 0,
-      "titleFa": "اعدام در ملاء عام از زاویه روانشناختی",
-      "seriesSlug": "human-rights-speeches",
-      "pillar": "human_rights_dadkhahi"
-    },
-    {
-      "youtubeVideoId": "y4EbEZooM8A",
-      "slug": "video-andisheh-be-digari-fa",
-      "allSlugs": [
-        "video-andisheh-be-digari-fa"
-      ],
-      "sourceLang": "fa",
-      "durationSec": 0,
-      "titleFa": "اندیشه به دیگری در همایش روان پژوهان ایرانی",
-      "seriesSlug": "general",
-      "pillar": "psychoanalysis"
-    },
-    {
-      "youtubeVideoId": "lJXrv1ZPE5A",
-      "slug": "yek-rooz-dr-atelieh-fa",
-      "allSlugs": [
-        "yek-rooz-dr-atelieh-fa"
-      ],
-      "sourceLang": "fa",
-      "durationSec": 0,
-      "titleFa": "یک روز در آتلیه نقاشی",
-      "seriesSlug": "general",
-      "pillar": "art_calligraphy"
-    },
-    {
-      "youtubeVideoId": "T4r_c2g0hvA",
-      "slug": "msahebh-mlkoty-khshont-fa",
-      "allSlugs": [
-        "msahebh-mlkoty-khshont-fa",
-        "arzyaby-khoshonat-ir"
-      ],
-      "sourceLang": "fa",
-      "durationSec": 0,
-      "titleFa": "مصاحبه به سیروس ملکوتی در باره خشونت",
-      "seriesSlug": "general",
-      "pillar": "cultural_strategy"
-    },
-    {
-      "youtubeVideoId": "z-pl9vFb9JY",
-      "slug": "chera-mardom-aedam-fa",
-      "allSlugs": [
-        "chera-mardom-aedam-fa"
-      ],
-      "sourceLang": "fa",
-      "durationSec": 0,
-      "titleFa": "چرا مردم به تماشای مراسم اعدام می‌روند؟",
-      "seriesSlug": "human-rights-speeches",
-      "pillar": "human_rights_dadkhahi"
-    },
-    {
-      "youtubeVideoId": "VTmhwT2aVqk",
-      "slug": "hakemiat-ehteram-video-fa",
-      "allSlugs": [
-        "hakemiat-ehteram-video-fa",
-        "byst-v-svmin-un-ir"
-      ],
-      "sourceLang": "fa",
-      "durationSec": 0,
-      "titleFa": "حاکمیت ایران احترامی برای مردم و نمایندگان آنان قائل نیست",
-      "seriesSlug": "human-rights-speeches",
-      "pillar": "human_rights_dadkhahi"
-    },
-    {
-      "youtubeVideoId": "SfTc3QU3y2E",
-      "slug": "mosahebeh-sen-koudak-fa",
-      "allSlugs": [
-        "mosahebeh-sen-koudak-fa",
-        "sen-kodak-vhdat-ir"
-      ],
-      "sourceLang": "fa",
-      "durationSec": 0,
-      "titleFa": "مصاحبه افسانه وحدت با حسن مکارمی در مورد سن کودک",
-      "seriesSlug": "general",
-      "pillar": "cultural_strategy"
-    },
-    {
-      "youtubeVideoId": "4YSaXDyBX18",
-      "slug": "hassan-makaremi-parle-de-hafez-de-chiraz-2",
-      "allSlugs": [
-        "hassan-makaremi-parle-de-hafez-de-chiraz-2",
-        "hafez-de-chiraz"
-      ],
-      "sourceLang": "fa",
-      "durationSec": 0,
-      "titleFa": "Hassan Makaremi parle de Hâfez de CHiraz",
+      "durationSec": 4175,
+      "titleFa": "از هر دری سخنی قسمت صد و هفت",
       "seriesSlug": "sedaye-sokhan-eshgh-hafez",
       "pillar": "art_calligraphy"
     },
     {
-      "youtubeVideoId": "_94rRAb4Vx0",
-      "slug": "afsordegi-koodak-video-i-fa",
+      "youtubeVideoId": "XLhYpPviblg",
+      "slug": "ravankavi-karbordi-xlhyppviblg",
       "allSlugs": [
-        "afsordegi-koodak-video-i-fa",
-        "kodakan-moghadamand-persian-children-interview-n-1755"
+        "ravankavi-karbordi-xlhyppviblg"
       ],
       "sourceLang": "fa",
-      "durationSec": 0,
-      "titleFa": "مصاحبه در مورد افسردگی و غمگینی کودکان در ایران امروز ، قسمت اول",
-      "seriesSlug": "general",
+      "durationSec": 4496,
+      "titleFa": "زورق ادبیات در آبهای دور با شادی سابجی گفت و گو با حسن مکارمی نویسنده و مترجم قسمت 14",
+      "seriesSlug": "ravankavi-karbordi",
       "pillar": "psychoanalysis"
     },
     {
-      "youtubeVideoId": "XzZqyZ-UXxc",
-      "slug": "hambourg-ayandeh-i-fa",
+      "youtubeVideoId": "QLAYqDsaWvQ",
+      "slug": "ravankavi-karbordi-qlayqdsawvq",
       "allSlugs": [
-        "hambourg-ayandeh-i-fa"
+        "ravankavi-karbordi-qlayqdsawvq"
       ],
       "sourceLang": "fa",
-      "durationSec": 0,
-      "titleFa": "I کنفرانس \"چشم انداز تغییر در ایران\" هامبورگ",
-      "seriesSlug": "general",
-      "pillar": "cultural_strategy"
+      "durationSec": 4496,
+      "titleFa": "زورق ادبیات در آبهای دور با شادی سابجی گفت و گو با حسن مکارمی نویسنده و مترجم",
+      "seriesSlug": "ravankavi-karbordi",
+      "pillar": "psychoanalysis"
     },
     {
-      "youtubeVideoId": "cg412BPtGuk",
-      "slug": "conference-hambourg-ii-fa",
+      "youtubeVideoId": "UpbWOaW1IDQ",
+      "slug": "ravankavi-karbordi-upbwoaw1idq",
       "allSlugs": [
-        "conference-hambourg-ii-fa"
+        "ravankavi-karbordi-upbwoaw1idq"
       ],
       "sourceLang": "fa",
-      "durationSec": 0,
-      "titleFa": "II کنفرانس \"چشم انداز تغییر در ایران\" هامبورگ",
-      "seriesSlug": "general",
-      "pillar": "cultural_strategy"
+      "durationSec": 4763,
+      "titleFa": "سومین همایش روان پژوه های ایرانی: خشونت و روان ما - بهار 2014 - شهر کلن 1",
+      "seriesSlug": "ravankavi-karbordi",
+      "pillar": "psychoanalysis"
     },
     {
-      "youtubeVideoId": "EWpcPfPLSh8",
-      "slug": "hafez-dar-oj-ast-video-fa",
+      "youtubeVideoId": "gKyF0AwsfZY",
+      "slug": "dr-michael-barry-presents-the-persian-gkyf0awsfzy",
       "allSlugs": [
-        "hafez-dar-oj-ast-video-fa"
+        "dr-michael-barry-presents-the-persian-gkyf0awsfzy"
       ],
       "sourceLang": "fa",
-      "durationSec": 0,
-      "titleFa": "درباره حافظ",
+      "durationSec": 5097,
+      "titleFa": "Dr. Michael Barry presents \"The Persian Romance of Alexander the Great\"",
       "seriesSlug": "sedaye-sokhan-eshgh-hafez",
       "pillar": "art_calligraphy"
     },
     {
-      "youtubeVideoId": "mcJ2aHT93ek",
-      "slug": "khavaran-justice-session",
+      "youtubeVideoId": "oqdta3LOsS0",
+      "slug": "negah-jameeh-oqdta3loss0",
       "allSlugs": [
-        "khavaran-justice-session"
+        "negah-jameeh-oqdta3loss0"
       ],
       "sourceLang": "fa",
-      "durationSec": 0,
-      "titleFa": "مراسم بیست و یکمین سالگرد جان باختگان در قتل عام تابستان ۶۷ در بروکسل",
+      "durationSec": 5199,
+      "titleFa": "حسن مکارمی: نگاهی ساختاری به پیوستگی فرهنگی ایران ; سخنرانی درانجمن فرهنگ آزاد",
+      "seriesSlug": "negah-be-jameeh",
+      "pillar": "cultural_strategy"
+    },
+    {
+      "youtubeVideoId": "YseaGy5-40Y",
+      "slug": "negah-jameeh-yseagy540y",
+      "allSlugs": [
+        "negah-jameeh-yseagy540y"
+      ],
+      "sourceLang": "fa",
+      "durationSec": 5919,
+      "titleFa": "کنفرانس \"چشم انداز تغییر در ایران\" هامبورگ - کلیپ هفت",
+      "seriesSlug": "negah-be-jameeh",
+      "pillar": "cultural_strategy"
+    },
+    {
+      "youtubeVideoId": "3GKwJLwMXo8",
+      "slug": "octobre-2018-hassan-makaremi-3gkwjlwmxo8",
+      "allSlugs": [
+        "octobre-2018-hassan-makaremi-3gkwjlwmxo8"
+      ],
+      "sourceLang": "fa",
+      "durationSec": 6699,
+      "titleFa": "صدا ی کنفرانس ژاک لکان کیست.... حسن مکارمی octobre 2018 Hassan Makaremi",
+      "seriesSlug": "ravankavi-karbordi",
+      "pillar": "psychoanalysis"
+    },
+    {
+      "youtubeVideoId": "kNeUM0EYPOI",
+      "slug": "negah-jameeh-kneum0eypoi",
+      "allSlugs": [
+        "negah-jameeh-kneum0eypoi"
+      ],
+      "sourceLang": "fa",
+      "durationSec": 6769,
+      "titleFa": "کنفرانس \"چشم انداز تغییر در ایران\" هامبورگ - کلیپ پنج",
+      "seriesSlug": "negah-be-jameeh",
+      "pillar": "cultural_strategy"
+    },
+    {
+      "youtubeVideoId": "yCTD64SzszE",
+      "slug": "negah-jameeh-yctd64szsze",
+      "allSlugs": [
+        "negah-jameeh-yctd64szsze"
+      ],
+      "sourceLang": "fa",
+      "durationSec": 8594,
+      "titleFa": "کنفرانس \"چشم انداز تغییر در ایران\" هامبورگ - کلیپ شش",
+      "seriesSlug": "negah-be-jameeh",
+      "pillar": "cultural_strategy"
+    },
+    {
+      "youtubeVideoId": "i__x5zj2_64",
+      "slug": "saturday-12th-decembre-films-and-festi-ix5zj264",
+      "allSlugs": [
+        "saturday-12th-decembre-films-and-festi-ix5zj264"
+      ],
+      "sourceLang": "fa",
+      "durationSec": 9465,
+      "titleFa": "Saturday 12th décembre : Films and festivals with filmfestivals directors",
       "seriesSlug": "general",
       "pillar": "cultural_strategy"
     },
     {
-      "youtubeVideoId": "8miY9J0wi0o",
-      "slug": "chera-hafez-1-ir",
+      "youtubeVideoId": "DPVd7bzFjJU",
+      "slug": "negah-jameeh-dpvd7bzfjju",
       "allSlugs": [
-        "chera-hafez-1-ir"
+        "negah-jameeh-dpvd7bzfjju"
       ],
       "sourceLang": "fa",
-      "durationSec": 0,
-      "titleFa": "چرا حافظ شیراز در اوج است بخش نخست",
-      "seriesSlug": "sedaye-sokhan-eshgh-hafez",
-      "pillar": "art_calligraphy"
+      "durationSec": 9939,
+      "titleFa": "نشست عمومی مهستان سکولار دموکراتهای ایرانیان بتاریخ 29 جولای با حضورحسن مکارمی وعباس دانشور",
+      "seriesSlug": "negah-be-jameeh",
+      "pillar": "cultural_strategy"
     },
     {
-      "youtubeVideoId": "vvOzwY0hZ4U",
-      "slug": "chra-hafez-aoj-1-ir",
+      "youtubeVideoId": "SHDJGtjv6u8",
+      "slug": "negah-jameeh-shdjgtjv6u8",
       "allSlugs": [
-        "chra-hafez-aoj-1-ir"
+        "negah-jameeh-shdjgtjv6u8"
       ],
       "sourceLang": "fa",
-      "durationSec": 0,
-      "titleFa": "چرا حافظ شیراز در اوج است بخش دوم",
-      "seriesSlug": "sedaye-sokhan-eshgh-hafez",
-      "pillar": "art_calligraphy"
+      "durationSec": 10060,
+      "titleFa": "نشست مهستان جنبش سکولار دموکراسی یک‌شنبه ۷ مرداد ساعت ۲۰:۳۰",
+      "seriesSlug": "negah-be-jameeh",
+      "pillar": "cultural_strategy"
     },
     {
-      "youtubeVideoId": "eQ5NHwyARms",
-      "slug": "festival-diversite-culturelle-unesco-2009-part-08",
+      "youtubeVideoId": "3NycM9lYdRI",
+      "slug": "relaxing-piano-music-romantic-music-be-3nycm9lydri",
       "allSlugs": [
-        "festival-diversite-culturelle-unesco-2009-part-08"
+        "relaxing-piano-music-romantic-music-be-3nycm9lydri"
       ],
       "sourceLang": "fa",
-      "durationSec": 0,
-      "titleFa": "Festival diversité culturelle UNESCO  2009 part-08",
-      "seriesSlug": "unesco-2009",
-      "pillar": "art_calligraphy"
-    },
-    {
-      "youtubeVideoId": "ph9RGkyawYE",
-      "slug": "hatma-rahi-hast-ir",
-      "allSlugs": [
-        "hatma-rahi-hast-ir"
-      ],
-      "sourceLang": "fa",
-      "durationSec": 0,
-      "titleFa": "حتماً راهی هست",
+      "durationSec": 12999,
+      "titleFa": "Relaxing Piano Music: Romantic Music, Beautiful Relaxing Music, Sleep Music, Stress Relief ★122",
       "seriesSlug": "general",
       "pillar": "cultural_strategy"
     },
     {
-      "youtubeVideoId": "DBwEe9dJaU0",
-      "slug": "festival-diversite-culturelle-unesco-2009-part-09",
+      "youtubeVideoId": "KG0g-VYBC5E",
+      "slug": "negah-jameeh-kg0gvybc5e",
       "allSlugs": [
-        "festival-diversite-culturelle-unesco-2009-part-09"
+        "negah-jameeh-kg0gvybc5e"
       ],
       "sourceLang": "fa",
-      "durationSec": 0,
-      "titleFa": "Festival diversité culturelle UNESCO  2009 part-09",
-      "seriesSlug": "unesco-2009",
-      "pillar": "art_calligraphy"
-    },
-    {
-      "youtubeVideoId": "G0ydBMGZv6Y",
-      "slug": "festival-diversite-culturelle-unesco-2009-part-12",
-      "allSlugs": [
-        "festival-diversite-culturelle-unesco-2009-part-12"
-      ],
-      "sourceLang": "fa",
-      "durationSec": 0,
-      "titleFa": "Festival diversité culturelle UNESCO  2009 part-12",
-      "seriesSlug": "unesco-2009",
-      "pillar": "art_calligraphy"
-    },
-    {
-      "youtubeVideoId": "354oY_gDW4o",
-      "slug": "festival-diversite-culturelle-unesco-2009-part-18",
-      "allSlugs": [
-        "festival-diversite-culturelle-unesco-2009-part-18"
-      ],
-      "sourceLang": "fa",
-      "durationSec": 0,
-      "titleFa": "Festival diversité culturelle UNESCO  2009 part-18",
-      "seriesSlug": "unesco-2009",
-      "pillar": "art_calligraphy"
-    },
-    {
-      "youtubeVideoId": "fyklSMOOMt0",
-      "slug": "el-pintor-caligrafo-hassan-makaremi-semana-del-cine-iran",
-      "allSlugs": [
-        "el-pintor-caligrafo-hassan-makaremi-semana-del-cine-iran",
-        "nmayeshgah-khaneh-kadr"
-      ],
-      "sourceLang": "fr",
-      "durationSec": 0,
-      "titleFa": "el pintor calígrafo Hassan Makaremi : Semana del Cine Iraní del 9 al 16 de abril 2012",
-      "seriesSlug": "general",
-      "pillar": "art_calligraphy"
-    },
-    {
-      "youtubeVideoId": "fdZJRsg-QWg",
-      "slug": "chekanjeh-1-ir",
-      "allSlugs": [
-        "chekanjeh-1-ir"
-      ],
-      "sourceLang": "fa",
-      "durationSec": 0,
-      "titleFa": "زاویه‌ها :شکنجه‌،قسمت اول",
-      "seriesSlug": "general",
-      "pillar": "psychoanalysis"
-    },
-    {
-      "youtubeVideoId": "d4-dj1wi2Ys",
-      "slug": "video-4427",
-      "allSlugs": [
-        "video-4427",
-        "poesie-francais-persan-ir"
-      ],
-      "sourceLang": "fr",
-      "durationSec": 0,
-      "titleFa": "Soirée de poésie, Persane Français",
-      "seriesSlug": "video-poems",
-      "pillar": "art_calligraphy"
-    },
-    {
-      "youtubeVideoId": "jHL-NFya37Q",
-      "slug": "chekanje-2-ir",
-      "allSlugs": [
-        "chekanje-2-ir"
-      ],
-      "sourceLang": "fa",
-      "durationSec": 0,
-      "titleFa": "زاویه‌ها : شکنجه‌،قسمت دوم",
-      "seriesSlug": "general",
-      "pillar": "psychoanalysis"
-    },
-    {
-      "youtubeVideoId": "POJC2o_p_EY",
-      "slug": "chekanje-3-ir",
-      "allSlugs": [
-        "chekanje-3-ir"
-      ],
-      "sourceLang": "fa",
-      "durationSec": 0,
-      "titleFa": "زاویه‌ها : شکنجه‌،قسمت سوم",
-      "seriesSlug": "general",
-      "pillar": "psychoanalysis"
-    },
-    {
-      "youtubeVideoId": "bkz0pdmR-jQ",
-      "slug": "chekanjeh-4-ir",
-      "allSlugs": [
-        "chekanjeh-4-ir"
-      ],
-      "sourceLang": "fa",
-      "durationSec": 0,
-      "titleFa": "زاویه‌ها : شکنجه‌،قسمت چهارم",
-      "seriesSlug": "general",
-      "pillar": "psychoanalysis"
-    },
-    {
-      "youtubeVideoId": "rt0UmpTxS2o",
-      "slug": "roznameh-negarii-khshonat-1-ir",
-      "allSlugs": [
-        "roznameh-negarii-khshonat-1-ir"
-      ],
-      "sourceLang": "fa",
-      "durationSec": 0,
-      "titleFa": "وبینار «روزنامه‌نگاری و مسئله خشونت»، بخش اول",
-      "seriesSlug": "general",
-      "pillar": "psychoanalysis"
-    },
-    {
-      "youtubeVideoId": "bWGNeflFdCo",
-      "slug": "roznameh-khshont2-ir",
-      "allSlugs": [
-        "roznameh-khshont2-ir"
-      ],
-      "sourceLang": "fa",
-      "durationSec": 0,
-      "titleFa": "وبینار: «روزنامه‌نگاری و مسئله خشونت» بخش دو",
-      "seriesSlug": "general",
-      "pillar": "psychoanalysis"
-    },
-    {
-      "youtubeVideoId": "gDz84h3apyU",
-      "slug": "hafez-namteshgah-khoshnvysy-ir",
-      "allSlugs": [
-        "hafez-namteshgah-khoshnvysy-ir"
-      ],
-      "sourceLang": "fa",
-      "durationSec": 0,
-      "titleFa": "قسمت نخست در باره حافظ بمناسبت نمایشگاه خوشنویسی",
-      "seriesSlug": "sedaye-sokhan-eshgh-hafez",
-      "pillar": "art_calligraphy"
-    },
-    {
-      "youtubeVideoId": "Wr9fiuzqzn4",
-      "slug": "namadprdazi-nastaeligh-ir",
-      "allSlugs": [
-        "namadprdazi-nastaeligh-ir"
-      ],
-      "sourceLang": "fa",
-      "durationSec": 0,
-      "titleFa": "از نماد پردازی تا خوشنویسی نستعلیق بخش دوم",
-      "seriesSlug": "az-namadpardazi-ta-nastaaliq",
-      "pillar": "art_calligraphy"
-    },
-    {
-      "youtubeVideoId": "mowJcBAdxa4",
-      "slug": "az-nmad-ta-nastaeligh-1-ir",
-      "allSlugs": [
-        "az-nmad-ta-nastaeligh-1-ir"
-      ],
-      "sourceLang": "fa",
-      "durationSec": 0,
-      "titleFa": "از نماد پردازی تا خوشنویسی نستعلیق بخش نخست",
-      "seriesSlug": "az-namadpardazi-ta-nastaaliq",
-      "pillar": "art_calligraphy"
-    },
-    {
-      "youtubeVideoId": "6sLobPj8Nrw",
-      "slug": "namad-nastaelugh-3-ir",
-      "allSlugs": [
-        "namad-nastaelugh-3-ir"
-      ],
-      "sourceLang": "fa",
-      "durationSec": 0,
-      "titleFa": "از نماد پردازی تا خوشنویسی نستعلیق بخش سوم",
-      "seriesSlug": "az-namadpardazi-ta-nastaaliq",
-      "pillar": "art_calligraphy"
-    },
-    {
-      "youtubeVideoId": "ne7vIn248Eo",
-      "slug": "kodkan-kar-ir",
-      "allSlugs": [
-        "kodkan-kar-ir"
-      ],
-      "sourceLang": "fa",
-      "durationSec": 0,
-      "titleFa": "مصاحبه افسانه وحدت با حسن مکارمی در مورد کودکان کار و خیابان",
-      "seriesSlug": "general",
-      "pillar": "psychoanalysis"
-    },
-    {
-      "youtubeVideoId": "BeHE2gijnCg",
-      "slug": "hafez-namayeshgah-mokry-2-ir",
-      "allSlugs": [
-        "hafez-namayeshgah-mokry-2-ir"
-      ],
-      "sourceLang": "fa",
-      "durationSec": 0,
-      "titleFa": "سخنرانی در باره حافظ بمناسبت نمایشگاه خوشنویسی قسمت دوم",
-      "seriesSlug": "sedaye-sokhan-eshgh-hafez",
-      "pillar": "art_calligraphy"
-    },
-    {
-      "youtubeVideoId": "W_4Nu53EtPU",
-      "slug": "azdevaj-kodkan-ir",
-      "allSlugs": [
-        "azdevaj-kodkan-ir"
-      ],
-      "sourceLang": "fa",
-      "durationSec": 0,
-      "titleFa": "مصاحبه افسانه وحدت با حسن مکارمی در مورد ازدواج کودکان",
-      "seriesSlug": "general",
-      "pillar": "psychoanalysis"
-    },
-    {
-      "youtubeVideoId": "uTnFR5BtJ14",
-      "slug": "aetiad-dr-iran-ir",
-      "allSlugs": [
-        "aetiad-dr-iran-ir"
-      ],
-      "sourceLang": "fa",
-      "durationSec": 0,
-      "titleFa": "درباره علل اعتیاد در ایران- ۲۰ آوریل ۲۰۱۳",
-      "seriesSlug": "general",
-      "pillar": "psychoanalysis"
-    },
-    {
-      "youtubeVideoId": "waO0bBVQMS0",
-      "slug": "sheer-video-labkhan-ir",
-      "allSlugs": [
-        "sheer-video-labkhan-ir"
-      ],
-      "sourceLang": "fa",
-      "durationSec": 0,
-      "titleFa": "لبخندی از آشتی",
-      "seriesSlug": "video-poems",
-      "pillar": "art_calligraphy"
-    },
-    {
-      "youtubeVideoId": "SDiK03D_AL0",
-      "slug": "film-60-sal-3-ir",
-      "allSlugs": [
-        "film-60-sal-3-ir"
-      ],
-      "sourceLang": "fa",
-      "durationSec": 0,
-      "titleFa": "مروری بر شصت سال زندگی قسمت سوم",
-      "seriesSlug": "morouri-bar-60-sal-zendegi",
-      "pillar": "art_calligraphy"
-    },
-    {
-      "youtubeVideoId": "5gFQgz2t5cA",
-      "slug": "video-4369",
-      "allSlugs": [
-        "video-4369"
-      ],
-      "sourceLang": "fa",
-      "durationSec": 0,
-      "titleFa": "مروری بر شصت سال زندگی قسمت نخست",
-      "seriesSlug": "morouri-bar-60-sal-zendegi",
-      "pillar": "art_calligraphy"
-    },
-    {
-      "youtubeVideoId": "MaGqwVB_MQA",
-      "slug": "film-60-sal-2-ir",
-      "allSlugs": [
-        "film-60-sal-2-ir"
-      ],
-      "sourceLang": "fa",
-      "durationSec": 0,
-      "titleFa": "مروری بر شصت سال زندگی قسمت دوم",
-      "seriesSlug": "morouri-bar-60-sal-zendegi",
-      "pillar": "art_calligraphy"
-    },
-    {
-      "youtubeVideoId": "QrL1CslF76Q",
-      "slug": "film-60-sal-4-ir",
-      "allSlugs": [
-        "film-60-sal-4-ir"
-      ],
-      "sourceLang": "fa",
-      "durationSec": 0,
-      "titleFa": "مروری بر شصت سال زندگی قسمت چهارم",
-      "seriesSlug": "morouri-bar-60-sal-zendegi",
-      "pillar": "art_calligraphy"
-    },
-    {
-      "youtubeVideoId": "t3FMFcbNPDE",
-      "slug": "chehreh-ha",
-      "allSlugs": [
-        "chehreh-ha"
-      ],
-      "sourceLang": "fa",
-      "durationSec": 0,
-      "titleFa": "معرفی و شناختی درون گرایانه",
-      "seriesSlug": "general",
-      "pillar": "psychoanalysis"
-    },
-    {
-      "youtubeVideoId": "LFOeK-RmzKM",
-      "slug": "mohajerat-1-ir",
-      "allSlugs": [
-        "mohajerat-1-ir"
-      ],
-      "sourceLang": "fa",
-      "durationSec": 0,
-      "titleFa": "زاویه‌ها :مهاجرت، قسمت اول",
-      "seriesSlug": "general",
-      "pillar": "psychoanalysis"
-    },
-    {
-      "youtubeVideoId": "xLj6Q33BC7o",
-      "slug": "mohaierat-2-ir",
-      "allSlugs": [
-        "mohaierat-2-ir"
-      ],
-      "sourceLang": "fa",
-      "durationSec": 0,
-      "titleFa": "زاویه‌ها :مهاجرت، قسمت دوم",
-      "seriesSlug": "general",
-      "pillar": "psychoanalysis"
-    },
-    {
-      "youtubeVideoId": "h8zoIv2F9vA",
-      "slug": "aetesab-1-ir",
-      "allSlugs": [
-        "aetesab-1-ir"
-      ],
-      "sourceLang": "fa",
-      "durationSec": 0,
-      "titleFa": "زاویه‌ها : اعتصاب ،قسمت اول",
-      "seriesSlug": "general",
-      "pillar": "psychoanalysis"
-    },
-    {
-      "youtubeVideoId": "uTB3tUePSKU",
-      "slug": "aetesab-4-ir",
-      "allSlugs": [
-        "aetesab-4-ir"
-      ],
-      "sourceLang": "fa",
-      "durationSec": 0,
-      "titleFa": "زاویه‌ها : اعتصاب ،قسمت سوم",
-      "seriesSlug": "general",
-      "pillar": "psychoanalysis"
-    },
-    {
-      "youtubeVideoId": "6fKYAGnpgFA",
-      "slug": "aetesab-2-ir",
-      "allSlugs": [
-        "aetesab-2-ir"
-      ],
-      "sourceLang": "fa",
-      "durationSec": 0,
-      "titleFa": "زاویه‌ها : اعتصاب ،قسمت دوم",
-      "seriesSlug": "general",
-      "pillar": "psychoanalysis"
-    },
-    {
-      "youtubeVideoId": "JGycc4HOJxc",
-      "slug": "aetesab-4-ir-2",
-      "allSlugs": [
-        "aetesab-4-ir-2"
-      ],
-      "sourceLang": "fa",
-      "durationSec": 0,
-      "titleFa": "زاویه‌ها : اعتصاب ،قسمت چهارم",
-      "seriesSlug": "general",
-      "pillar": "psychoanalysis"
-    },
-    {
-      "youtubeVideoId": "d2I5r6sTfWc",
-      "slug": "video-4384",
-      "allSlugs": [
-        "video-4384"
-      ],
-      "sourceLang": "fa",
-      "durationSec": 0,
-      "titleFa": "زاویەها، مدرنیتە پارەی دوم",
-      "seriesSlug": "general",
-      "pillar": "psychoanalysis"
-    },
-    {
-      "youtubeVideoId": "klwtOfywXwA",
-      "slug": "video-4383",
-      "allSlugs": [
-        "video-4383"
-      ],
-      "sourceLang": "fa",
-      "durationSec": 0,
-      "titleFa": "زاویەها؛ مدرنیتە پارەی نخست",
-      "seriesSlug": "general",
-      "pillar": "psychoanalysis"
-    },
-    {
-      "youtubeVideoId": "8kCSLQZDtYY",
-      "slug": "modernite-3-ir",
-      "allSlugs": [
-        "modernite-3-ir"
-      ],
-      "sourceLang": "fa",
-      "durationSec": 0,
-      "titleFa": "زاویەها، مدرنیتە، پارەی سوم:",
-      "seriesSlug": "general",
-      "pillar": "psychoanalysis"
-    },
-    {
-      "youtubeVideoId": "Lr8oviiZlAw",
-      "slug": "modernite-4-ir",
-      "allSlugs": [
-        "modernite-4-ir"
-      ],
-      "sourceLang": "fa",
-      "durationSec": 0,
-      "titleFa": "زاویەها، مدرنیتە، پارەی جهارم",
-      "seriesSlug": "general",
-      "pillar": "psychoanalysis"
-    },
-    {
-      "youtubeVideoId": "w-oLvLeKtEU",
-      "slug": "maikel-batry-ir",
-      "allSlugs": [
-        "maikel-batry-ir",
-        "michael-barry-speak-about-hassan-makaremi-persian",
-        "michael-barry-parle-de-hassan-makaremi"
-      ],
-      "sourceLang": "fa",
-      "durationSec": 0,
-      "titleFa": "مایکل بری , از حسن مکارمی می‌گوید",
-      "seriesSlug": "general",
-      "pillar": "art_calligraphy"
-    },
-    {
-      "youtubeVideoId": "oT7grW0EstI",
-      "slug": "yonesco-gzares-ir",
-      "allSlugs": [
-        "yonesco-gzares-ir"
-      ],
-      "sourceLang": "fa",
-      "durationSec": 0,
-      "titleFa": "گزارشی از سخنرانی و نمایشگاه حسن مکارمی , در مقریونسکو - پاریس ۲۰۰۹",
-      "seriesSlug": "unesco-2009",
-      "pillar": "art_calligraphy"
-    },
-    {
-      "youtubeVideoId": "7p5jw9EpS7k",
-      "slug": "simorq-tablo-ir",
-      "allSlugs": [
-        "simorq-tablo-ir"
-      ],
-      "sourceLang": "fa",
-      "durationSec": 0,
-      "titleFa": "معرفی تابلو سیمرغ , با الهام از منطق الطیر عطار, ۲ متره در ۱۰ متر",
-      "seriesSlug": "general",
-      "pillar": "art_calligraphy"
-    },
-    {
-      "youtubeVideoId": "3dqI6n9PIP0",
-      "slug": "namaieshgah-khaneh-kadr-2-ir",
-      "allSlugs": [
-        "namaieshgah-khaneh-kadr-2-ir"
-      ],
-      "sourceLang": "fa",
-      "durationSec": 0,
-      "titleFa": "نمایشگاه خانه کادر پاریس شماره ۲",
-      "seriesSlug": "general",
-      "pillar": "art_calligraphy"
-    },
-    {
-      "youtubeVideoId": "LFWywtY8Uj0",
-      "slug": "video-4277",
-      "allSlugs": [
-        "video-4277"
-      ],
-      "sourceLang": "fa",
-      "durationSec": 0,
-      "titleFa": "نگاهی دیگر بر هشتاد و هفت بیت نخست شاهنامه بخش نخست",
-      "seriesSlug": "general",
+      "durationSec": 13581,
+      "titleFa": "کنفرانس \"چشم انداز تغییر در ایران\" هامبورگ - کلیپ چهار",
+      "seriesSlug": "negah-be-jameeh",
       "pillar": "cultural_strategy"
-    },
-    {
-      "youtubeVideoId": "BcvuxlcUCVk",
-      "slug": "video-4278",
-      "allSlugs": [
-        "video-4278"
-      ],
-      "sourceLang": "fa",
-      "durationSec": 0,
-      "titleFa": "نگاهی دیگر بر هشتاد و هفت بیت نخست شاهنامه بخش دوم و پایانی",
-      "seriesSlug": "general",
-      "pillar": "cultural_strategy"
-    },
-    {
-      "youtubeVideoId": "SO3TqtZrgEQ",
-      "slug": "dostaat-darp-ir",
-      "allSlugs": [
-        "dostaat-darp-ir"
-      ],
-      "sourceLang": "fa",
-      "durationSec": 0,
-      "titleFa": "شعر - ویدئو : گفت دوست دارم",
-      "seriesSlug": "video-poems",
-      "pillar": "art_calligraphy"
-    },
-    {
-      "youtubeVideoId": "PbZK1pAtLew",
-      "slug": "video-4281",
-      "allSlugs": [
-        "video-4281"
-      ],
-      "sourceLang": "fa",
-      "durationSec": 0,
-      "titleFa": "۲۰۱۲ مهاجرت، تبعید و روان ما : همایش کلن سال",
-      "seriesSlug": "general",
-      "pillar": "psychoanalysis"
-    },
-    {
-      "youtubeVideoId": "AdaTspAwjGw",
-      "slug": "chenan-kn-ir",
-      "allSlugs": [
-        "chenan-kn-ir"
-      ],
-      "sourceLang": "fa",
-      "durationSec": 0,
-      "titleFa": "شعر - ویدئو: چنان کن که من....",
-      "seriesSlug": "video-poems",
-      "pillar": "art_calligraphy"
-    },
-    {
-      "youtubeVideoId": "BVxEmFkWw_k",
-      "slug": "sevomin-hmayesh-ravankavy-ir",
-      "allSlugs": [
-        "sevomin-hmayesh-ravankavy-ir"
-      ],
-      "sourceLang": "fa",
-      "durationSec": 0,
-      "titleFa": "سومین همایش روان‌پژوهان ایرانی در خارج از کشور :خشونت و روان ما",
-      "seriesSlug": "general",
-      "pillar": "psychoanalysis"
-    },
-    {
-      "youtubeVideoId": "vL_WpWgd448",
-      "slug": "festival-diversite-culturelle-unesco-2009-part-05",
-      "allSlugs": [
-        "festival-diversite-culturelle-unesco-2009-part-05"
-      ],
-      "sourceLang": "fr",
-      "durationSec": 0,
-      "titleFa": "Festival diversité culturelle UNESCO 2009 part-05",
-      "seriesSlug": "unesco-2009",
-      "pillar": "art_calligraphy"
-    },
-    {
-      "youtubeVideoId": "187aQNjyBGw",
-      "slug": "festival-diversite-culturelle-unesco-2009-part-07",
-      "allSlugs": [
-        "festival-diversite-culturelle-unesco-2009-part-07"
-      ],
-      "sourceLang": "fr",
-      "durationSec": 0,
-      "titleFa": "Festival diversité culturelle UNESCO 2009 part-07",
-      "seriesSlug": "unesco-2009",
-      "pillar": "art_calligraphy"
-    },
-    {
-      "youtubeVideoId": "8rkg80SkyCI",
-      "slug": "i-am-not-myself-persan",
-      "allSlugs": [
-        "i-am-not-myself-persan",
-        "je-ne-suis-pas-moi-meme"
-      ],
-      "sourceLang": "fa",
-      "durationSec": 0,
-      "titleFa": "من نه منم , نه من منم",
-      "seriesSlug": "general",
-      "pillar": "art_calligraphy"
-    },
-    {
-      "youtubeVideoId": "vPNxVNBLdF8",
-      "slug": "kodakan-moghadamand-persian-children-interview-n-1753",
-      "allSlugs": [
-        "kodakan-moghadamand-persian-children-interview-n-1753"
-      ],
-      "sourceLang": "fa",
-      "durationSec": 0,
-      "titleFa": "مصاحبه در مورد افسردگی و غمگینی کودکان در ایران امروز ،قسمت دوم",
-      "seriesSlug": "general",
-      "pillar": "psychoanalysis"
-    },
-    {
-      "youtubeVideoId": "rCGcLFBHLGs",
-      "slug": "kodakan-moghadamand-persian-children-interview-new-chane",
-      "allSlugs": [
-        "kodakan-moghadamand-persian-children-interview-new-chane"
-      ],
-      "sourceLang": "fa",
-      "durationSec": 0,
-      "titleFa": "مصاحبه در مورد افسردگی و غمگینی کودکان در ایران امروز ،قسمت سوم",
-      "seriesSlug": "general",
-      "pillar": "psychoanalysis"
-    },
-    {
-      "youtubeVideoId": "ItEdt8bm2BY",
-      "slug": "conference-la-psychiatrie-avec-foad-saberan-part-4",
-      "allSlugs": [
-        "conference-la-psychiatrie-avec-foad-saberan-part-4"
-      ],
-      "sourceLang": "fr",
-      "durationSec": 0,
-      "titleFa": "Conférence: La psychiatrie, avec Foad Saberan Part-4",
-      "seriesSlug": "general",
-      "pillar": "psychoanalysis"
-    },
-    {
-      "youtubeVideoId": "_bJXdxg9xt8",
-      "slug": "conference-la-psychiatrie-avec-foad-saberan-part-3",
-      "allSlugs": [
-        "conference-la-psychiatrie-avec-foad-saberan-part-3"
-      ],
-      "sourceLang": "fr",
-      "durationSec": 0,
-      "titleFa": "Conférence: La psychiatrie, avec Foad Saberan Part-3",
-      "seriesSlug": "general",
-      "pillar": "psychoanalysis"
-    },
-    {
-      "youtubeVideoId": "-NvwwAHx25o",
-      "slug": "conference-la-psychiatrie-avec-foad-saberan-part-1",
-      "allSlugs": [
-        "conference-la-psychiatrie-avec-foad-saberan-part-1"
-      ],
-      "sourceLang": "fr",
-      "durationSec": 0,
-      "titleFa": "Conférence: La psychiatrie, avec Foad Saberan Part-1",
-      "seriesSlug": "general",
-      "pillar": "psychoanalysis"
-    },
-    {
-      "youtubeVideoId": "Ih9vCARZg6E",
-      "slug": "conference-la-psychiatrie-avec-foad-saberan-part-2",
-      "allSlugs": [
-        "conference-la-psychiatrie-avec-foad-saberan-part-2"
-      ],
-      "sourceLang": "fr",
-      "durationSec": 0,
-      "titleFa": "Conférence: La psychiatrie, avec Foad Saberan Part-2",
-      "seriesSlug": "general",
-      "pillar": "psychoanalysis"
-    },
-    {
-      "youtubeVideoId": "Yujz0X_WooE",
-      "slug": "festival-diversite-culturelle-unesco-2009-part-15",
-      "allSlugs": [
-        "festival-diversite-culturelle-unesco-2009-part-15"
-      ],
-      "sourceLang": "fa",
-      "durationSec": 0,
-      "titleFa": "Festival diversité culturelle UNESCO  2009 part-15",
-      "seriesSlug": "unesco-2009",
-      "pillar": "art_calligraphy"
-    },
-    {
-      "youtubeVideoId": "FtB29W-2Aq0",
-      "slug": "festival-diversite-culturelle-unesco-2009-part-17",
-      "allSlugs": [
-        "festival-diversite-culturelle-unesco-2009-part-17"
-      ],
-      "sourceLang": "fa",
-      "durationSec": 0,
-      "titleFa": "Festival diversité culturelle UNESCO  2009 part-17",
-      "seriesSlug": "unesco-2009",
-      "pillar": "art_calligraphy"
-    },
-    {
-      "youtubeVideoId": "BJQQiI6ITYg",
-      "slug": "festival-diversite-culturelle-unesco-2009-part-11",
-      "allSlugs": [
-        "festival-diversite-culturelle-unesco-2009-part-11"
-      ],
-      "sourceLang": "fa",
-      "durationSec": 0,
-      "titleFa": "Festival diversité culturelle UNESCO  2009 part-11",
-      "seriesSlug": "unesco-2009",
-      "pillar": "art_calligraphy"
-    },
-    {
-      "youtubeVideoId": "Fu4IIIr1wQQ",
-      "slug": "festival-diversite-culturelle-unesco-2009-part-13",
-      "allSlugs": [
-        "festival-diversite-culturelle-unesco-2009-part-13"
-      ],
-      "sourceLang": "fa",
-      "durationSec": 0,
-      "titleFa": "Festival diversité culturelle UNESCO  2009 part-13",
-      "seriesSlug": "unesco-2009",
-      "pillar": "art_calligraphy"
-    },
-    {
-      "youtubeVideoId": "3EgSI4wpZMo",
-      "slug": "festival-diversite-culturelle-unesco-2009-part-10",
-      "allSlugs": [
-        "festival-diversite-culturelle-unesco-2009-part-10"
-      ],
-      "sourceLang": "fa",
-      "durationSec": 0,
-      "titleFa": "Festival diversité culturelle UNESCO  2009 part-10",
-      "seriesSlug": "unesco-2009",
-      "pillar": "art_calligraphy"
-    },
-    {
-      "youtubeVideoId": "ycPE_jzNsgU",
-      "slug": "festival-diversite-culturelle-unesco-2009-part-6",
-      "allSlugs": [
-        "festival-diversite-culturelle-unesco-2009-part-6"
-      ],
-      "sourceLang": "fa",
-      "durationSec": 0,
-      "titleFa": "Festival diversité culturelle UNESCO  2009 part-06",
-      "seriesSlug": "unesco-2009",
-      "pillar": "art_calligraphy"
-    },
-    {
-      "youtubeVideoId": "vxYR-wQypSg",
-      "slug": "festival-diversite-culturelle-unesco-2009-part-1",
-      "allSlugs": [
-        "festival-diversite-culturelle-unesco-2009-part-1"
-      ],
-      "sourceLang": "fa",
-      "durationSec": 0,
-      "titleFa": "Festival diversité culturelle UNESCO  2009 part-01",
-      "seriesSlug": "unesco-2009",
-      "pillar": "art_calligraphy"
-    },
-    {
-      "youtubeVideoId": "7-d8Yx0nh2s",
-      "slug": "festival-diversite-culturelle-unesco-2009-part-3",
-      "allSlugs": [
-        "festival-diversite-culturelle-unesco-2009-part-3"
-      ],
-      "sourceLang": "fa",
-      "durationSec": 0,
-      "titleFa": "Festival diversité culturelle UNESCO  2009 part-03",
-      "seriesSlug": "unesco-2009",
-      "pillar": "art_calligraphy"
-    },
-    {
-      "youtubeVideoId": "jgORD5gbJIY",
-      "slug": "festival-diversite-culturelle-unesco-2009-part-2",
-      "allSlugs": [
-        "festival-diversite-culturelle-unesco-2009-part-2"
-      ],
-      "sourceLang": "fa",
-      "durationSec": 0,
-      "titleFa": "Festival diversité culturelle UNESCO  2009 part-02",
-      "seriesSlug": "unesco-2009",
-      "pillar": "art_calligraphy"
-    },
-    {
-      "youtubeVideoId": "PcPq4eQSRkw",
-      "slug": "festival-diversite-culturelle-unesco-2009-part-4",
-      "allSlugs": [
-        "festival-diversite-culturelle-unesco-2009-part-4"
-      ],
-      "sourceLang": "fa",
-      "durationSec": 0,
-      "titleFa": "Festival diversité culturelle UNESCO  2009 part-04",
-      "seriesSlug": "unesco-2009",
-      "pillar": "art_calligraphy"
     }
   ]
 }

@@ -101,8 +101,13 @@ function collectArchivalChunks() {
     }
   }
 
-  // Videos + Transcripts
-  const videos = readJsonSafe(path.join(DATA_DIR, 'vault', 'videos.json'), []);
+  // Videos + Transcripts (Immutable Vault + Official YouTube Channel Overlay)
+  const vaultVideos = readJsonSafe(path.join(DATA_DIR, 'vault', 'videos.json'), []);
+  const channelOverlayVideos = readJsonSafe(
+    path.join(DATA_DIR, 'curator-overlays', 'youtube-channel-videos.json'),
+    []
+  );
+  const videos = [...vaultVideos, ...channelOverlayVideos];
   const transcripts = readJsonSafe(path.join(DATA_DIR, 'transcripts', 'videos.json'), {});
   const seenYt = new Set();
   for (const v of videos) {

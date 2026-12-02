@@ -26,7 +26,9 @@ const GLOSSARY_LOCK_PATH = path.join(ROOT, 'packages/shared/src/data/glossary-lo
 const TRANSCRIPTS_DIR = path.join(ROOT, 'packages/shared/src/data/transcripts');
 const TRANSCRIPTS_OUT_PATH = path.join(TRANSCRIPTS_DIR, 'videos.json');
 const ASR_QUEUE_PATH = path.join(TRANSCRIPTS_DIR, 'asr-pending-queue.json');
+const SKIPPED_UNAVAILABLE_PATH = path.join(TRANSCRIPTS_DIR, 'asr-skipped-unavailable.json');
 const OVERLAYS_DIR = path.join(ROOT, 'packages/shared/src/data/curator-overlays');
+const CHANNEL_OVERLAY_VIDEOS_PATH = path.join(OVERLAYS_DIR, 'youtube-channel-videos.json');
 const HEALTH_MANIFEST_PATH = path.join(OVERLAYS_DIR, 'video-health-manifest.json');
 
 const CONCURRENCY = 5;
@@ -39,50 +41,75 @@ const USER_AGENT =
 function normalizePersian(text) {
   if (!text) return '';
   let out = String(text)
-    .replace(/\u064A/g, '\u06CC') // Arabic yeh -> Persian yeh
-    .replace(/\u0643/g, '\u06A9') // Arabic kaf -> Persian kaf
-    .replace(/\u0640/g, '')       // tatweel
+    .replace(/[\u064A\u0649]/g, '\u06CC') // Arabic/Farsi Maksura yeh -> Persian yeh
+    .replace(/\u0643/g, '\u06A9')         // Arabic kaf -> Persian kaf
+    .replace(/\u0640/g, '')               // tatweel
     .replace(/\u00A0/g, ' ')
-    .replace(/[ \t]{2,}/g, ' ');
+    .replace(/[ \t]{2,}/g, ' ');          // never collapse ZWNJ (\u200C)
 
-  // Fix common ZWNJ prefixes/suffixes (می‌ / نمی‌ / ها)
-  out = out.replace(/\b(ن?می)\s+([\u0600-\u06FF]{2,})/g, '$1\u200C$2');
-  out = out.replace(/([\u0600-\u06FF])\s+(ها|های|هایی|هایش|هایم|هایتان)\b/g, '$1\u200C$2');
+  // Fix common ZWNJ prefixes/suffixes (می‌ / نمی‌ / ها) while preserving existing \u200C
+  out = out.replace(/(?<=^|[ \t\r\n(\[{«"'])(ن?می)[ \t]+([\u0600-\u06FF]{2,})/g, '$1\u200C$2');
+  out = out.replace(/([\u0600-\u06FF])[ \t]+(ها|های|هایی|هایش|هایم|هایتان)(?=[ \t\r\n.,،؛:!؟»)"'\]]|$)/g, '$1\u200C$2');
 
-  // Common ASR / caption typos for Dr. Makaremi's core terminology
+  // Common ASR / caption typos for Dr. Makaremi's core terminology (synced with glossary-lock.json)
   const corrections = [
-    [/دگر\s*شنیدن/g, 'دگرشنیدن'],
-    [/دیگر\s*شنیدن/g, 'دگرشنیدن'],
-    [/ژاک\s+لاکان/g, 'ژاک لکان'],
-    [/روان\s*کاوی/g, 'روان‌کاوی'],
-    [/روان\s*پریشی/g, 'روان‌پریشی'],
-    [/روان\s*نژندی/g, 'روان‌نژندی'],
-    [/روان\s*پژوهی/g, 'روان‌پژوهی'],
-    [/حسن\s+مکارمی/g, 'حسن مکارمی'],
-    [/دکتر\s+مکارمی/g, 'دکتر مکارمی'],
-    [/سرزمین\s+فرهنگی\s+ایران/g, 'سرزمین فرهنگی ایران'],
-    [/عملیات\s+نام\s+پدر/g, 'عملیات نام پدر'],
-    [/گره\s+برومه\s*ای/g, 'گره بورومه‌ای'],
-    [/گره\s+بورومه\s*ای/g, 'گره بورومه‌ای'],
-    [/حالت\s+مرزی/g, 'حالت مرزی'],
+    [/دگر[ \t]*شنیدن/g, 'دگرشنیدن'],
+    [/دیگر[ \t]*شنیدن/g, 'دگرشنیدن'],
+    [/ژاک[ \t]+لاکان/g, 'ژاک لکان'],
+    [/(?<=^|[ \t،.؟!«(])لاکان(?=[ \t،.؟!»)]|$)/g, 'لکان'],
+    [/ژرار[ \t]+پومیه/g, 'ژرار پومیه'],
+    [/جورج[ \t]+پومیه/g, 'ژرار پومیه'],
+    [/روان[ \t]*کاوی/g, 'روان‌کاوی'],
+    [/روان[ \t]*کاوان/g, 'روان‌کاوان'],
+    [/روان[ \t]*کاو(?=[ \t،.؟!»)]|$)/g, 'روان‌کاو'],
+    [/روان[ \t]*پریشی/g, 'روان‌پریشی'],
+    [/روان[ \t]*نژندی/g, 'روان‌نژندی'],
+    [/روان[ \t]*پژوهی/g, 'روان‌پژوهی'],
+    [/حسن[ \t]+مکارمی/g, 'حسن مکارمی'],
+    [/دکتر[ \t]+مکارمی/g, 'دکتر مکارمی'],
+    [/سرزمین[ \t]+فرهنگی[ \t]+ایران/g, 'سرزمین فرهنگی ایران'],
+    [/عملیات[ \t]+نام[ \t]+پدر/g, 'عملیات نام پدر'],
+    [/گره[ \t]+برومه[ \t]*ای/g, 'گره بورومه‌ای'],
+    [/گره[ \t]+بورومه[ \t]*ای/g, 'گره بورومه‌ای'],
+    [/حالت[ \t]+مرزی/g, 'حالت مرزی'],
   ];
   for (const [pattern, replacement] of corrections) {
     out = out.replace(pattern, replacement);
   }
-  return out.trim();
+  return out.replace(/^[ \t\r\n]+|[ \t\r\n]+$/g, '');
 }
 
-function decodeHtmlEntities(str) {
+function decodeHtmlEntitiesOnce(str) {
   if (!str) return '';
-  return str
-    .replace(/&amp;/g, '&')
-    .replace(/&lt;/g, '<')
-    .replace(/&gt;/g, '>')
-    .replace(/&quot;/g, '"')
-    .replace(/&#39;/g, "'")
-    .replace(/&apos;/g, "'")
-    .replace(/&#(\d+);/g, (_, num) => String.fromCharCode(Number(num)))
-    .replace(/&#x([0-9a-fA-F]+);/g, (_, hex) => String.fromCharCode(parseInt(hex, 16)));
+  return String(str)
+    .replace(/&amp;/gi, '&')
+    .replace(/&lt;/gi, '<')
+    .replace(/&gt;/gi, '>')
+    .replace(/&quot;/gi, '"')
+    .replace(/&#0*39;|&apos;/gi, "'")
+    .replace(/&nbsp;/gi, ' ')
+    .replace(/&zwnj;/gi, '\u200C')
+    .replace(/&laquo;/gi, '«')
+    .replace(/&raquo;/gi, '»')
+    .replace(/&ndash;/gi, '–')
+    .replace(/&mdash;/gi, '—')
+    .replace(/&hellip;/gi, '…')
+    .replace(/&rsquo;/gi, '’')
+    .replace(/&lsquo;/gi, '‘')
+    .replace(/&#(\d+);/g, (_, num) => {
+      const code = Number(num);
+      return Number.isFinite(code) && code > 0 && code <= 0x10ffff ? String.fromCodePoint(code) : '';
+    })
+    .replace(/&#x([0-9a-fA-F]+);/g, (_, hex) => {
+      const code = parseInt(hex, 16);
+      return Number.isFinite(code) && code > 0 && code <= 0x10ffff ? String.fromCodePoint(code) : '';
+    });
+}
+
+export function decodeHtmlEntities(str) {
+  if (!str) return '';
+  // Two-pass decode resolves double-encoded YouTube entities such as `&amp;#39;` while preserving ZWNJ (\u200C)
+  return decodeHtmlEntitiesOnce(decodeHtmlEntitiesOnce(str));
 }
 
 function formatTimestamp(sec) {
@@ -238,12 +265,72 @@ async function fetchYoutubePlayerInfo(videoId) {
   }
 }
 
-function parseVttToSegments(vttText) {
+const NOISE_CAPTION_TAGS = new Set(['[Music]', '[موسیقی]', '[موزیک]', '[Musique]', '[Applause]']);
+
+function collapseSpacesPreservingZwnj(str) {
+  return String(str || '')
+    .replace(/[ \t\r\n\f\v\u00A0]+/g, ' ')
+    .replace(/^ +| +$/g, '');
+}
+
+export function stripRollingOverlap(prevText, currText) {
+  if (!prevText || !currText) return currText || '';
+  if (currText === prevText) return '';
+  if (currText.startsWith(prevText)) {
+    return collapseSpacesPreservingZwnj(currText.slice(prevText.length));
+  }
+
+  // Word-level suffix-prefix overlap detector (up to 20 words, matching transcribe-audio-asr.py)
+  // Splits only on ASCII/NBSP whitespace so ZWNJ (\u200C) inside Persian words stays 100% intact.
+  const prevWords = prevText.split(/[ \t\r\n\u00A0]+/).filter(Boolean);
+  const currWords = currText.split(/[ \t\r\n\u00A0]+/).filter(Boolean);
+  const maxK = Math.min(prevWords.length, currWords.length, 20);
+
+  for (let k = maxK; k >= 1; k--) {
+    // For single-word boundary (k === 1), require >= 4 chars so short particles ('و', 'به', 'در') aren't stripped
+    if (k === 1 && currWords[0].length < 4) continue;
+    let matched = true;
+    for (let i = 0; i < k; i++) {
+      if (prevWords[prevWords.length - k + i] !== currWords[i]) {
+        matched = false;
+        break;
+      }
+    }
+    if (matched) {
+      return currWords.slice(k).join(' ').trim();
+    }
+  }
+  return currText;
+}
+
+export function dedupeRollingSegments(rawSegments, lang = 'fa') {
+  if (!Array.isArray(rawSegments) || rawSegments.length === 0) return [];
+  const cleaned = [];
+  let rollingWindow = '';
+  for (const seg of rawSegments) {
+    const rawTxt =
+      lang === 'fa'
+        ? normalizePersian(collapseSpacesPreservingZwnj(seg.text || ''))
+        : collapseSpacesPreservingZwnj(seg.text || '');
+    if (!rawTxt || NOISE_CAPTION_TAGS.has(rawTxt)) continue;
+    const dedup = stripRollingOverlap(rollingWindow, rawTxt);
+    rollingWindow = rawTxt;
+    if (!dedup || NOISE_CAPTION_TAGS.has(dedup)) continue;
+    cleaned.push({
+      startSec: seg.startSec,
+      endSec: seg.endSec,
+      text: dedup,
+    });
+  }
+  return cleaned;
+}
+
+export function parseVttToSegments(vttText, lang = 'fa') {
   if (!vttText) return [];
   const blocks = vttText
     .replace(/^WEBVTT[^\n]*\n+/i, '')
-    .split(/\r?\n\s*\r?\n/)
-    .map((b) => b.trim())
+    .split(/\r?\n[ \t]*\r?\n/)
+    .map((b) => b.replace(/^[ \t\r\n]+|[ \t\r\n]+$/g, ''))
     .filter(Boolean);
 
   const toSec = (raw) => {
@@ -254,74 +341,89 @@ function parseVttToSegments(vttText) {
     return 0;
   };
 
-  const segments = [];
-  let prevText = '';
+  const rawSegments = [];
   for (const block of blocks) {
-    const lines = block.split(/\r?\n/).map((l) => l.trim()).filter(Boolean);
+    const lines = block
+      .split(/\r?\n/)
+      .map((l) => l.replace(/^[ \t]+|[ \t]+$/g, ''))
+      .filter(Boolean);
     const timeIdx = lines.findIndex((l) => l.includes('-->'));
     if (timeIdx < 0) continue;
     const [startRaw, endRaw] = lines[timeIdx].split('-->');
-    const cleaned = decodeHtmlEntities(
-      lines
-        .slice(timeIdx + 1)
-        .join(' ')
-        .replace(/<\d{2}:\d{2}:\d{2}\.\d{3}>/g, '')
-        .replace(/<[^>]+>/g, ' ')
-    )
-      .replace(/\s+/g, ' ')
-      .trim();
-    if (!cleaned || cleaned === prevText || cleaned === '[Music]' || cleaned === '[موسیقی]') continue;
-    // Strip overlapping karaoke prefix from rolling auto-captions
-    const dedupText = prevText && cleaned.startsWith(prevText) ? cleaned.slice(prevText.length).trim() : cleaned;
-    prevText = cleaned;
-    if (!dedupText) continue;
+    const cleaned = collapseSpacesPreservingZwnj(
+      decodeHtmlEntities(
+        lines
+          .slice(timeIdx + 1)
+          .join(' ')
+          .replace(/<\d{2}:\d{2}:\d{2}\.\d{3}>/g, '')
+          .replace(/<[^>]+>/g, ' ')
+      )
+    );
+    if (!cleaned || NOISE_CAPTION_TAGS.has(cleaned)) continue;
     const startSec = Number(toSec(startRaw).toFixed(2));
     const endSec = Number(Math.max(startSec + 0.5, toSec(endRaw)).toFixed(2));
-    segments.push({ startSec, endSec, text: dedupText });
+    rawSegments.push({ startSec, endSec, text: cleaned });
   }
-  return segments;
+  return dedupeRollingSegments(rawSegments, lang);
 }
 
 const COOKIES_FROM_BROWSER = process.env.YT_COOKIES_FROM_BROWSER || '';
 const COOKIES_FILE = process.env.YT_COOKIES_FILE || '';
+let ytDlpCaptionRateLimited = false;
+let ytDlpMutex = Promise.resolve();
+
+function withYtDlpSerialLock(fn) {
+  const run = ytDlpMutex.then(fn, fn);
+  ytDlpMutex = run.then(() => undefined, () => undefined);
+  return run;
+}
 
 async function downloadCaptionViaYtDlp(videoId, langCode) {
-  const tmpDir = fs.mkdtempSync(path.join(os.tmpdir(), 'mkm-sub-'));
-  try {
-    const outTpl = path.join(tmpDir, `${videoId}.%(ext)s`);
-    const args = [
-      '-m',
-      'yt_dlp',
-      '--skip-download',
-      '--write-subs',
-      '--write-auto-subs',
-      '--js-runtimes',
-      'node',
-      '--sleep-requests',
-      '4',
-      '--sub-langs',
-      `${langCode},${langCode.slice(0, 2)}`,
-      '--sub-format',
-      'vtt',
-      '--quiet',
-      '--no-warnings',
-    ];
-    if (COOKIES_FROM_BROWSER) {
-      args.push('--cookies-from-browser', COOKIES_FROM_BROWSER);
-    } else if (COOKIES_FILE) {
-      args.push('--cookies', COOKIES_FILE);
+  if (ytDlpCaptionRateLimited) return [];
+  return withYtDlpSerialLock(async () => {
+    if (ytDlpCaptionRateLimited) return [];
+    const tmpDir = fs.mkdtempSync(path.join(os.tmpdir(), 'mkm-sub-'));
+    try {
+      const outTpl = path.join(tmpDir, `${videoId}.%(ext)s`);
+      const args = [
+        '-m',
+        'yt_dlp',
+        '--skip-download',
+        '--write-subs',
+        '--write-auto-subs',
+        '--js-runtimes',
+        'node',
+        '--sleep-requests',
+        '2',
+        '--sub-langs',
+        `${langCode},${langCode.slice(0, 2)}`,
+        '--sub-format',
+        'vtt',
+        '--no-warnings',
+      ];
+      if (COOKIES_FROM_BROWSER) {
+        args.push('--cookies-from-browser', COOKIES_FROM_BROWSER);
+      } else if (COOKIES_FILE) {
+        args.push('--cookies', COOKIES_FILE);
+      }
+      args.push('-o', outTpl, `https://www.youtube.com/watch?v=${videoId}`);
+      await execFileAsync('python', args, { timeout: 35000 });
+      const files = fs.readdirSync(tmpDir).filter((f) => f.endsWith('.vtt'));
+      if (files.length === 0) return [];
+      const content = fs.readFileSync(path.join(tmpDir, files[0]), 'utf8');
+      const normalizedLang = (langCode || 'fa').slice(0, 2).toLowerCase();
+      return parseVttToSegments(content, normalizedLang);
+    } catch (err) {
+      const stderr = String(err?.stderr || err?.message || '').toLowerCase();
+      if (stderr.includes('429') || stderr.includes('too many requests')) {
+        console.log('  [Layer 1 Notice] YouTube subtitle endpoint returned 429; queuing remaining uncaptioned videos cleanly for Layer 2 Whisper ASR.');
+        ytDlpCaptionRateLimited = true;
+      }
+      return [];
+    } finally {
+      fs.rmSync(tmpDir, { recursive: true, force: true });
     }
-    args.push('-o', outTpl, `https://www.youtube.com/watch?v=${videoId}`);
-    await execFileAsync('python', args, { timeout: 30000 });
-    const files = fs.readdirSync(tmpDir).filter((f) => f.endsWith('.vtt'));
-    if (files.length === 0) return [];
-    const content = fs.readFileSync(path.join(tmpDir, files[0]), 'utf8');
-    return parseVttToSegments(content);
-  } catch {
-    return [];
-  } finally {
-    fs.rmSync(tmpDir, { recursive: true, force: true });
-  }
+  });
 }
 
 function chooseBestCaptionTrack(tracks, videoLang) {
@@ -346,6 +448,7 @@ function chooseBestCaptionTrack(tracks, videoLang) {
 }
 
 async function downloadCaptionSegments(trackUrl, videoId, langCode) {
+  const normalizedLang = (langCode || 'fa').slice(0, 2).toLowerCase();
   if (trackUrl) {
     const cleanUrl = trackUrl.replace(/\\u0026/g, '&');
     const sep = cleanUrl.includes('?') ? '&' : '?';
@@ -366,10 +469,10 @@ async function downloadCaptionSegments(trackUrl, videoId, langCode) {
           const segments = [];
           for (const ev of events) {
             if (!Array.isArray(ev.segs)) continue;
-            const segText = decodeHtmlEntities(ev.segs.map((s) => s.utf8 || '').join(''))
-              .replace(/\s+/g, ' ')
-              .trim();
-            if (!segText || segText === '[Music]' || segText === '[موسیقی]') continue;
+            const segText = collapseSpacesPreservingZwnj(
+              decodeHtmlEntities(ev.segs.map((s) => s.utf8 || '').join(''))
+            );
+            if (!segText || NOISE_CAPTION_TAGS.has(segText)) continue;
             const startSec = Number(((ev.tStartMs || 0) / 1000).toFixed(2));
             const durSec = Number(((ev.dDurationMs || 2500) / 1000).toFixed(2));
             segments.push({
@@ -378,7 +481,8 @@ async function downloadCaptionSegments(trackUrl, videoId, langCode) {
               text: segText,
             });
           }
-          if (segments.length > 0) return segments;
+          const deduped = dedupeRollingSegments(segments, normalizedLang);
+          if (deduped.length > 0) return deduped;
         }
       }
     } catch {
@@ -398,17 +502,18 @@ async function downloadCaptionSegments(trackUrl, videoId, langCode) {
         while ((m = regex.exec(xml)) !== null) {
           const startSec = Number(Number(m[1]).toFixed(2));
           const durSec = Number(Number(m[2] || 2.5).toFixed(2));
-          const segText = decodeHtmlEntities(m[3].replace(/<[^>]+>/g, ' '))
-            .replace(/\s+/g, ' ')
-            .trim();
-          if (!segText) continue;
+          const segText = collapseSpacesPreservingZwnj(
+            decodeHtmlEntities(m[3].replace(/<[^>]+>/g, ' '))
+          );
+          if (!segText || NOISE_CAPTION_TAGS.has(segText)) continue;
           segments.push({
             startSec,
             endSec: Number((startSec + Math.max(0.5, durSec)).toFixed(2)),
             text: segText,
           });
         }
-        if (segments.length > 0) return segments;
+        const deduped = dedupeRollingSegments(segments, normalizedLang);
+        if (deduped.length > 0) return deduped;
       }
     } catch {
       // Fallback to yt-dlp
@@ -438,12 +543,34 @@ async function runPool(items, limit, worker) {
   return results;
 }
 
+function saveTranscriptsAtomic(filePath, data) {
+  const tmpPath = `${filePath}.tmp`;
+  fs.writeFileSync(tmpPath, JSON.stringify(data, null, 2), 'utf8');
+  fs.renameSync(tmpPath, filePath);
+}
+
 async function main() {
   const startedAt = Date.now();
-  const videos = JSON.parse(fs.readFileSync(VAULT_VIDEOS_PATH, 'utf8'));
+  const cliArgs = new Set(process.argv.slice(2));
+  const onlyMissing = cliArgs.has('--only-missing');
+  const allowOverwriteExisting = cliArgs.has('--force-reextract');
+
+  const vaultVideos = JSON.parse(fs.readFileSync(VAULT_VIDEOS_PATH, 'utf8'));
+  const channelOverlayVideos = fs.existsSync(CHANNEL_OVERLAY_VIDEOS_PATH)
+    ? JSON.parse(fs.readFileSync(CHANNEL_OVERLAY_VIDEOS_PATH, 'utf8'))
+    : [];
+  const videos = [...vaultVideos, ...channelOverlayVideos];
+
   const existingPack = fs.existsSync(TRANSCRIPTS_OUT_PATH)
     ? JSON.parse(fs.readFileSync(TRANSCRIPTS_OUT_PATH, 'utf8'))
     : {};
+  const lockedExistingKeys = new Set(Object.keys(existingPack));
+  const skippedUnavailable = fs.existsSync(SKIPPED_UNAVAILABLE_PATH)
+    ? JSON.parse(fs.readFileSync(SKIPPED_UNAVAILABLE_PATH, 'utf8'))
+    : {};
+  const previousHealthManifest = fs.existsSync(HEALTH_MANIFEST_PATH)
+    ? JSON.parse(fs.readFileSync(HEALTH_MANIFEST_PATH, 'utf8'))
+    : null;
 
   // Ensure glossary lock exists (sanity check)
   if (!fs.existsSync(GLOSSARY_LOCK_PATH)) {
@@ -465,13 +592,16 @@ async function main() {
   }
 
   console.log(
-    `Loaded ${videos.length} vault videos (${byYtId.size} unique YouTube IDs, ${nonYoutubeVideos.length} non-YouTube records).`
+    `Loaded ${videos.length} total videos (${vaultVideos.length} vault + ${channelOverlayVideos.length} channel overlay => ${byYtId.size} unique YouTube IDs, ${nonYoutubeVideos.length} non-YouTube records).`
+  );
+  console.log(
+    `Protected existing transcripts in transcripts/videos.json: ${lockedExistingKeys.size} keys (onlyMissing=${onlyMissing}).`
   );
 
   const transcriptsPack = { ...existingPack };
   const nowIso = new Date().toISOString();
 
-  // Layer 0: Promote all substantive vault_editorial transcripts first
+  // Layer 0: Promote substantive vault_editorial transcripts ONLY if key is not already saved/locked
   let layer0Count = 0;
   for (const [ytId, group] of byYtId.entries()) {
     let bestText = '';
@@ -489,33 +619,40 @@ async function main() {
       }
     }
     if (bestText) {
-      const cleaned = bestLang === 'fa' ? normalizePersian(bestText) : bestText.trim();
-      const existing = transcriptsPack[ytId];
-      // Preserve professor_edited or already timed asr_verified if present, else write vault_editorial
-      if (!existing || existing.method !== 'professor_edited') {
+      layer0Count++;
+      if (!lockedExistingKeys.has(ytId) || allowOverwriteExisting) {
+        const cleaned = bestLang === 'fa' ? normalizePersian(bestText) : bestText.trim();
         transcriptsPack[ytId] = {
           key: ytId,
           sourceLang: bestLang,
           method: 'vault_editorial',
-          durationSec: existing?.durationSec,
+          durationSec: existingPack[ytId]?.durationSec,
           wordCount: countWords(cleaned),
-          chapters: existing?.chapters || [],
-          segments: existing?.segments || [],
+          chapters: existingPack[ytId]?.chapters || [],
+          segments: existingPack[ytId]?.segments || [],
           transcriptMarkdown: cleaned,
           updatedAt: nowIso,
         };
       }
-      layer0Count++;
     }
   }
-  console.log(`Layer 0 (vault_editorial): ${layer0Count} unique YouTube IDs indexed.`);
+  console.log(`Layer 0 (vault_editorial): ${layer0Count} unique YouTube IDs indexed (existing records preserved).`);
 
-  // Layer 1 + Live Health Audit over all 235 unique YouTube IDs
-  const uniqueIds = Array.from(byYtId.keys());
-  const byYoutubeHealth = {};
-  const bySlugHealth = {};
+  // Layer 1 + Live Health Audit over unique YouTube IDs
+  const allUniqueIds = Array.from(byYtId.keys());
+  const byYoutubeHealth = { ...(previousHealthManifest?.byYoutubeId || {}) };
+  const bySlugHealth = { ...(previousHealthManifest?.bySlug || {}) };
   const flaggedForStudio = [];
   const asrPendingQueue = [];
+
+  // When --only-missing is active, skip network probing on the 229 already-transcribed IDs & known unavailable IDs
+  const targetIds = onlyMissing
+    ? allUniqueIds.filter((ytId) => !lockedExistingKeys.has(ytId) && !skippedUnavailable[ytId])
+    : allUniqueIds;
+
+  console.log(
+    `Layer 1 target scan: ${targetIds.length} YouTube IDs (skipping ${allUniqueIds.length - targetIds.length} already-locked/unavailable IDs).`
+  );
 
   let okCount = 0;
   let privateOrUnavailableCount = 0;
@@ -523,7 +660,7 @@ async function main() {
   let captionsMatchedExistingEditorial = 0;
   let processed = 0;
 
-  await runPool(uniqueIds, CONCURRENCY, async (ytId) => {
+  await runPool(targetIds, CONCURRENCY, async (ytId) => {
     const group = byYtId.get(ytId);
     const primaryVideo = group[0];
     const videoLang = detectVideoLang(primaryVideo);
@@ -538,7 +675,10 @@ async function main() {
       player?.playabilityStatus?.reason ||
       player?.playabilityStatus?.messages?.join(' ') ||
       '';
-    const durationSec = Number(player?.videoDetails?.lengthSeconds || 0) || null;
+    const durationSec =
+      Number(player?.videoDetails?.lengthSeconds || 0) ||
+      Number(primaryVideo.duration_seconds || 0) ||
+      null;
     const rawTracks = player?.captions?.playerCaptionsTracklistRenderer?.captionTracks || [];
     const captionLangs = rawTracks.map((t) => `${t.languageCode}${t.kind === 'asr' ? ':asr' : ''}`);
 
@@ -587,37 +727,20 @@ async function main() {
       }
     }
 
-    // Attach durationSec to any existing Layer 0 record
-    if (transcriptsPack[ytId] && durationSec) {
-      transcriptsPack[ytId].durationSec = durationSec;
-    }
-
-    // Attempt Layer 1 caption extraction for healthy videos
-    if (healthStatus === 'ok') {
+    // Attempt Layer 1 caption extraction ONLY for unlocked/missing videos
+    const isLockedExisting = lockedExistingKeys.has(ytId) && !allowOverwriteExisting;
+    if (healthStatus === 'ok' && !isLockedExisting) {
       const bestTrack = chooseBestCaptionTrack(rawTracks, videoLang);
-      const hasEditorial = transcriptsPack[ytId]?.method === 'vault_editorial';
-      const hasVerifiedAsr =
-        transcriptsPack[ytId]?.method === 'asr_verified' ||
-        transcriptsPack[ytId]?.method === 'professor_edited';
-
-      if (bestTrack && !hasVerifiedAsr) {
+      if (bestTrack) {
         const segments = await downloadCaptionSegments(bestTrack.baseUrl, ytId, bestTrack.languageCode);
         if (segments.length > 0) {
           const trackLang = (bestTrack.languageCode || videoLang).slice(0, 2).toLowerCase();
           const normalizedLang = trackLang === 'fr' || trackLang === 'en' ? trackLang : 'fa';
+          const sampleText = segments.slice(0, 25).map((s) => s.text).join(' ');
+          const persianCharCount = (sampleText.match(/[\u0600-\u06FF]/g) || []).length;
+          const passesScriptCheck = normalizedLang !== 'fa' || persianCharCount >= 40;
 
-          if (hasEditorial) {
-            // Keep rich vault_editorial markdown, attach timed segments/chapters for deep seeking!
-            const { chapters } = buildParagraphMarkdownFromSegments(segments, normalizedLang);
-            transcriptsPack[ytId] = {
-              ...transcriptsPack[ytId],
-              durationSec: durationSec || transcriptsPack[ytId].durationSec,
-              segments,
-              chapters: chapters.length > 0 ? chapters : transcriptsPack[ytId].chapters || [],
-              updatedAt: nowIso,
-            };
-            captionsMatchedExistingEditorial++;
-          } else {
+          if (passesScriptCheck) {
             const { markdown, chapters } = buildParagraphMarkdownFromSegments(segments, normalizedLang);
             if (isSubstantiveTranscript(markdown) || countWords(markdown) >= 40) {
               transcriptsPack[ytId] = {
@@ -632,12 +755,17 @@ async function main() {
                 updatedAt: nowIso,
               };
               captionsExtractedCount++;
+              // Atomic checkpoint every 15 newly extracted captions
+              if (captionsExtractedCount % 15 === 0) {
+                fs.mkdirSync(TRANSCRIPTS_DIR, { recursive: true });
+                saveTranscriptsAtomic(TRANSCRIPTS_OUT_PATH, transcriptsPack);
+              }
             }
           }
         }
       }
 
-      // If still no transcript at all, queue for Wave 2 local ASR (Option A)
+      // If still no substantive transcript, queue for Layer 2 ASR
       if (!transcriptsPack[ytId] || !isSubstantiveTranscript(transcriptsPack[ytId].transcriptMarkdown)) {
         asrPendingQueue.push({
           youtubeVideoId: ytId,
@@ -653,9 +781,9 @@ async function main() {
     }
 
     processed++;
-    if (processed % 30 === 0 || processed === uniqueIds.length) {
+    if (processed % 30 === 0 || processed === targetIds.length) {
       console.log(
-        `Progress: ${processed}/${uniqueIds.length} | ok=${okCount} flagged=${privateOrUnavailableCount} captionsNew=${captionsExtractedCount} pendingAsr=${asrPendingQueue.length}`
+        `Progress: ${processed}/${targetIds.length} | ok=${okCount} flagged=${privateOrUnavailableCount} captionsNew=${captionsExtractedCount} pendingAsr=${asrPendingQueue.length}`
       );
     }
   });
@@ -692,7 +820,7 @@ async function main() {
   fs.mkdirSync(TRANSCRIPTS_DIR, { recursive: true });
   fs.mkdirSync(OVERLAYS_DIR, { recursive: true });
 
-  fs.writeFileSync(TRANSCRIPTS_OUT_PATH, JSON.stringify(transcriptsPack, null, 2), 'utf8');
+  saveTranscriptsAtomic(TRANSCRIPTS_OUT_PATH, transcriptsPack);
 
   const totalPendingSec = asrPendingQueue.reduce((acc, q) => acc + (q.durationSec || 0), 0);
   fs.writeFileSync(
@@ -737,7 +865,11 @@ async function main() {
   );
 }
 
-main().catch((err) => {
-  console.error(err);
-  process.exit(1);
-});
+  const isDirectCli =
+    process.argv[1] && path.resolve(process.argv[1]) === path.resolve(__filename);
+  if (isDirectCli) {
+    main().catch((err) => {
+      console.error(err);
+      process.exit(1);
+    });
+  }

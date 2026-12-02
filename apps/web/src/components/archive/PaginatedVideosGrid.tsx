@@ -35,8 +35,20 @@ const SERIES_FILTERS: Array<{
       label: { fa: 'نگاه روانکاو', fr: 'Le Regard du Psychanalyste', en: 'The Psychoanalyst’s Gaze' },
     },
     {
+      key: 'ravankavi-karbordi',
+      label: { fa: 'روانکاوی کاربردی', fr: 'Psychanalyse Appliquée', en: 'Applied Psychoanalysis' },
+    },
+    {
+      key: 'negah-be-jameeh',
+      label: { fa: 'نگاه به جامعه', fr: 'Regard sur la Société', en: 'Gaze on Society' },
+    },
+    {
       key: 'sedaye-sokhan-eshgh-hafez',
       label: { fa: 'صدای سخن عشق (حافظ)', fr: 'La Voix de l’Amour (Hafez)', en: 'Voice of Love (Hafez)' },
+    },
+    {
+      key: 'khat-naghashi',
+      label: { fa: 'خط‌نقاشی', fr: 'Calligraphie-Peinture', en: 'Calligraphy-Painting' },
     },
     {
       key: 'az-namadpardazi-ta-nastaaliq',

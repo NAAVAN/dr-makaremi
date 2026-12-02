@@ -409,65 +409,136 @@ def get_audio_duration_sec(audio_path: Path) -> float:
         return 0.0
 
 
+MAX_API_CHUNK_BYTES = 24 * 1024 * 1024  # Hard 24 MiB ceiling (25,165,824 bytes) to prevent HTTP 413
+
+
+def encode_mp3_slice(
+    raw_audio: Path,
+    mp3_out: Path,
+    bitrate: str = "48k",
+    start_sec: float | None = None,
+    duration_sec: float | None = None,
+):
+    cmd = ["ffmpeg", "-y"]
+    if start_sec is not None:
+        cmd.extend(["-ss", f"{start_sec:.3f}"])
+    if duration_sec is not None:
+        cmd.extend(["-t", f"{duration_sec:.3f}"])
+    cmd.extend(
+        [
+            "-i",
+            str(raw_audio),
+            "-ac",
+            "1",
+            "-ar",
+            "16000",
+            "-b:a",
+            bitrate,
+            "-vn",
+            str(mp3_out),
+        ]
+    )
+    subprocess.run(cmd, check=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+
+
+def ensure_chunk_under_24mib(
+    raw_audio: Path,
+    work_dir: Path,
+    base_tag: str,
+    offset_sec: float,
+    slice_dur_sec: float,
+):
+    """
+    Encodes an audio slice at 48k mono 16kHz MP3 and enforces a strict <= 24 MiB (25,165,824 bytes) ceiling:
+      1. Try 48k mono 16kHz MP3 (~0.36 MB/min).
+      2. If > 24 MiB, re-encode at 32k mono 16kHz MP3 (~0.24 MB/min).
+      3. If still > 24 MiB (e.g. ultra-long lecture or missing ffprobe container duration),
+         split automatically into 600s (10-min) sub-chunks at 32k (~2.4 MiB each) with exact offsets.
+    """
+    mp3_out = work_dir / f"{base_tag}.mp3"
+    use_slice_bounds = offset_sec > 0 or slice_dur_sec > 0
+    encode_mp3_slice(
+        raw_audio,
+        mp3_out,
+        bitrate="48k",
+        start_sec=offset_sec if use_slice_bounds else None,
+        duration_sec=slice_dur_sec if slice_dur_sec > 0 else None,
+    )
+    if not mp3_out.exists() or mp3_out.stat().st_size <= 1000:
+        return []
+
+    if mp3_out.stat().st_size <= MAX_API_CHUNK_BYTES:
+        return [(offset_sec, mp3_out)]
+
+    print(
+        f"  [CHUNK GUARD] {mp3_out.name} is {mp3_out.stat().st_size:,} bytes (> 24 MiB); re-encoding at 32k...",
+        flush=True,
+    )
+    encode_mp3_slice(
+        raw_audio,
+        mp3_out,
+        bitrate="32k",
+        start_sec=offset_sec if use_slice_bounds else None,
+        duration_sec=slice_dur_sec if slice_dur_sec > 0 else None,
+    )
+    if mp3_out.exists() and mp3_out.stat().st_size <= MAX_API_CHUNK_BYTES:
+        return [(offset_sec, mp3_out)]
+
+    actual_dur = slice_dur_sec if slice_dur_sec > 0 else get_audio_duration_sec(mp3_out)
+    if actual_dur <= 0:
+        actual_dur = 10800.0
+    if mp3_out.exists():
+        mp3_out.unlink()
+
+    print(
+        f"  [CHUNK GUARD] Splitting slice at offset {offset_sec:.0f}s into 600s sub-chunks at 32k...",
+        flush=True,
+    )
+    sub_chunks = []
+    sub_off = 0.0
+    sub_idx = 0
+    while sub_off < actual_dur:
+        sub_dur = min(600.0, actual_dur - sub_off)
+        sub_path = work_dir / f"{base_tag}_sub{sub_idx:02d}.mp3"
+        encode_mp3_slice(
+            raw_audio,
+            sub_path,
+            bitrate="32k",
+            start_sec=offset_sec + sub_off,
+            duration_sec=sub_dur,
+        )
+        if not sub_path.exists() or sub_path.stat().st_size <= 1000:
+            break
+        if sub_path.stat().st_size > MAX_API_CHUNK_BYTES:
+            raise RuntimeError(
+                f"Sub-chunk {sub_path.name} exceeded 24 MiB safety ceiling ({sub_path.stat().st_size} bytes)"
+            )
+        sub_chunks.append((offset_sec + sub_off, sub_path))
+        sub_off += 600.0
+        sub_idx += 1
+    return sub_chunks
+
+
 def slice_audio_to_mp3_chunks(raw_audio: Path, work_dir: Path, chunk_sec: int = 1500):
     """
-    Compresses audio to 16kHz mono 48kbps MP3 (~0.36 MB/min, so 25 min = ~9 MB, well under 25 MB limit)
-    and returns list of (offset_sec, mp3_path).
+    Compresses audio to 16kHz mono MP3 and guarantees every returned chunk is <= 24 MiB (25,165,824 bytes).
     """
     total_dur = get_audio_duration_sec(raw_audio)
-    if total_dur <= chunk_sec + 60:
-        mp3_out = work_dir / "chunk_000.mp3"
-        subprocess.run(
-            [
-                "ffmpeg",
-                "-y",
-                "-i",
-                str(raw_audio),
-                "-ac",
-                "1",
-                "-ar",
-                "16000",
-                "-b:a",
-                "48k",
-                "-vn",
-                str(mp3_out),
-            ],
-            check=True,
-            stdout=subprocess.DEVNULL,
-            stderr=subprocess.DEVNULL,
-        )
-        return [(0.0, mp3_out)], total_dur
+    if 0 < total_dur <= chunk_sec + 60:
+        return ensure_chunk_under_24mib(raw_audio, work_dir, "chunk_000", 0.0, 0.0), total_dur
+
+    if total_dur <= 0:
+        # Container header lacked duration: encode & auto-split safely via ensure_chunk_under_24mib
+        chunks = ensure_chunk_under_24mib(raw_audio, work_dir, "chunk_000", 0.0, 0.0)
+        inferred_dur = sum(get_audio_duration_sec(p) for _, p in chunks)
+        return chunks, inferred_dur
 
     chunks = []
     offset = 0.0
     idx = 0
     while offset < total_dur:
-        mp3_out = work_dir / f"chunk_{idx:03d}.mp3"
-        subprocess.run(
-            [
-                "ffmpeg",
-                "-y",
-                "-ss",
-                str(offset),
-                "-t",
-                str(chunk_sec),
-                "-i",
-                str(raw_audio),
-                "-ac",
-                "1",
-                "-ar",
-                "16000",
-                "-b:a",
-                "48k",
-                "-vn",
-                str(mp3_out),
-            ],
-            check=True,
-            stdout=subprocess.DEVNULL,
-            stderr=subprocess.DEVNULL,
-        )
-        if mp3_out.exists() and mp3_out.stat().st_size > 1000:
-            chunks.append((offset, mp3_out))
+        slice_dur = min(float(chunk_sec), total_dur - offset)
+        chunks.extend(ensure_chunk_under_24mib(raw_audio, work_dir, f"chunk_{idx:03d}", offset, slice_dur))
         offset += chunk_sec
         idx += 1
     return chunks, total_dur
@@ -485,6 +556,11 @@ def post_multipart_transcription(endpoint_url: str, api_key: str, fields: dict, 
             f"{v}\r\n".encode("utf-8")
         )
 
+    file_size = file_path.stat().st_size
+    if file_size > MAX_API_CHUNK_BYTES:
+        raise RuntimeError(
+            f"Safety guard blocked upload of {file_path.name}: {file_size:,} bytes > {MAX_API_CHUNK_BYTES:,} bytes (24 MiB)"
+        )
     file_bytes = file_path.read_bytes()
     body_parts.append(
         (

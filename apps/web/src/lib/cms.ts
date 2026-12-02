@@ -19,6 +19,8 @@ import {
   loadVaultBooks,
   loadVaultPoems,
   loadVaultVideos,
+  loadChannelOverlayVideos,
+  loadYoutubePlaylistSeriesMap,
   loadVaultArtworks,
   loadVaultExhibitions,
   loadVaultPages,
@@ -565,12 +567,34 @@ function buildVideosCollection(): VideoSpeech[] {
   const packVideos = loadPackTranslations('videos');
   const transcriptsPack = loadVideoTranscriptsPack();
   const healthManifest = loadVideoHealthManifest();
+  const playlistSeriesMap = loadYoutubePlaylistSeriesMap();
 
   const customVideos = loadCustomStudioWorks()
     .filter((d) => d.workType === 'video' && (d.status === 'published' || d.status === 'queued_manual_translation'))
     .map(buildCustomVideoFromDraft);
 
   const rawVaultVideos = loadVaultVideos();
+  const rawChannelOverlayVideos = loadChannelOverlayVideos();
+
+  const existingYoutubeIds = new Set<string>();
+  const existingSlugs = new Set<string>();
+  for (const v of rawVaultVideos) {
+    existingSlugs.add(v.slug);
+    if (v.youtube_video_id?.trim()) existingYoutubeIds.add(v.youtube_video_id.trim());
+  }
+  for (const v of customVideos) {
+    existingSlugs.add(v.slug);
+    if (v.youtube_video_id?.trim()) existingYoutubeIds.add(v.youtube_video_id.trim());
+  }
+
+  const dedupedChannelVideos = rawChannelOverlayVideos.filter((v) => {
+    const ytId = v.youtube_video_id?.trim();
+    if (ytId && existingYoutubeIds.has(ytId)) return false;
+    if (existingSlugs.has(v.slug)) return false;
+    if (ytId) existingYoutubeIds.add(ytId);
+    existingSlugs.add(v.slug);
+    return true;
+  });
 
   // BUG-V04 Fix: Deduplicate & share authentic transcripts across sibling records sharing youtube_video_id
   const canonicalSlugByYoutubeId = new Map<string, string>();
@@ -654,8 +678,14 @@ function buildVideosCollection(): VideoSpeech[] {
         ? 'no_stream'
         : 'ok');
 
+    const resolvedSeriesSlug =
+      (!withPack.series_slug || withPack.series_slug === 'general') && ytId && playlistSeriesMap[ytId]
+        ? playlistSeriesMap[ytId]
+        : withPack.series_slug;
+
     return {
       ...withPack,
+      series_slug: resolvedSeriesSlug,
       duration_seconds:
         withPack.duration_seconds || transcriptEntry?.durationSec || healthEntry?.durationSec || null,
       transcript_segments: transcriptEntry?.segments?.length ? transcriptEntry.segments : undefined,
@@ -674,12 +704,13 @@ function buildVideosCollection(): VideoSpeech[] {
 
   const vaultVideos = rawVaultVideos.map(enrichVideoRecord);
   const enrichedCustom = customVideos.map(enrichVideoRecord);
+  const enrichedChannelOverlay = dedupedChannelVideos.map(enrichVideoRecord);
   const pinnedSlugs = ['khavaran-justice-session', 'hafez-de-chiraz'];
   const pinned = pinnedSlugs
     .map((s) => vaultVideos.find((v) => v.slug === s))
     .filter((v): v is VideoSpeech => Boolean(v));
   const rest = vaultVideos.filter((v) => !pinnedSlugs.includes(v.slug));
-  return [...pinned, ...enrichedCustom, ...rest];
+  return [...pinned, ...enrichedCustom, ...rest, ...enrichedChannelOverlay];
 }
 
 let cachedArticlesState: Article[] | null = null;

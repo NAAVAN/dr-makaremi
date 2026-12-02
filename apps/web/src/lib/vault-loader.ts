@@ -189,6 +189,14 @@ export function loadVaultVideos(): VideoSpeech[] {
   return readVaultJson<VideoSpeech[]>('videos.json', []);
 }
 
+export function loadChannelOverlayVideos(): VideoSpeech[] {
+  return readOverlayJson<VideoSpeech[]>('youtube-channel-videos.json', []);
+}
+
+export function loadYoutubePlaylistSeriesMap(): Record<string, string> {
+  return readOverlayJson<Record<string, string>>('youtube-playlist-series-map.json', {});
+}
+
 export function loadVaultArtworks(): Artwork[] {
   return readVaultJson<Artwork[]>('artworks.json', []);
 }
