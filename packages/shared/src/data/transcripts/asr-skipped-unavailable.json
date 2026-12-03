@@ -10,5 +10,23 @@
     "slug": "i-am-not-myself-persan",
     "reason": "ERROR: [youtube] 8rkg80SkyCI: Private video. If the owner of this video has granted you access, please sign in. Use --cookies-from-browser or --cookies for the authentication. See  https://github.com/yt-dlp/yt-dlp/wiki/FAQ#how-do-i-pass-coo",
     "checkedAt": "2026-11-28T13:38:53.143596+00:00"
+  },
+  "65rliQsgKKE": {
+    "youtubeVideoId": "65rliQsgKKE",
+    "slug": "vid00008-mp4-65rliqsgkke",
+    "reason": "no_speech_or_music_only (0 chars)",
+    "checkedAt": "2026-12-03T01:07:06.192519+00:00"
+  },
+  "3ngWdg8S5JA": {
+    "youtubeVideoId": "3ngWdg8S5JA",
+    "slug": "khat-naghashi-3ngwdg8s5ja",
+    "reason": "no_speech_or_music_only (0 chars)",
+    "checkedAt": "2026-12-03T01:07:06.192519+00:00"
+  },
+  "Qhuti6ju7Uk": {
+    "youtubeVideoId": "Qhuti6ju7Uk",
+    "slug": "my-sky-qhuti6ju7uk",
+    "reason": "no_speech_or_music_only (19 chars)",
+    "checkedAt": "2026-12-03T01:07:06.192519+00:00"
   }
 }

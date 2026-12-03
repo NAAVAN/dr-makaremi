@@ -921,8 +921,18 @@ def main():
 
                 markdown, chapters = build_markdown_and_chapters(segments, lang)
                 if len(markdown.strip()) < 60:
-                    print(f"  WARN: Transcript too short ({len(markdown)} chars); skipping save.", flush=True)
-                    failed += 1
+                    unavailable_count += 1
+                    skipped[yt_id] = {
+                        "youtubeVideoId": yt_id,
+                        "slug": item.get("slug"),
+                        "reason": f"no_speech_or_music_only ({len(markdown.strip())} chars)",
+                        "checkedAt": datetime.now(timezone.utc).isoformat(),
+                    }
+                    save_json_atomic(SKIPPED_FILE, skipped)
+                    print(
+                        f"  SKIP [MUSIC/SILENT]: Transcript too short ({len(markdown.strip())} chars); recorded in asr-skipped-unavailable.json.",
+                        flush=True,
+                    )
                     continue
 
                 transcripts[yt_id] = {
