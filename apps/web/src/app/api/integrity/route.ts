@@ -57,6 +57,17 @@ export async function GET(request: NextRequest) {
     ? verifyEd25519Signature(canonicalString, signature, OFFICIAL_DR_MAKAREMI_PUBLIC_KEY)
     : false;
 
+  const pillarRoute =
+    article.pillar === 'psychoanalysis'
+      ? locale === 'fr'
+        ? 'psychanalyse'
+        : 'psychoanalysis'
+      : article.pillar === 'art_calligraphy'
+        ? 'art'
+        : article.pillar === 'cultural_strategy'
+          ? 'strategy'
+          : 'human-rights';
+
   return NextResponse.json(
     {
       slug: article.slug,
@@ -67,7 +78,7 @@ export async function GET(request: NextRequest) {
       public_key_url: 'https://makaremi.com/.well-known/makaremi-public-key.pem',
       verified: isVerified,
       signed_at: article.published_at || article.created_at,
-      cli_verification_cmd: `curl -s https://makaremi.com/${locale}/psychoanalysis/articles/${slug}.md | openssl dgst -sha256`,
+      cli_verification_cmd: `curl -s https://makaremi.com/${locale}/${pillarRoute}/articles/${slug}.md | openssl dgst -sha256`,
     },
     {
       status: 200,

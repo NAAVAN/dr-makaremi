@@ -48,7 +48,7 @@ export function buildArticleAcademicMeta(
     (article.published_at || article.created_at).slice(0, 10)
   );
 
-  return {
+  const meta: Record<string, string> = {
     // HighWire Press Tags (Google Scholar Native)
     citation_title: title,
     citation_author: 'Makaremi, Hassan',
@@ -60,20 +60,43 @@ export function buildArticleAcademicMeta(
     citation_abstract_html_url: articleUrl,
     citation_fulltext_html_url: articleUrl,
     citation_markdown_url: markdownUrl,
-    citation_publisher: 'Official Digital Archive of Dr. Hassan Makaremi',
+    citation_publisher: sanitizeMetaString(
+      article.publication_venue || 'Official Digital Archive of Dr. Hassan Makaremi'
+    ),
 
     // Dublin Core Tags
     'DC.title': title,
     'DC.creator': 'Dr. Hassan Makaremi',
-    'DC.subject': `Lacanian Psychoanalysis, ${article.pillar}, Clinical Studies`,
+    'DC.subject': sanitizeMetaString(
+      article.tags && article.tags.length > 0
+        ? article.tags.join('; ')
+        : `Lacanian Psychoanalysis, ${article.pillar}, Clinical Studies`
+    ),
     'DC.description': summary,
-    'DC.publisher': 'Dr. Hassan Makaremi Digital Archive',
+    'DC.publisher': sanitizeMetaString(
+      article.publication_venue || 'Dr. Hassan Makaremi Digital Archive'
+    ),
     'DC.date': isoDate,
     'DC.type': 'Text.Article',
     'DC.format': 'text/html',
     'DC.identifier': articleUrl,
     'DC.language': locale,
   };
+
+  if (article.pdf_url && !article.pdf_url.startsWith('data:')) {
+    const resolvedPdfUrl = article.pdf_url.startsWith('http')
+      ? article.pdf_url
+      : `${baseUrl}${article.pdf_url.startsWith('/') ? '' : '/'}${article.pdf_url}`;
+    meta.citation_pdf_url = sanitizeMetaString(resolvedPdfUrl);
+  }
+  if (article.publication_venue) {
+    meta.citation_journal_title = sanitizeMetaString(article.publication_venue);
+  }
+  if (article.tags && article.tags.length > 0) {
+    meta.citation_keywords = sanitizeMetaString(article.tags.join('; '));
+  }
+
+  return meta;
 }
 
 /**

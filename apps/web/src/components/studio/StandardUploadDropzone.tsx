@@ -41,6 +41,7 @@ export function StandardUploadDropzone({
   const policy = MEDIA_UPLOAD_POLICIES[slot];
   const [isDragging, setIsDragging] = useState(false);
   const [isProcessing, setIsProcessing] = useState(false);
+  const [uploadPercent, setUploadPercent] = useState<number>(0);
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
 
   const SlotIcon =
@@ -56,8 +57,11 @@ export function StandardUploadDropzone({
     if (!file) return;
     setErrorMsg(null);
     setIsProcessing(true);
+    setUploadPercent(0);
     try {
-      const result = await validateAndStandardiseClientFile(file, slot);
+      const result = await validateAndStandardiseClientFile(file, slot, (pct) => {
+        setUploadPercent(pct);
+      });
       if (!result.ok) {
         setErrorMsg(result.error);
       } else {
@@ -65,6 +69,7 @@ export function StandardUploadDropzone({
       }
     } finally {
       setIsProcessing(false);
+      setUploadPercent(0);
     }
   };
 
@@ -139,7 +144,7 @@ export function StandardUploadDropzone({
           <div className="flex flex-wrap items-center gap-3">
             {isImageAsset ? (
               <img
-                src={value.dataUrl}
+                src={value.url || value.dataUrl}
                 alt={value.fileName}
                 className="w-20 h-20 object-cover rounded-lg border border-[var(--border-subtle)] bg-[var(--surface-card)] shrink-0"
               />
@@ -195,7 +200,11 @@ export function StandardUploadDropzone({
         {isProcessing ? (
           <>
             <Loader2 size={17} className="animate-spin" />
-            <span>در حال پالایش و استانداردسازی به فرمت سایت...</span>
+            <span>
+              {uploadPercent > 0
+                ? `در حال بارگذاری امن ابری... (${uploadPercent.toLocaleString('fa-IR')}٪)`
+                : 'در حال پالایش و استانداردسازی به فرمت سایت...'}
+            </span>
           </>
         ) : (
           <>

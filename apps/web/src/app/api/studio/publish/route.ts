@@ -4,7 +4,8 @@ import type { StudioWorkDraft } from '@makaremi/shared';
 import { checkRateLimit } from '@/lib/rate-limit';
 import { hasPrototypePollution } from '@/lib/etl/types';
 import { isStudioRequestAuthorized } from '@/lib/studio/auth';
-import { validateDataUrlServerSide, normaliseExternalVideoUrl } from '@/lib/studio/media-gatekeeper';
+import { validateDataUrlServerSide, normaliseExternalVideoUrl, MEDIA_UPLOAD_POLICIES } from '@/lib/studio/media-gatekeeper';
+import { getStoredBinaryAsset } from '@/lib/studio/blob-storage';
 import { publishOrQueueStudioDraft } from '@/lib/studio/overlays';
 import { revalidatePublicWorkPaths } from '@/lib/studio/works-index';
 import { syncEntityToRagKnowledgeBase, tryAutoExtractVideoTranscript } from '@/lib/rag/auto-indexer';
@@ -77,7 +78,7 @@ export async function POST(request: NextRequest) {
 
   const drafts = validation.data.drafts as unknown as StudioWorkDraft[];
 
-  // Server-side media gatekeeper validation on any uploaded Data URLs
+  // Server-side media gatekeeper validation on uploaded Cloud/Neon Asset URLs or legacy Data URLs
   for (const d of drafts) {
     const assetsToVerify = [
       d.primaryAsset,
@@ -88,13 +89,23 @@ export async function POST(request: NextRequest) {
       d.book3DSpec?.samplePagesFile,
     ];
     for (const asset of assetsToVerify) {
-      if (asset?.dataUrl) {
-        const res = validateDataUrlServerSide(asset.dataUrl, asset.slot);
+      const refUrl = asset?.url || asset?.dataUrl;
+      if (asset && refUrl) {
+        const res = validateDataUrlServerSide(refUrl, asset.slot);
         if (!res.ok) {
           return NextResponse.json(
             { ok: false, error: `Media gatekeeper rejected ${asset.fileName}: ${res.error}` },
             { status: 400, headers: HEADERS }
           );
+        }
+        if (res.assetId) {
+          const stored = await getStoredBinaryAsset(res.assetId, false);
+          if (!stored || stored.meta.totalBytes > MEDIA_UPLOAD_POLICIES[asset.slot].maxBytes) {
+            return NextResponse.json(
+              { ok: false, error: `Uploaded studio asset ${asset.fileName} not found or exceeds policy` },
+              { status: 400, headers: HEADERS }
+            );
+          }
         }
       }
     }

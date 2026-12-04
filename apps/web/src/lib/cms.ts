@@ -339,9 +339,59 @@ function mergePackTranslationsForItem<
 function buildArticlesCollection(): Article[] {
   const packArticles = loadPackTranslations('articles');
   const enrichments = loadWorkEnrichmentsMap();
+  const applyArticleEnrichment = (art: Article): Article => {
+    const artEnrichment = enrichments[`articles:${art.slug}`];
+    let translations = [...(art.translations || [])];
+
+    if (artEnrichment && (artEnrichment.notes.length > 0 || artEnrichment.links.length > 0)) {
+      translations = translations.map((t) => {
+        const locPrefix = (t.languages_code || 'fa').slice(0, 2).toLowerCase();
+        const matchingNotes = artEnrichment.notes.filter(
+          (n) => !n.locale || n.locale === locPrefix || locPrefix === 'fa'
+        );
+        const addendumLines: string[] = [];
+        for (const note of matchingNotes.length > 0 ? matchingNotes : artEnrichment.notes) {
+          addendumLines.push(`\n\n---\n\n### ${note.heading}\n\n${note.bodyMarkdown}`);
+        }
+        if (artEnrichment.links.length > 0) {
+          const linksHeader =
+            locPrefix === 'fr'
+              ? '**Liens et ressources complémentaires :**'
+              : locPrefix === 'en'
+                ? '**Supplemental Links & Resources:**'
+                : '**پیوندها و منابع تکمیلی:**';
+          addendumLines.push(
+            `\n\n---\n\n${linksHeader}\n` +
+              artEnrichment.links.map((l) => `- [${l.label || l.platform}](${l.url})`).join('\n')
+          );
+        }
+        return addendumLines.length > 0
+          ? { ...t, body_markdown: `${t.body_markdown || ''}${addendumLines.join('')}` }
+          : t;
+      });
+    }
+
+    const enrichedDocUrl =
+      artEnrichment?.documents?.[0]?.url || artEnrichment?.documents?.[0]?.dataUrl || null;
+    const primaryBody = translations[0]?.body_markdown || '';
+    const wc =
+      art.word_count ??
+      (primaryBody ? primaryBody.replace(/https?:\/\/\S+/g, ' ').trim().split(/\s+/).filter(Boolean).length : 0);
+    const readMin = art.reading_time_minutes ?? Math.max(1, Math.round(wc / 190));
+
+    return {
+      ...art,
+      pdf_url: enrichedDocUrl || art.pdf_url,
+      word_count: wc,
+      reading_time_minutes: readMin,
+      translations,
+    };
+  };
+
   const customArticles = loadCustomStudioWorks()
     .filter((d) => d.workType === 'article' && (d.status === 'published' || d.status === 'queued_manual_translation'))
-    .map(buildCustomArticleFromDraft);
+    .map(buildCustomArticleFromDraft)
+    .map(applyArticleEnrichment);
 
   const vaultArticles = loadVaultArticles().map((art) => {
     const extraTrs = CURATED_ARTICLE_TRANSLATIONS[art.slug];
@@ -387,29 +437,10 @@ function buildArticlesCollection(): Article[] {
       void nativePrefixes;
     }
 
-    const artEnrichment = enrichments[`articles:${art.slug}`];
-    if (artEnrichment && (artEnrichment.notes.length > 0 || artEnrichment.links.length > 0)) {
-      const addendumLines: string[] = [];
-      for (const note of artEnrichment.notes) {
-        addendumLines.push(`\n\n---\n\n### ${note.heading}\n\n${note.bodyMarkdown}`);
-      }
-      if (artEnrichment.links.length > 0) {
-        addendumLines.push(
-          `\n\n---\n\n**پیوندها و منابع تکمیلی:**\n` +
-          artEnrichment.links.map((l) => `- [${l.label || l.platform}](${l.url})`).join('\n')
-        );
-      }
-      const addendum = addendumLines.join('');
-      translations = translations.map((t, idx) =>
-        idx === 0 ? { ...t, body_markdown: `${t.body_markdown || ''}${addendum}` } : t
-      );
-    }
-
-    return {
+    return applyArticleEnrichment({
       ...art,
-      pdf_url: artEnrichment?.documents?.[0]?.dataUrl || art.pdf_url,
       translations,
-    };
+    });
   });
 
   const existingSlugs = new Set(vaultArticles.map((a) => a.slug));

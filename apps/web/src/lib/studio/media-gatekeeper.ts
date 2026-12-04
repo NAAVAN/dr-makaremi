@@ -84,9 +84,9 @@ export const MEDIA_UPLOAD_POLICIES: Record<MediaSlotKey, MediaUploadPolicy> = {
       'application/vnd.openxmlformats-officedocument.wordprocessingml.document',
     ],
     acceptAttr: '.pdf,.doc,.docx,application/pdf',
-    maxBytes: 25 * 1024 * 1024,
-    maxSizeLabelFa: 'حداکثر ۲۵ مگابایت (پیشنهاد ترجیحی زیر ۱۰ مگابایت)',
-    preferredStandardFa: 'فایل PDF متنی (قابل جستجو و انتخاب متن) با فونت‌های تعبیه‌شده؛ برای تورق سریع زیر ۱۰ مگابایت باشد',
+    maxBytes: 50 * 1024 * 1024,
+    maxSizeLabelFa: 'حداکثر ۵۰ مگابایت (آپلود تکه‌تکهٔ ابری بدون محدودیت ۴٫۵ مگابایت)',
+    preferredStandardFa: 'فایل PDF متنی (قابل جستجو و انتخاب متن) با فونت‌های تعبیه‌شده؛ استریم مستقیم ابری فعال است',
     autoConvertToWebP: false,
   },
   audio_intro: {
@@ -217,13 +217,139 @@ function convertImageFileToWebP(
   });
 }
 
+function arrayBufferToBase64(buffer: ArrayBuffer): string {
+  const bytes = new Uint8Array(buffer);
+  let binary = '';
+  const step = 0x8000;
+  for (let i = 0; i < bytes.length; i += step) {
+    const slice = bytes.subarray(i, Math.min(i + step, bytes.length));
+    binary += String.fromCharCode(...slice);
+  }
+  return btoa(binary);
+}
+
+function dataUrlToBlob(dataUrl: string): Blob {
+  const [header, b64] = dataUrl.split(',');
+  const mimeMatch = /^data:([^;]+);base64$/i.exec(header || '');
+  const mime = mimeMatch ? mimeMatch[1] : 'application/octet-stream';
+  const binStr = atob(b64 || '');
+  const bytes = new Uint8Array(binStr.length);
+  for (let i = 0; i < binStr.length; i++) {
+    bytes[i] = binStr.charCodeAt(i);
+  }
+  return new Blob([bytes], { type: mime });
+}
+
+export async function uploadBlobChunkedToStudio(input: {
+  blob: Blob;
+  slot: MediaSlotKey;
+  fileName: string;
+  mimeType: string;
+  originalSizeBytes?: number;
+  width?: number;
+  height?: number;
+  wasConvertedToWebP?: boolean;
+  onProgress?: (percent: number) => void;
+}): Promise<{ ok: true; asset: StudioStandardisedAsset } | { ok: false; error: string }> {
+  const CHUNK_SIZE = 2 * 1024 * 1024; // 2 MiB binary slices (< 2.8 MB JSON request body)
+  const totalBytes = input.blob.size;
+  if (totalBytes === 0) {
+    return { ok: false, error: 'فایل انتخاب‌شده خالی است (۰ بایت).' };
+  }
+
+  try {
+    input.onProgress?.(5);
+    const initRes = await fetch('/api/studio/upload', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        action: 'init',
+        slot: input.slot,
+        fileName: input.fileName,
+        mimeType: input.mimeType,
+        totalBytes,
+        originalSizeBytes: input.originalSizeBytes ?? totalBytes,
+        width: input.width,
+        height: input.height,
+        wasConvertedToWebP: input.wasConvertedToWebP,
+      }),
+    });
+    const initData = await initRes.json().catch(() => null);
+    if (!initRes.ok || !initData?.ok || !initData?.assetId) {
+      return {
+        ok: false,
+        error: initData?.error || 'آغاز بارگذاری ابری در پیشخوان با خطا روبه‌رو شد.',
+      };
+    }
+
+    const assetId: string = initData.assetId;
+    const chunkSize: number = Number(initData.chunkSizeBytes) || CHUNK_SIZE;
+    const totalChunks = Math.ceil(totalBytes / chunkSize);
+
+    for (let idx = 0; idx < totalChunks; idx++) {
+      const start = idx * chunkSize;
+      const end = Math.min(totalBytes, start + chunkSize);
+      const sliceBuf = await input.blob.slice(start, end).arrayBuffer();
+      const chunkBase64 = arrayBufferToBase64(sliceBuf);
+
+      const chunkRes = await fetch('/api/studio/upload', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          action: 'chunk',
+          assetId,
+          chunkIndex: idx,
+          chunkBase64,
+        }),
+      });
+      const chunkData = await chunkRes.json().catch(() => null);
+      if (!chunkRes.ok || !chunkData?.ok) {
+        return {
+          ok: false,
+          error: chunkData?.error || `ارسال قطعهٔ ${idx + 1} از ${totalChunks} با خطا مواجه شد.`,
+        };
+      }
+      const pct = Math.min(94, Math.round(10 + ((idx + 1) / totalChunks) * 82));
+      input.onProgress?.(pct);
+    }
+
+    const completeRes = await fetch('/api/studio/upload', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        action: 'complete',
+        assetId,
+        slot: input.slot,
+        expectedChunks: totalChunks,
+      }),
+    });
+    const completeData = await completeRes.json().catch(() => null);
+    if (!completeRes.ok || !completeData?.ok || !completeData?.asset) {
+      return {
+        ok: false,
+        error: completeData?.error || 'تأیید نهایی و مونتاژ فایل در سرور با خطا مواجه شد.',
+      };
+    }
+
+    input.onProgress?.(100);
+    return { ok: true, asset: completeData.asset as StudioStandardisedAsset };
+  } catch (err) {
+    return {
+      ok: false,
+      error: err instanceof Error ? err.message : 'خطای شبکه هنگام بارگذاری تکه‌تکهٔ فایل.',
+    };
+  }
+}
+
 /**
- * Client-side Gatekeeper: enforces file type, size limits, and converts raster images
- * to stripped, dimension-bounded WebP before persistence.
+ * Client-side Gatekeeper: enforces file type, size limits, converts raster images
+ * to stripped, dimension-bounded WebP, and streams binary chunks to /api/studio/upload
+ * so large PDFs/audio/images never bloat JSON or hit Vercel's 4.5 MB body limit.
  */
 export async function validateAndStandardiseClientFile(
   file: File,
-  slot: MediaSlotKey
+  slot: MediaSlotKey,
+  onProgress?: (percent: number) => void
 ): Promise<{ ok: true; asset: StudioStandardisedAsset } | { ok: false; error: string }> {
   const policy = MEDIA_UPLOAD_POLICIES[slot];
   if (!policy) {
@@ -268,20 +394,44 @@ export async function validateAndStandardiseClientFile(
         policy.targetQuality || 0.88
       );
       const baseName = file.name.replace(/\.[^.]+$/, '');
-      return {
-        ok: true,
-        asset: {
-          slot,
-          fileName: converted.wasConverted ? `${baseName}.webp` : file.name,
-          mimeType: converted.mimeType,
-          sizeBytes: converted.sizeBytes,
-          originalSizeBytes: file.size,
-          width: converted.width,
-          height: converted.height,
-          wasConvertedToWebP: converted.wasConverted,
-          dataUrl: converted.dataUrl,
-        },
-      };
+      const finalName = converted.wasConverted ? `${baseName}.webp` : file.name;
+      const webpBlob = dataUrlToBlob(converted.dataUrl);
+
+      const uploaded = await uploadBlobChunkedToStudio({
+        blob: webpBlob,
+        slot,
+        fileName: finalName,
+        mimeType: converted.mimeType,
+        originalSizeBytes: file.size,
+        width: converted.width,
+        height: converted.height,
+        wasConvertedToWebP: converted.wasConverted,
+        onProgress,
+      });
+
+      if (uploaded.ok) {
+        return uploaded;
+      }
+
+      // Offline fallback for small WebP images (< 2 MB) if upload endpoint unreachable
+      if (converted.sizeBytes <= 2 * 1024 * 1024) {
+        return {
+          ok: true,
+          asset: {
+            storageBackend: 'inline_data_url',
+            slot,
+            fileName: finalName,
+            mimeType: converted.mimeType,
+            sizeBytes: converted.sizeBytes,
+            originalSizeBytes: file.size,
+            width: converted.width,
+            height: converted.height,
+            wasConvertedToWebP: converted.wasConverted,
+            dataUrl: converted.dataUrl,
+          },
+        };
+      }
+      return uploaded;
     } catch (err) {
       return {
         ok: false,
@@ -290,31 +440,80 @@ export async function validateAndStandardiseClientFile(
     }
   }
 
-  const dataUrl = await readFileAsDataUrl(file);
-  return {
-    ok: true,
-    asset: {
-      slot,
-      fileName: file.name,
-      mimeType: file.type || 'application/octet-stream',
-      sizeBytes: file.size,
-      originalSizeBytes: file.size,
-      wasConvertedToWebP: false,
-      dataUrl,
-    },
-  };
+  const resolvedMime =
+    file.type ||
+    (ext === 'pdf'
+      ? 'application/pdf'
+      : ext === 'docx'
+        ? 'application/vnd.openxmlformats-officedocument.wordprocessingml.document'
+        : ext === 'doc'
+          ? 'application/msword'
+          : 'application/octet-stream');
+
+  const uploaded = await uploadBlobChunkedToStudio({
+    blob: file,
+    slot,
+    fileName: file.name,
+    mimeType: resolvedMime,
+    originalSizeBytes: file.size,
+    wasConvertedToWebP: false,
+    onProgress,
+  });
+
+  if (uploaded.ok) {
+    return uploaded;
+  }
+
+  // Fallback only for small files (< 2 MB) when completely offline
+  if (file.size <= 2 * 1024 * 1024) {
+    const dataUrl = await readFileAsDataUrl(file);
+    return {
+      ok: true,
+      asset: {
+        storageBackend: 'inline_data_url',
+        slot,
+        fileName: file.name,
+        mimeType: resolvedMime,
+        sizeBytes: file.size,
+        originalSizeBytes: file.size,
+        wasConvertedToWebP: false,
+        dataUrl,
+      },
+    };
+  }
+
+  return uploaded;
 }
 
 /**
- * Server-side Gatekeeper: verifies Data URL magic bytes & payload ceiling
- * so tampered client payloads cannot bypass format filters.
+ * Server-side Gatekeeper: verifies either a canonical Studio Asset URL (/api/assets/ast_...
+ * or Vercel Blob URL) OR a legacy Base64 Data URL magic-byte signature & size ceiling.
  */
 export function validateDataUrlServerSide(
   dataUrl: string,
   slot: MediaSlotKey
-): { ok: true; mimeType: string; sizeBytes: number } | { ok: false; error: string } {
+): { ok: true; mimeType: string; sizeBytes: number; assetId?: string } | { ok: false; error: string } {
   const policy = MEDIA_UPLOAD_POLICIES[slot];
   if (!policy) return { ok: false, error: 'Unknown media slot policy' };
+
+  const trimmed = (dataUrl || '').trim();
+  const assetRouteMatch = /^\/api\/assets\/(ast_[a-zA-Z0-9_]+)(?:\/[^?#]*)?$/.exec(trimmed);
+  if (assetRouteMatch) {
+    return {
+      ok: true,
+      mimeType: policy.allowedMimeTypes[0] || 'application/octet-stream',
+      sizeBytes: 0,
+      assetId: assetRouteMatch[1],
+    };
+  }
+
+  if (/^https:\/\/[a-z0-9.-]*\.public\.blob\.vercel-storage\.com\/studio\/ast_[a-zA-Z0-9_]+\//i.test(trimmed)) {
+    return {
+      ok: true,
+      mimeType: policy.allowedMimeTypes[0] || 'application/octet-stream',
+      sizeBytes: 0,
+    };
+  }
 
   const match = /^data:([a-zA-Z0-9.+\-\/]+);base64,(.+)$/s.exec(dataUrl.trim());
   if (!match) {

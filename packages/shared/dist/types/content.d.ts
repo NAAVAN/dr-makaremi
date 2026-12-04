@@ -5,6 +5,7 @@ export interface ArticleTranslation {
     articles_id: string;
     languages_code: string;
     title: string;
+    subtitle?: string | null;
     executive_summary: string;
     body_markdown: string;
     meta_title?: string | null;
@@ -41,6 +42,14 @@ export interface Article {
     cover_image_url?: string | null;
     pdf_url?: string | null;
     youtube_video_id?: string | null;
+    publication_venue?: string | null;
+    external_source_url?: string | null;
+    audio_narration_url?: string | null;
+    audio_duration_seconds?: number | null;
+    reading_time_minutes?: number;
+    word_count?: number;
+    dossiers?: string[];
+    featured?: boolean;
     categories?: string[];
     tags?: string[];
     legacy_wp_slug?: string | null;

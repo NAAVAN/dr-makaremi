@@ -16,6 +16,10 @@ export interface MediaUploadPolicy {
     targetQuality?: number;
 }
 export interface StudioStandardisedAsset {
+    assetId?: string;
+    url?: string;
+    sha256?: string;
+    storageBackend?: 'vercel_blob' | 'neon_chunks' | 'local_fs' | 'inline_data_url';
     slot: MediaSlotKey;
     fileName: string;
     mimeType: string;
@@ -61,6 +65,8 @@ export interface StudioBook3DSpec {
 }
 export interface StudioAudioAsset {
     id: string;
+    assetId?: string;
+    url?: string;
     mode: 'site_intro' | 'editorial_note';
     label: string;
     durationSec: number;
@@ -109,6 +115,8 @@ export interface EnrichmentNoteItem {
 }
 export interface EnrichmentDocumentItem {
     id: string;
+    assetId?: string;
+    url?: string;
     title: string;
     slot: MediaSlotKey;
     fileName: string;

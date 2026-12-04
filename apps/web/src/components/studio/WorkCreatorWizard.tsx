@@ -681,6 +681,30 @@ export function WorkCreatorWizard({
                 />
               </div>
 
+              {(activeDraft.workType === 'article' || activeDraft.workType === 'book') && (
+                <div>
+                  <label className="block text-xs font-bold text-[var(--foreground-muted)] mb-1">
+                    زیرعنوان علمی یا توضیح تکمیلی عنوان (اختیاری)
+                  </label>
+                  <input
+                    type="text"
+                    value={activeDraft.primary.subtitle || ''}
+                    onChange={(e) =>
+                      patchActive((prev) => ({
+                        ...prev,
+                        primary: { ...prev.primary, subtitle: e.target.value },
+                      }))
+                    }
+                    placeholder={
+                      primaryDir === 'rtl'
+                        ? 'زیرعنوان مقاله یا رساله (مثلاً: خوانشی لکانی از ساختار سوژه)...'
+                        : 'Sous-titre académique (optionnel)...'
+                    }
+                    className="w-full min-h-[40px] rounded-xl bg-[var(--surface-sunken)] border border-[var(--border-medium)] px-3.5 text-xs text-[var(--foreground)] focus:border-[var(--primary)] focus:outline-none"
+                  />
+                </div>
+              )}
+
               <div>
                 <label className="block text-xs font-bold text-[var(--foreground-muted)] mb-1">
                   خلاصه یا چکیده معرفی (اختیاری)

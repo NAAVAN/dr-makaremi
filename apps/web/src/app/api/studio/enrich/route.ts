@@ -3,7 +3,8 @@ import { z } from 'zod';
 import { checkRateLimit } from '@/lib/rate-limit';
 import { hasPrototypePollution } from '@/lib/etl/types';
 import { isStudioRequestAuthorized } from '@/lib/studio/auth';
-import { normaliseStudioText, validateDataUrlServerSide } from '@/lib/studio/media-gatekeeper';
+import { normaliseStudioText, validateDataUrlServerSide, MEDIA_UPLOAD_POLICIES } from '@/lib/studio/media-gatekeeper';
+import { getStoredBinaryAsset } from '@/lib/studio/blob-storage';
 import { loadWorkEnrichmentsMap, saveWorkEnrichmentEntry } from '@/lib/studio/overlays';
 import { persistWorkEnrichmentToNeon } from '@/lib/studio/neon-cms-store';
 import { revalidatePublicWorkPaths } from '@/lib/studio/works-index';
@@ -111,6 +112,12 @@ export async function POST(request: NextRequest) {
     const docGate = validateDataUrlServerSide(data.document.dataUrl, data.document.slot as MediaSlotKey);
     if (!docGate.ok) {
       return NextResponse.json({ ok: false, error: docGate.error }, { status: 400, headers: HEADERS });
+    }
+    if (docGate.assetId) {
+      const stored = await getStoredBinaryAsset(docGate.assetId, false);
+      if (!stored || stored.meta.totalBytes > MEDIA_UPLOAD_POLICIES[data.document.slot as MediaSlotKey].maxBytes) {
+        return NextResponse.json({ ok: false, error: 'Uploaded enrichment document asset not found' }, { status: 400, headers: HEADERS });
+      }
     }
   }
   if (data.bookCoverOverrides?.frontCoverDataUrl) {

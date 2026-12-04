@@ -1,6 +1,6 @@
 import React from 'react';
 import Link from 'next/link';
-import { Calendar, User, FileText, Download } from 'lucide-react';
+import { Calendar, Clock, ExternalLink, User, FileText, Download, Volume2 } from 'lucide-react';
 import { ContentIntegrityBadge } from './ContentIntegrityBadge';
 import { AeoKeyTakeaways } from './AeoKeyTakeaways';
 import { BilingualWorkReader } from '@/components/i18n/BilingualWorkReader';
@@ -40,6 +40,7 @@ export function ArticleReader({
   const body = orig?.body_markdown || '';
 
   const title = resolved.translatedRecord?.title || orig?.title || article.slug;
+  const subtitle = orig?.subtitle || null;
   const displayRawSummary = resolved.translatedRecord?.summary || origRawSummary;
   const summary = cleanSummaryWithoutRawUrls(displayRawSummary);
   const dateStr = article.published_at || article.created_at;
@@ -78,12 +79,34 @@ export function ArticleReader({
             <User size={14} />
             <span>{isFa ? 'دکتر حسن مکارمی' : isFr ? 'Dr Hassan Makaremi' : 'Dr Hassan Makaremi'}</span>
           </address>
+          {article.reading_time_minutes && (
+            <span className="flex items-center gap-1">
+              <Clock size={14} />
+              <span>
+                {isFa
+                  ? `${article.reading_time_minutes.toLocaleString('fa-IR')} دقیقه مطالعه`
+                  : isFr
+                    ? `${article.reading_time_minutes} min de lecture`
+                    : `${article.reading_time_minutes} min read`}
+              </span>
+            </span>
+          )}
+          {article.publication_venue && (
+            <span className="px-2.5 py-0.5 rounded-full bg-[var(--surface-card)] border border-[var(--border-subtle)] text-[var(--foreground)] font-medium">
+              {article.publication_venue}
+            </span>
+          )}
         </div>
 
         {/* Single H1 Tag */}
         <h1 className="text-2xl sm:text-4xl font-black text-[var(--foreground)] tracking-tight">
           {title}
         </h1>
+        {subtitle && (
+          <p className="text-base sm:text-lg font-medium text-[var(--foreground-muted)] leading-relaxed">
+            {subtitle}
+          </p>
+        )}
 
         <div className="flex flex-wrap items-center justify-between gap-4 pt-2">
           <ContentIntegrityBadge hash={article.content_sha256} locale={locale} slug={article.slug} />
@@ -116,6 +139,17 @@ export function ArticleReader({
               <span>{isFa ? 'بسته آفلاین ضدسانسور' : isFr ? 'Bundle Hors-Ligne' : 'Offline Bundle'}</span>
             </a>
 
+            {article.external_source_url && (
+              <a
+                href={article.external_source_url}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium bg-[var(--surface-sunken)] hover:bg-[var(--surface-card)] border border-[var(--border-subtle)] text-[var(--foreground)] transition-colors"
+              >
+                <ExternalLink size={13} />
+                <span>{isFa ? 'منبع / نشریه اصلی' : isFr ? 'Source originale' : 'Original Source'}</span>
+              </a>
+            )}
             <Link
               href={`/${locale}/${pillarRoute}/articles/${article.slug}.md`}
               target="_blank" rel="noopener noreferrer"
@@ -128,6 +162,31 @@ export function ArticleReader({
           </div>
         </div>
       </header>
+
+      {/* Professor Recorded Audio Narration / Intro (if attached) */}
+      {article.audio_narration_url && (
+        <section
+          aria-label={isFa ? 'معرفی صوتی مقاله با صدای دکتر مکارمی' : isFr ? 'Introduction audio de l’auteur' : 'Author Audio Introduction'}
+          className="rounded-2xl bg-[var(--surface-sunken)] border border-[var(--border-subtle)] p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-4"
+        >
+          <div className="flex items-center gap-2.5 text-xs sm:text-sm font-bold text-[var(--foreground)]">
+            <Volume2 size={18} className="text-[var(--primary)] shrink-0" />
+            <span>
+              {isFa
+                ? 'شنیدن معرفی و خوانش صوتی با صدای دکتر حسن مکارمی'
+                : isFr
+                  ? 'Écouter l’introduction vocale du Dr Hassan Makaremi'
+                  : 'Listen to Dr. Hassan Makaremi’s audio introduction'}
+            </span>
+          </div>
+          <audio
+            controls
+            preload="metadata"
+            src={article.audio_narration_url}
+            className="w-full sm:w-80 h-10"
+          />
+        </section>
+      )}
 
       {/* AEO Key Takeaways Box (CNRS Empirical Research & Core Answers) */}
       <AeoKeyTakeaways

@@ -1,6 +1,10 @@
 import { ArticleDraft, OmnichannelPublishResult } from './types';
 import { generateSvgQuoteCard } from './quote-card-generator';
-import { VERIFIED_IMMUTABLE_SNAPSHOTS, type ImmutableSnapshot } from '../snapshots';
+import {
+  VERIFIED_IMMUTABLE_SNAPSHOTS,
+  registerImmutableSnapshot,
+  type ImmutableSnapshot,
+} from '../snapshots';
 import { persistDynamicWorkToNeon } from '../studio/neon-cms-store';
 import { syncEntityToRagKnowledgeBase } from '../rag/auto-indexer';
 
@@ -18,7 +22,15 @@ export async function publishOmnichannelArticle(
   draft: ArticleDraft
 ): Promise<OmnichannelPublishResult> {
   const publishedAt = new Date().toISOString();
-  const websiteUrl = `https://makaremi.com/fa/articles/${draft.slug}`;
+  const pillarSegment =
+    draft.pillar === 'psychoanalysis'
+      ? 'psychoanalysis'
+      : draft.pillar === 'art_calligraphy'
+        ? 'art'
+        : draft.pillar === 'cultural_strategy'
+          ? 'strategy'
+          : 'human-rights';
+  const websiteUrl = `https://makaremi.com/fa/${pillarSegment}/articles/${draft.slug}`;
   const instantViewUrl = `https://t.me/iv?url=${encodeURIComponent(websiteUrl)}&rhash=7b8a391c0e`;
 
   // 1. Register in Immutable Snapshots store
@@ -53,6 +65,8 @@ export async function publishOmnichannelArticle(
     snapshot_timestamp: publishedAt,
   };
   VERIFIED_IMMUTABLE_SNAPSHOTS[draft.slug] = snapshot;
+  VERIFIED_IMMUTABLE_SNAPSHOTS[`${draft.slug}:fa`] = snapshot;
+  registerImmutableSnapshot(snapshot.article, 'fa');
 
   // 1b. Persist into Neon Dynamic CMS & Trigger Unified Auto-Indexing into RAG Knowledge Base
   await persistDynamicWorkToNeon(
@@ -147,7 +161,7 @@ Persian Abstract:
 
 Consultez l'article intégralement vérifié et signé numériquement (Ed25519):
 🔗 ${websiteUrl}
-Twin Markdown for AI Agents: https://makaremi.com/fa/articles/${draft.slug}.md
+Twin Markdown for AI Agents: ${websiteUrl}.md
 
 #Psychanalyse #Lacan #Sorbonne #RechercheClinique #DroitsDeLHomme`;
 

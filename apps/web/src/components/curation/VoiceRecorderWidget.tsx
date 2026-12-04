@@ -1,10 +1,13 @@
 'use client';
 
 import React, { useState, useRef, useEffect } from 'react';
-import { Mic, Square, Play, Pause, Trash2, Upload, Volume2, Sparkles, CheckCircle2 } from 'lucide-react';
+import { Mic, Square, Play, Pause, Trash2, Upload, Volume2, Sparkles, CheckCircle2, Loader2 } from 'lucide-react';
+import { uploadBlobChunkedToStudio } from '@/lib/studio/media-gatekeeper';
 
 export interface RecordedAudioAsset {
   id: string;
+  assetId?: string;
+  url?: string;
   mode: 'site_intro' | 'editorial_note';
   label: string;
   durationSec: number;
@@ -39,6 +42,7 @@ export function VoiceRecorderWidget({
   const [speechLang, setSpeechLang] = useState<'fa-IR' | 'fr-FR'>('fa-IR');
   const [seconds, setSeconds] = useState(0);
   const [isPlaying, setIsPlaying] = useState(false);
+  const [isUploadingAudio, setIsUploadingAudio] = useState(false);
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
 
   const mediaRecorderRef = useRef<MediaRecorder | null>(null);
@@ -87,9 +91,38 @@ export function VoiceRecorderWidget({
         }
       };
 
-      recorder.onstop = () => {
+      recorder.onstop = async () => {
         const blob = new Blob(chunksRef.current, { type: recorder.mimeType || 'audio/webm' });
         stream.getTracks().forEach((t) => t.stop());
+        const fileName = `makaremi-${mode}-${itemId}.webm`;
+
+        setIsUploadingAudio(true);
+        const uploaded = await uploadBlobChunkedToStudio({
+          blob,
+          slot: 'audio_intro',
+          fileName,
+          mimeType: blob.type || 'audio/webm',
+        });
+        setIsUploadingAudio(false);
+
+        if (uploaded.ok) {
+          onSaveAudio({
+            id: `${itemId}-${mode}-${Date.now()}`,
+            assetId: uploaded.asset.assetId,
+            url: uploaded.asset.url || uploaded.asset.dataUrl,
+            mode,
+            label:
+              mode === 'site_intro'
+                ? `صدای استاد برای نمایش در سایت: ${itemTitle}`
+                : `یادداشت صوتی استاد برای تیم فنی: ${itemTitle}`,
+            durationSec: seconds || 1,
+            mimeType: blob.type || 'audio/webm',
+            dataUrl: uploaded.asset.url || uploaded.asset.dataUrl,
+            fileName,
+            createdAt: new Date().toISOString(),
+          });
+          return;
+        }
 
         const reader = new FileReader();
         reader.onloadend = () => {
@@ -104,7 +137,7 @@ export function VoiceRecorderWidget({
             durationSec: seconds || 1,
             mimeType: blob.type || 'audio/webm',
             dataUrl: base64DataUrl,
-            fileName: `makaremi-${mode}-${itemId}.webm`,
+            fileName,
             createdAt: new Date().toISOString(),
           };
           onSaveAudio(asset);
@@ -132,10 +165,45 @@ export function VoiceRecorderWidget({
     }
   };
 
-  const handleFileUpload = (e: React.ChangeEvent<HTMLInputElement>) => {
+  const handleFileUpload = async (e: React.ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0];
     if (!file) return;
+    e.target.value = '';
     setErrorMsg(null);
+
+    setIsUploadingAudio(true);
+    const uploaded = await uploadBlobChunkedToStudio({
+      blob: file,
+      slot: 'audio_intro',
+      fileName: file.name,
+      mimeType: file.type || 'audio/mpeg',
+    });
+    setIsUploadingAudio(false);
+
+    if (uploaded.ok) {
+      onSaveAudio({
+        id: `${itemId}-${mode}-${Date.now()}`,
+        assetId: uploaded.asset.assetId,
+        url: uploaded.asset.url || uploaded.asset.dataUrl,
+        mode,
+        label:
+          mode === 'site_intro'
+            ? `فایل صوتی استاد برای سایت (${file.name})`
+            : `فایل صوتی یادداشت (${file.name})`,
+        durationSec: 0,
+        mimeType: file.type || 'audio/mpeg',
+        dataUrl: uploaded.asset.url || uploaded.asset.dataUrl,
+        fileName: file.name,
+        createdAt: new Date().toISOString(),
+      });
+      return;
+    }
+
+    if (file.size > 2 * 1024 * 1024) {
+      setErrorMsg(uploaded.error);
+      return;
+    }
+
     const reader = new FileReader();
     reader.onloadend = () => {
       const base64DataUrl = typeof reader.result === 'string' ? reader.result : '';

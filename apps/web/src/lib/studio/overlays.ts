@@ -21,6 +21,7 @@ import {
   type TranslationCollectionName,
 } from '../vault-loader';
 import { buildCanonicalString, computeCanonicalSha256, signWithEd25519 } from '../crypto';
+import { registerImmutableSnapshot } from '../snapshots';
 import { getAiRuntimeStatus, translateWorkWithAiEngine } from '../ai/provider-adapter';
 import { normaliseExternalVideoUrl, normaliseStudioText } from './media-gatekeeper';
 import {
@@ -292,20 +293,68 @@ export async function publishOrQueueStudioDraft(draft: StudioWorkDraft): Promise
   };
 }
 
+function normalizeDigitsToAscii(raw: string): string {
+  return raw
+    .replace(/[۰-۹]/g, (d) => String(d.charCodeAt(0) - 0x06f0))
+    .replace(/[٠-٩]/g, (d) => String(d.charCodeAt(0) - 0x0660));
+}
+
+export function resolveDraftPublishedAt(publicationYearRaw: string | undefined, fallbackIso: string): string {
+  const cleaned = normalizeDigitsToAscii(String(publicationYearRaw || '').trim());
+  if (!cleaned) return fallbackIso;
+
+  if (/^\d{4}-\d{2}-\d{2}/.test(cleaned)) {
+    const parsed = new Date(cleaned.length === 10 ? `${cleaned}T12:00:00.000Z` : cleaned);
+    if (!Number.isNaN(parsed.getTime())) return parsed.toISOString();
+  }
+
+  const yearMatch = /^(\d{4})$/.exec(cleaned);
+  if (yearMatch) {
+    let year = Number.parseInt(yearMatch[1], 10);
+    if (year >= 1300 && year <= 1480) {
+      year += 621;
+    }
+    if (year >= 1950 && year <= 2100) {
+      const fallbackYear = new Date(fallbackIso).getUTCFullYear();
+      if (year === fallbackYear) return fallbackIso;
+      return `${year}-01-01T12:00:00.000Z`;
+    }
+  }
+
+  return fallbackIso;
+}
+
+function estimateWordCountAndReadingMinutes(markdown: string): { wordCount: number; readingMinutes: number } {
+  const plain = (markdown || '')
+    .replace(/https?:\/\/\S+/g, ' ')
+    .replace(/[#>*_`~\[\]()]/g, ' ')
+    .trim();
+  if (!plain) return { wordCount: 0, readingMinutes: 1 };
+  const wordCount = plain.split(/\s+/).filter(Boolean).length;
+  return {
+    wordCount,
+    readingMinutes: Math.max(1, Math.round(wordCount / 190)),
+  };
+}
+
 /**
  * Converts a stored StudioWorkDraft into CMS-compatible Article / Book / Poem / Video / Artwork / Exhibition
- * so newly published professor works immediately participate in the public archive.
+ * so newly published professor works immediately participate in the public archive with zero metadata loss.
  */
 export function buildCustomArticleFromDraft(d: StudioWorkDraft): Article {
   const slug = d.id.startsWith('slug:') ? d.id.slice(5) : d.id;
   const packMap = loadPackTranslations('articles')[slug] || {};
   const baseBody = d.primary.body_markdown || d.primary.summary || '';
+  const resolvedPublishedAt = resolveDraftPublishedAt(d.publicationYear, d.createdAt);
+  const { wordCount, readingMinutes } = estimateWordCountAndReadingMinutes(baseBody);
+  const parsedVideo = normaliseExternalVideoUrl(d.youtubeOrVideoUrl || d.externalUrl || '');
+
   const canon = buildCanonicalString({
     slug,
     locale: d.originalLocale,
     title: d.primary.title,
     body_markdown: baseBody,
-    published_at: d.createdAt,
+    published_at: resolvedPublishedAt,
   });
 
   const trList = [
@@ -314,6 +363,7 @@ export function buildCustomArticleFromDraft(d: StudioWorkDraft): Article {
       articles_id: `custom-${slug}`,
       languages_code: d.primary.languages_code,
       title: d.primary.title,
+      subtitle: d.primary.subtitle?.trim() || null,
       executive_summary: d.primary.summary || d.seo.metaDescription || '',
       body_markdown: baseBody,
       meta_title: d.seo.metaTitle || null,
@@ -328,6 +378,7 @@ export function buildCustomArticleFromDraft(d: StudioWorkDraft): Article {
       articles_id: `custom-${slug}`,
       languages_code: tr.languages_code,
       title: tr.title,
+      subtitle: tr.subtitle?.trim() || null,
       executive_summary: tr.summary || '',
       body_markdown: tr.body_markdown || '',
       meta_title: d.seo.metaTitle || null,
@@ -343,6 +394,7 @@ export function buildCustomArticleFromDraft(d: StudioWorkDraft): Article {
       articles_id: `custom-${slug}`,
       languages_code: String(packRec.languages_code || loc),
       title: String(packRec.title || d.primary.title),
+      subtitle: typeof packRec.subtitle === 'string' ? packRec.subtitle : null,
       executive_summary: String(packRec.summary || packRec.executive_summary || ''),
       body_markdown: String(packRec.body_markdown || ''),
       meta_title: null,
@@ -350,26 +402,50 @@ export function buildCustomArticleFromDraft(d: StudioWorkDraft): Article {
     });
   }
 
-  return {
+  const externalSourceUrl =
+    d.externalUrl && parsedVideo.provider !== 'youtube' && parsedVideo.provider !== 'vimeo'
+      ? d.externalUrl.trim()
+      : null;
+
+  const builtArticle: Article = {
     id: `custom-${slug}`,
     slug,
     pillar: d.pillar,
     status: 'published',
-    cover_image_url: d.primaryAsset?.dataUrl || null,
-    pdf_url: d.documentAsset?.dataUrl || null,
+    cover_image_url: d.primaryAsset?.url || d.primaryAsset?.dataUrl || null,
+    pdf_url: d.documentAsset?.url || d.documentAsset?.dataUrl || null,
+    youtube_video_id: parsedVideo.youtubeId || null,
+    publication_venue: d.publisherOrVenue?.trim() || null,
+    external_source_url: externalSourceUrl,
+    audio_narration_url: d.audioIntro?.url || d.audioIntro?.dataUrl || null,
+    audio_duration_seconds: d.audioIntro?.durationSec || null,
+    reading_time_minutes: readingMinutes,
+    word_count: wordCount,
     categories: d.category ? [d.category] : [],
     tags: d.seo.keywords ? d.seo.keywords.split(/[،,]/).map((s) => s.trim()).filter(Boolean) : [],
     content_sha256: computeCanonicalSha256(canon),
     signature_ed25519: signWithEd25519(canon),
-    published_at: d.createdAt,
+    published_at: resolvedPublishedAt,
     created_at: d.createdAt,
     updated_at: d.updatedAt,
     translations: trList,
   };
+
+  for (const loc of ['fa', 'fr', 'en'] as Locale[]) {
+    registerImmutableSnapshot(builtArticle, loc);
+  }
+
+  return builtArticle;
 }
 
 export function buildCustomBookFromDraft(d: StudioWorkDraft, index: number): Book {
   const slug = d.id.startsWith('slug:') ? d.id.slice(5) : d.id;
+  const resolvedPdfUrl =
+    d.book3DSpec?.samplePagesFile?.url ||
+    d.book3DSpec?.samplePagesFile?.dataUrl ||
+    d.documentAsset?.url ||
+    d.documentAsset?.dataUrl ||
+    null;
   return {
     id: `custom-book-${slug}`,
     slug,
@@ -377,7 +453,13 @@ export function buildCustomBookFromDraft(d: StudioWorkDraft, index: number): Boo
     publication_year: Number.parseInt(d.publicationYear, 10) || new Date().getFullYear(),
     page_count: Number.parseInt(d.book3DSpec?.pageCount || '', 10) || null,
     pillar: d.pillar,
-    cover_image_url: d.book3DSpec?.frontCover?.dataUrl || d.primaryAsset?.dataUrl || null,
+    cover_image_url:
+      d.book3DSpec?.frontCover?.url ||
+      d.book3DSpec?.frontCover?.dataUrl ||
+      d.primaryAsset?.url ||
+      d.primaryAsset?.dataUrl ||
+      null,
+    pdf_urls: resolvedPdfUrl ? [resolvedPdfUrl] : [],
     genres: d.category ? [d.category] : [],
     order_index: index,
     status: 'published',
@@ -414,7 +496,7 @@ export function buildCustomPoemFromDraft(d: StudioWorkDraft): Poem {
     id: `custom-poem-${slug}`,
     slug,
     creation_year: Number.parseInt(d.publicationYear, 10) || new Date().getFullYear(),
-    artwork_image_url: d.primaryAsset?.dataUrl || null,
+    artwork_image_url: d.primaryAsset?.url || d.primaryAsset?.dataUrl || null,
     status: 'published',
     created_at: d.createdAt,
     translations: [
@@ -436,12 +518,12 @@ export function buildCustomVideoFromDraft(d: StudioWorkDraft): VideoSpeech {
   return {
     id: `custom-video-${slug}`,
     slug,
-    event_date: d.createdAt,
+    event_date: resolveDraftPublishedAt(d.publicationYear, d.createdAt),
     event_location: d.publisherOrVenue || null,
     pillar: d.pillar,
     youtube_video_id: parsedVid.youtubeId || null,
     vimeo_url: parsedVid.provider === 'vimeo' ? parsedVid.cleanUrl : null,
-    thumbnail_url: d.primaryAsset?.dataUrl || null,
+    thumbnail_url: d.primaryAsset?.url || d.primaryAsset?.dataUrl || null,
     themes: d.category ? [d.category] : [],
     status: 'published',
     created_at: d.createdAt,
@@ -464,7 +546,7 @@ export function buildCustomArtworkFromDraft(d: StudioWorkDraft): Artwork {
     id: `custom-artwork-${slug}`,
     slug,
     iiif_image_id: slug,
-    image_url: d.primaryAsset?.dataUrl || null,
+    image_url: d.primaryAsset?.url || d.primaryAsset?.dataUrl || null,
     year: Number.parseInt(d.publicationYear, 10) || new Date().getFullYear(),
     dimensions: d.isbnOrDimensions || null,
     medium: d.seo.creditsOrTechnique || d.category || 'Mixed Media',
@@ -488,10 +570,10 @@ export function buildCustomExhibitionFromDraft(d: StudioWorkDraft): Exhibition {
   return {
     id: `custom-exhibition-${slug}`,
     slug,
-    start_date: d.createdAt,
+    start_date: resolveDraftPublishedAt(d.publicationYear, d.createdAt),
     venue_city: d.publisherOrVenue || 'Paris',
     venue_name: d.publisherOrVenue || 'Galerie',
-    cover_image_url: d.primaryAsset?.dataUrl || null,
+    cover_image_url: d.primaryAsset?.url || d.primaryAsset?.dataUrl || null,
     status: 'published',
     created_at: d.createdAt,
     translations: [
@@ -508,12 +590,13 @@ export function buildCustomExhibitionFromDraft(d: StudioWorkDraft): Exhibition {
 
 export function buildCustomPageFromDraft(d: StudioWorkDraft): ArchivePage {
   const slug = d.id.startsWith('slug:') ? d.id.slice(5) : d.id;
+  const pagePdf = d.documentAsset?.url || d.documentAsset?.dataUrl || null;
   return {
     id: `custom-page-${slug}`,
     slug,
     group: 'general',
-    cover_image_url: d.primaryAsset?.dataUrl || null,
-    pdf_urls: d.documentAsset?.dataUrl ? [d.documentAsset.dataUrl] : [],
+    cover_image_url: d.primaryAsset?.url || d.primaryAsset?.dataUrl || null,
+    pdf_urls: pagePdf ? [pagePdf] : [],
     status: 'published',
     created_at: d.createdAt,
     translations: [
