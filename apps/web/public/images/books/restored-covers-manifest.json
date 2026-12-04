@@ -51,25 +51,10 @@
   },
   "another-look-at-secret-of-hafez": {
     "frontUrl": "/images/books/another-look-at-secret-of-hafez/front.webp",
-    "backUrl": null,
+    "backUrl": "/images/books/another-look-at-secret-of-hafez/back.webp",
     "spineUrl": "/images/books/another-look-at-secret-of-hafez/spine-bg.webp",
     "hasRealSpine": false,
-    "editions": [
-      {
-        "id": "hs-london-ed1",
-        "frontUrl": "/images/books/another-look-at-secret-of-hafez/front-hs-london-ed1.webp",
-        "backUrl": null,
-        "spineUrl": "/images/books/another-look-at-secret-of-hafez/spine-bg.webp",
-        "hasRealSpine": false
-      },
-      {
-        "id": "hs-london-ed2",
-        "frontUrl": "/images/books/another-look-at-secret-of-hafez/front-hs-london-ed2.webp",
-        "backUrl": null,
-        "spineUrl": "/images/books/another-look-at-secret-of-hafez/spine-bg.webp",
-        "hasRealSpine": false
-      }
-    ]
+    "editions": []
   },
   "geography-of-vakil-bazaar-mamdali": {
     "frontUrl": "/images/books/geography-of-vakil-bazaar-mamdali/front.webp",
@@ -150,47 +135,17 @@
   },
   "strategic-perspectives-future-iran": {
     "frontUrl": "/images/books/strategic-perspectives-future-iran/front.webp",
-    "backUrl": null,
+    "backUrl": "/images/books/strategic-perspectives-future-iran/back.webp",
     "spineUrl": "/images/books/strategic-perspectives-future-iran/spine.webp",
     "hasRealSpine": true,
-    "editions": [
-      {
-        "id": "hs-london",
-        "frontUrl": "/images/books/strategic-perspectives-future-iran/front-hs-london.webp",
-        "backUrl": null,
-        "spineUrl": "/images/books/strategic-perspectives-future-iran/spine.webp",
-        "hasRealSpine": false
-      },
-      {
-        "id": "forough-cologne",
-        "frontUrl": "/images/books/strategic-perspectives-future-iran/front-forough-cologne.webp",
-        "backUrl": null,
-        "spineUrl": "/images/books/strategic-perspectives-future-iran/spine-forough-cologne.webp",
-        "hasRealSpine": true
-      }
-    ]
+    "editions": []
   },
   "strategic-look-at-transition": {
     "frontUrl": "/images/books/strategic-look-at-transition/front.webp",
-    "backUrl": null,
+    "backUrl": "/images/books/strategic-look-at-transition/back.webp",
     "spineUrl": "/images/books/strategic-look-at-transition/spine.webp",
     "hasRealSpine": true,
-    "editions": [
-      {
-        "id": "hs-ed2",
-        "frontUrl": "/images/books/strategic-look-at-transition/front-hs-ed2.webp",
-        "backUrl": null,
-        "spineUrl": "/images/books/strategic-look-at-transition/spine-hs-ed2.webp",
-        "hasRealSpine": true
-      },
-      {
-        "id": "hs-ed1",
-        "frontUrl": "/images/books/strategic-look-at-transition/front-hs-ed1.webp",
-        "backUrl": null,
-        "spineUrl": "/images/books/strategic-look-at-transition/spine-hs-ed1.webp",
-        "hasRealSpine": true
-      }
-    ]
+    "editions": []
   },
   "iran-way-out-of-deadlock": {
     "frontUrl": "/images/books/iran-way-out-of-deadlock/front.webp",

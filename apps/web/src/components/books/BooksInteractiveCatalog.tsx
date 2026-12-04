@@ -422,13 +422,17 @@ export function BooksInteractiveCatalog({ books, locale }: BooksInteractiveCatal
                     {(b.cover_image_url || b.back_cover_url) && (
                       <Link
                         href={`/${locale}/books/${b.slug}`}
-                        className="shrink-0 w-16 sm:w-20 aspect-[2/3] rounded-lg overflow-hidden border border-[var(--border-subtle)] shadow-sm bg-stone-900 group-hover:scale-[1.03] transition-transform"
+                        className={`shrink-0 ${
+                          b.slug === 'regards-croises-calligraphie'
+                            ? 'w-24 sm:w-28 aspect-[4/3]'
+                            : 'w-16 sm:w-20 aspect-[2/3]'
+                        } rounded-lg overflow-hidden border border-[var(--border-subtle)] shadow-sm bg-stone-900 group-hover:scale-[1.03] transition-transform`}
                       >
                         <img
                           src={(b.cover_image_url || b.back_cover_url) ?? ''}
                           alt={displayTitle}
                           loading="lazy"
-                          className="w-full h-full object-cover"
+                          className="w-full h-full object-fill"
                         />
                       </Link>
                     )}

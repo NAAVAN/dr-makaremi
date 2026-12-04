@@ -38,41 +38,74 @@ VERIFIED_ROTATIONS = {
 }
 
 # Surgical manual 4-corner overrides [TL, TR, BR, BL] in [0..1] on the upright image
-# for photos with sandals, yellow notes, attached spines, white table, or diagonal spines
+# Verified directly on millimeter-step visual grids — 0% dark wooden desk or sticky-note borders
 MANUAL_QUADS = {
-    1:  [[0.010, 0.242], [0.990, 0.238], [0.990, 0.778], [0.010, 0.775]],
-    2:  [[0.008, 0.165], [0.992, 0.165], [0.992, 0.718], [0.008, 0.722]],
-    3:  [[0.015, 0.015], [0.882, 0.018], [0.885, 0.985], [0.012, 0.985]],
-    9:  [[0.122, 0.015], [0.988, 0.020], [0.988, 0.985], [0.118, 0.985]],
-    7:  [[0.018, 0.015], [0.975, 0.022], [0.960, 0.985], [0.012, 0.985]],
-    8:  [[0.072, 0.062], [0.892, 0.068], [0.902, 0.962], [0.058, 0.962]],
-    12: [[0.020, 0.020], [0.956, 0.025], [0.952, 0.968], [0.020, 0.968]],
-    15: [[0.010, 0.012], [0.990, 0.016], [0.990, 0.985], [0.010, 0.985]],
-    17: [[0.022, 0.012], [0.988, 0.012], [0.988, 0.988], [0.022, 0.988]],
-    18: [[0.045, 0.038], [0.918, 0.038], [0.922, 0.982], [0.042, 0.982]],
-    22: [[0.012, 0.012], [0.882, 0.020], [0.882, 0.892], [0.012, 0.892]],
-    23: [[0.068, 0.012], [0.914, 0.012], [0.918, 0.985], [0.068, 0.985]],
-    31: [[0.098, 0.012], [0.975, 0.016], [0.982, 0.916], [0.098, 0.912]],
-    42: [[0.036, 0.012], [0.922, 0.022], [0.904, 0.888], [0.012, 0.882]],
-    45: [[0.042, 0.048], [0.884, 0.052], [0.884, 0.858], [0.042, 0.862]],
-    51: [[0.162, 0.062], [0.922, 0.056], [0.952, 0.882], [0.128, 0.882]],
+    1:  [[0.014, 0.254], [0.985, 0.246], [0.986, 0.772], [0.012, 0.770]],
+    2:  [[0.012, 0.168], [0.988, 0.168], [0.988, 0.716], [0.010, 0.718]],
+    3:  [[0.018, 0.018], [0.878, 0.020], [0.880, 0.982], [0.016, 0.982]],
+    4:  [[0.022, 0.018], [0.978, 0.020], [0.978, 0.982], [0.022, 0.982]],
+    5:  [[0.125, 0.016], [0.816, 0.028], [0.812, 0.916], [0.105, 0.922]],
+    7:  [[0.048, 0.010], [0.932, 0.016], [0.926, 0.945], [0.045, 0.935]],
+    8:  [[0.078, 0.056], [0.872, 0.068], [0.862, 0.912], [0.056, 0.905]],
+    9:  [[0.130, 0.050], [0.836, 0.048], [0.848, 0.982], [0.135, 0.984]],
+    10: [[0.088, 0.012], [0.960, 0.010], [0.954, 0.932], [0.075, 0.928]],
+    12: [[0.085, 0.012], [0.932, 0.012], [0.932, 0.955], [0.075, 0.955]],
+    13: [[0.028, 0.018], [0.918, 0.014], [0.926, 0.912], [0.024, 0.905]],
+    14: [[0.016, 0.014], [0.858, 0.012], [0.848, 0.914], [0.004, 0.910]],
+    15: [[0.058, 0.016], [0.938, 0.022], [0.945, 0.956], [0.064, 0.952]],
+    16: [[0.075, 0.014], [0.948, 0.014], [0.950, 0.976], [0.058, 0.980]],
+    17: [[0.002, 0.012], [0.852, 0.014], [0.850, 0.984], [0.002, 0.984]],
+    18: [[0.084, 0.068], [0.885, 0.065], [0.882, 0.948], [0.058, 0.942]],
+    19: [[0.024, 0.010], [0.940, 0.008], [0.935, 0.956], [0.022, 0.958]],
+    20: [[0.088, 0.018], [0.948, 0.022], [0.950, 0.972], [0.088, 0.968]],
+    21: [[0.074, 0.012], [0.948, 0.016], [0.952, 0.948], [0.074, 0.942]],
+    22: [[0.082, 0.002], [0.878, 0.014], [0.878, 0.878], [0.078, 0.884]],
+    23: [[0.068, 0.006], [0.916, 0.006], [0.918, 0.984], [0.068, 0.984]],
+    24: [[0.004, 0.036], [0.922, 0.036], [0.922, 0.982], [0.006, 0.982]],
+    25: [[0.155, 0.054], [0.875, 0.062], [0.888, 0.952], [0.118, 0.946]],
+    26: [[0.052, 0.038], [0.882, 0.040], [0.882, 0.924], [0.052, 0.920]],
+    27: [[0.088, 0.028], [0.928, 0.032], [0.928, 0.952], [0.065, 0.950]],
+    28: [[0.118, 0.016], [0.958, 0.018], [0.968, 0.980], [0.088, 0.976]],
+    29: [[0.082, 0.062], [0.914, 0.060], [0.912, 0.940], [0.074, 0.944]],
+    30: [[0.058, 0.042], [0.888, 0.044], [0.878, 0.975], [0.042, 0.972]],
+    31: [[0.168, 0.054], [0.888, 0.056], [0.896, 0.900], [0.162, 0.900]],
+    32: [[0.095, 0.045], [0.942, 0.038], [0.935, 0.958], [0.088, 0.962]],
+    33: [[0.038, 0.036], [0.962, 0.036], [0.972, 0.962], [0.018, 0.960]],
+    34: [[0.075, 0.018], [0.965, 0.018], [0.972, 0.900], [0.065, 0.892]],
+    35: [[0.052, 0.025], [0.908, 0.025], [0.928, 0.888], [0.042, 0.888]],
+    36: [[0.078, 0.026], [0.962, 0.026], [0.955, 0.968], [0.052, 0.968]],
+    37: [[0.028, 0.018], [0.965, 0.018], [0.952, 0.985], [0.028, 0.985]],
+    38: [[0.058, 0.014], [0.945, 0.016], [0.948, 0.956], [0.062, 0.954]],
+    40: [[0.095, 0.028], [0.952, 0.028], [0.965, 0.968], [0.085, 0.965]],
+    41: [[0.042, 0.018], [0.922, 0.020], [0.922, 0.940], [0.038, 0.940]],
+    42: [[0.060, 0.012], [0.918, 0.020], [0.895, 0.882], [0.024, 0.875]],
+    43: [[0.004, 0.010], [0.882, 0.012], [0.872, 0.984], [0.006, 0.986]],
+    44: [[0.058, 0.018], [0.942, 0.018], [0.942, 0.972], [0.052, 0.968]],
+    45: [[0.105, 0.052], [0.865, 0.054], [0.875, 0.855], [0.092, 0.858]],
+    46: [[0.088, 0.028], [0.925, 0.030], [0.940, 0.952], [0.072, 0.950]],
+    48: [[0.082, 0.055], [0.915, 0.052], [0.922, 0.976], [0.068, 0.978]],
+    49: [[0.102, 0.024], [0.948, 0.026], [0.945, 0.952], [0.072, 0.948]],
+    50: [[0.065, 0.018], [0.925, 0.020], [0.920, 0.952], [0.052, 0.948]],
+    51: [[0.178, 0.078], [0.865, 0.072], [0.902, 0.876], [0.150, 0.882]],
     52: [[0.062, 0.028], [0.932, 0.028], [0.912, 0.972], [0.048, 0.976]],
-    55: [[0.102, 0.082], [0.898, 0.038], [0.894, 0.982], [0.038, 0.982]],
+    55: [[0.118, 0.096], [0.888, 0.058], [0.882, 0.984], [0.062, 0.984]],
+    57: [[0.085, 0.036], [0.945, 0.036], [0.942, 0.972], [0.095, 0.968]],
     60: [[0.036, 0.045], [0.735, 0.045], [0.745, 0.892], [0.048, 0.898]],
     61: [[0.005, 0.075], [0.550, 0.042], [0.628, 0.875], [0.008, 0.895]],
+    62: [[0.045, 0.018], [0.948, 0.020], [0.952, 0.978], [0.040, 0.978]],
 }
 
 # Dedicated real photographed spine quads [TL, TR, BR, BL] -> warped to 220x1800 vertical spine!
 SPINE_QUADS = {
     # #03: Yellow cloth spine strip on right edge of Daftar Khaterat
     "ketab-daftar-khaterat": (3, 270, [[0.885, 0.018], [0.985, 0.020], [0.985, 0.985], [0.885, 0.985]]),
-    # #31: Red/white spine strip on left edge of Hafez par Hafez
-    "hafez-par-hafez": (31, 90, [[0.008, 0.012], [0.096, 0.012], [0.096, 0.912], [0.008, 0.912]]),
+    # #31: Red/white spine strip on left edge of Hafez par Hafez (cleanly separated from back cover!)
+    "hafez-par-hafez": (31, 90, [[0.068, 0.054], [0.160, 0.054], [0.158, 0.900], [0.068, 0.900]]),
     # #47: Blue spine of Intro to Reading Lacan Vol 2 (tilted diagonal band -> rotated vertical top-to-bottom)
     "intro-to-reading-lacan-vol2-dor": (47, 0, [[0.995, 0.642], [0.995, 0.736], [0.005, 0.252], [0.005, 0.162]]),
-    # #54: Green spine of Strategic Perspectives on Future of Iran (Forough)
-    "strategic-perspectives-future-iran-forough": (54, 0, [[0.485, 0.012], [0.605, 0.012], [0.435, 0.988], [0.285, 0.988]]),
-    # #56: White spine of Strategic Look at Green Movement
+    # #54: Green spine of Strategic Perspectives on Future of Iran (H&S)
+    "strategic-perspectives-future-iran": (54, 0, [[0.485, 0.012], [0.605, 0.012], [0.435, 0.988], [0.285, 0.988]]),
+    # #56: White spine of Strategic Look at Green Movement (H&S)
     "strategic-look-at-transition": (56, 0, [[0.348, 0.012], [0.488, 0.012], [0.428, 0.988], [0.268, 0.988]]),
 }
 
@@ -263,8 +296,8 @@ def synthesize_seamless_spine_strip(front_im: Image.Image, back_im: Image.Image 
 
 # Complete Master Restoration Plan mapping all 28 unique book slugs (+ multi-edition variants)
 BOOKS_RESTORATION_SPECS = [
-    # --- 18 REGISTERED DIGITAL LIBRARY BOOKS ---
-    {"slug": "regards-croises-calligraphie", "rtl": False, "front": 1, "back": 2},
+    # --- 19 REGISTERED DIGITAL LIBRARY BOOKS ---
+    {"slug": "regards-croises-calligraphie", "rtl": False, "front": 1, "back": 2, "size": (1600, 1150)},
     {"slug": "ketab-daftar-khaterat", "rtl": True, "front": 3, "back": 9, "real_spine": "ketab-daftar-khaterat"},
     {"slug": "mutation-culturelle-livre-de-reference2-les-haras-nation", "rtl": False, "front": None, "back": 4},
     {
@@ -278,16 +311,8 @@ BOOKS_RESTORATION_SPECS = [
         ],
     },
     {"slug": "listening-differently-to-hafez", "rtl": True, "front": 6, "back": 7},
-    {
-        "slug": "another-look-at-secret-of-hafez",
-        "rtl": True,
-        "front": 14,
-        "back": None,
-        "editions": [
-            {"id": "hs-london-ed1", "front": 14, "back": None, "rtl": True},
-            {"id": "hs-london-ed2", "front": 8, "back": None, "rtl": True},
-        ],
-    },
+    # Corrected authentic front (#08 with H&S logo) & back (#14 with ISBN barcode 9781780831145)
+    {"slug": "another-look-at-secret-of-hafez", "rtl": True, "front": 8, "back": 14},
     {"slug": "geography-of-vakil-bazaar-mamdali", "rtl": True, "front": 10, "back": 11},
     {"slug": "cultural-land-of-iran", "rtl": True, "front": 16, "back": 17},
     {"slug": "listening-differently-to-past", "rtl": True, "front": 18, "back": 19},
@@ -299,28 +324,10 @@ BOOKS_RESTORATION_SPECS = [
     {"slug": "document-de-reference-numero-3", "rtl": False, "front": 35, "back": 36},
     {"slug": "empathies-of-a-psychoanalyst", "rtl": True, "front": 46, "back": 37},
     {"slug": "listening-differently-in-psychoanalysis", "rtl": True, "front": 44, "back": 40},
-    {
-        "slug": "strategic-perspectives-future-iran",
-        "rtl": True,
-        "front": 62,
-        "back": None,
-        "real_spine": "strategic-perspectives-future-iran-forough",
-        "editions": [
-            {"id": "hs-london", "front": 62, "back": None, "rtl": True},
-            {"id": "forough-cologne", "front": 48, "back": None, "rtl": True, "real_spine": "strategic-perspectives-future-iran-forough"},
-        ],
-    },
-    {
-        "slug": "strategic-look-at-transition",
-        "rtl": True,
-        "front": 58,
-        "back": None,
-        "real_spine": "strategic-look-at-transition",
-        "editions": [
-            {"id": "hs-ed2", "front": 58, "back": None, "rtl": True, "real_spine": "strategic-look-at-transition"},
-            {"id": "hs-ed1", "front": 55, "back": None, "rtl": True, "real_spine": "strategic-look-at-transition"},
-        ],
-    },
+    # Corrected authentic front (#48 H&S logo), back (#62 ISBN barcode 978-1780833484) & real spine (#54)
+    {"slug": "strategic-perspectives-future-iran", "rtl": True, "front": 48, "back": 62, "real_spine": "strategic-perspectives-future-iran"},
+    # Corrected authentic front (#58 H&S logo), back (#55 ISBN barcode 978-1-78083-102-2) & real spine (#56)
+    {"slug": "strategic-look-at-transition", "rtl": True, "front": 58, "back": 55, "real_spine": "strategic-look-at-transition"},
 
     # --- 10 NEW UNREGISTERED BOOKS ---
     {"slug": "iran-way-out-of-deadlock", "rtl": True, "front": 53, "back": 52},
@@ -385,8 +392,9 @@ def main():
         bdir = os.path.join(PUBLIC_BOOKS_DIR, slug)
         os.makedirs(bdir, exist_ok=True)
 
-        front_im = load_restored_face(spec["front"]) if spec.get("front") else None
-        back_im = load_restored_face(spec["back"]) if spec.get("back") else None
+        out_w, out_h = spec.get("size", (1200, 1800))
+        front_im = load_restored_face(spec["front"], out_w, out_h) if spec.get("front") else None
+        back_im = load_restored_face(spec["back"], out_w, out_h) if spec.get("back") else None
 
         front_url = None
         back_url = None

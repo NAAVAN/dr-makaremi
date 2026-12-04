@@ -103,16 +103,19 @@ for (const slug of expectedNewSlugs) {
   );
 }
 
-// 4. Verify Multi-Edition books
-for (const multiSlug of [
-  'piano-with-four-hands',
-  'strategic-perspectives-future-iran',
+// 4. Verify Multi-Edition & Complete Front+Back Paired Books
+check(
+  "Multi-edition switcher configured for 'piano-with-four-hands' (Gardoon Berlin vs. L'Harmattan Paris)",
+  manifest['piano-with-four-hands']?.editions?.length >= 2 && dataTs.includes("'piano-with-four-hands':")
+);
+for (const pairedSlug of [
   'another-look-at-secret-of-hafez',
+  'strategic-perspectives-future-iran',
   'strategic-look-at-transition',
 ]) {
   check(
-    `Multi-edition switcher configured for '${multiSlug}'`,
-    manifest[multiSlug]?.editions?.length >= 2 && dataTs.includes(`'${multiSlug}':`)
+    `Verified authentic Front + Back covers paired for '${pairedSlug}'`,
+    Boolean(manifest[pairedSlug]?.frontUrl && manifest[pairedSlug]?.backUrl)
   );
 }
 

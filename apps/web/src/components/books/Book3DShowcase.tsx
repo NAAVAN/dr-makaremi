@@ -96,11 +96,16 @@ export function Book3DShowcase({ book, translation, locale }: Book3DShowcaseProp
         ? `${book.original_author_name} • ${tx('سرپرست علمی: دکتر حسن مکارمی', 'Dir. Dr H. Makaremi', 'Dir. Dr. H. Makaremi')}`
         : tx('دکتر حسن مکارمی', 'Dr Hassan Makaremi', 'Dr Hassan Makaremi');
 
-  // Authentic physical spine width in pixels (scaled from mm)
-  const spinePx = Math.max(28, Math.min(54, Math.round(profile.spineWidthMm * 1.65)));
+  // Authentic physical spine width & true cover aspect ratio (prevents stretching landscape monographs or slicing titles)
+  const spinePx = Math.max(26, Math.min(54, Math.round(profile.spineWidthMm * 1.65)));
   const halfSpine = spinePx / 2;
   const paperBlockDepth = spinePx - 4;
   const halfPaperDepth = paperBlockDepth / 2;
+
+  const aspectRatio = profile.widthMm / Math.max(1, profile.heightMm);
+  const isLandscape = aspectRatio > 1.05;
+  const bookW = isLandscape ? 296 : Math.round(Math.max(222, Math.min(256, 368 * aspectRatio)));
+  const bookH = isLandscape ? Math.round(bookW / aspectRatio) : 368;
 
   const getBasePoseRotation = (): { rx: number; ry: number } => {
     switch (pose) {
@@ -250,7 +255,10 @@ export function Book3DShowcase({ book, translation, locale }: Book3DShowcaseProp
         />
 
         {/* OUTER 3D MOTION RIG */}
-        <div className={`relative w-60 sm:w-64 h-80 sm:h-96 ${motionClass}`}>
+        <div
+          className={`relative ${motionClass}`}
+          style={{ width: `${bookW}px`, height: `${bookH}px` }}
+        >
           {/* INNER 3D POSE RIG */}
           <div
             className="relative w-full h-full transition-transform duration-700 ease-out"
@@ -341,7 +349,7 @@ export function Book3DShowcase({ book, translation, locale }: Book3DShowcaseProp
                   <img
                     src={activeFrontUrl}
                     alt={title}
-                    className="w-full h-full object-cover select-none pointer-events-none"
+                    className="w-full h-full object-fill select-none pointer-events-none"
                     draggable={false}
                   />
                   {/* Physical Bookbinding Hinge Crease & Paper Sheen */}
@@ -581,7 +589,7 @@ export function Book3DShowcase({ book, translation, locale }: Book3DShowcaseProp
                   <img
                     src={activeBackUrl}
                     alt={`${title} — ${tx('پشت جلد', 'Quatrième de couverture', 'Back Cover')}`}
-                    className="w-full h-full object-cover select-none pointer-events-none"
+                    className="w-full h-full object-fill select-none pointer-events-none"
                     draggable={false}
                   />
                   <div

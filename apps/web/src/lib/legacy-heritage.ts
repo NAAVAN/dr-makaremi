@@ -699,18 +699,33 @@ export function getBookStudioProfile(
   const startP = Math.min(40, Math.max(12, Math.floor(pageCount * 0.25)));
   const endP = Math.min(pageCount - 10, startP + 32);
 
+  const isLandscapeArtBook = slug === 'regards-croises-calligraphie';
+  const isFolioPocket = slug === 'le-cahier-d-aziz-chowra-makaremi';
+
   return {
     slug,
     direction: isFrenchLtr ? 'ltr' : 'rtl',
     genreKey,
     genreLabel: BOOK_GENRE_LABELS[genreKey],
-    trimSizeLabel: {
-      fa: 'وزیری (۱۷×۲۴ سانتی‌متر)',
-      fr: 'Format 17×24 cm',
-      en: 'Royal Octavo (17×24 cm)',
-    },
-    widthMm: 170,
-    heightMm: 240,
+    trimSizeLabel: isLandscapeArtBook
+      ? {
+          fa: 'آلبوم هنری افقی یونسکو (۲۴×۱۷ سانتی‌متر)',
+          fr: 'Album d’Art Paysage UNESCO (24×17 cm)',
+          en: 'UNESCO Landscape Art Monograph (24×17 cm)',
+        }
+      : isFolioPocket
+        ? {
+            fa: 'قطع جیبی گالیمار (۱۱×۱۸ سانتی‌متر)',
+            fr: 'Format Poche Folio Actuel (11×18 cm)',
+            en: 'Folio Pocket Format (11×18 cm)',
+          }
+        : {
+            fa: 'وزیری (۱۷×۲۴ سانتی‌متر)',
+            fr: 'Format 17×24 cm',
+            en: 'Royal Octavo (17×24 cm)',
+          },
+    widthMm: isLandscapeArtBook ? 240 : isFolioPocket ? 112 : 170,
+    heightMm: isLandscapeArtBook ? 172 : isFolioPocket ? 178 : 240,
     paperLabel: {
       fa: 'بالکی نخودی ۷۰ گرم (ضریب ۱.۸)',
       fr: 'Papier Ivoire 70g',
