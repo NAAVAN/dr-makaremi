@@ -67,6 +67,18 @@ export default async function AllArticlesArchivePage({
         href={`/${locale}/articles.md`}
         title="Markdown Twin"
       />
+      <link
+        rel="alternate"
+        type="application/rss+xml"
+        href={`/${locale}/articles/feed.xml`}
+        title="RSS 2.0 Full-Text Feed"
+      />
+      <link
+        rel="alternate"
+        type="application/feed+json"
+        href={`/${locale}/articles/feed.json`}
+        title="JSON Feed 1.1"
+      />
 
       <nav
         aria-label="راهنمای مسیر"

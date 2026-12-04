@@ -1,19 +1,29 @@
 import React from 'react';
 import Link from 'next/link';
-import { Calendar, Clock, ExternalLink, User, FileText, Download, Volume2 } from 'lucide-react';
+import { Calendar, Clock, ExternalLink, User, FileText, Download, Volume2, Video } from 'lucide-react';
 import { ContentIntegrityBadge } from './ContentIntegrityBadge';
 import { AeoKeyTakeaways } from './AeoKeyTakeaways';
+import {
+  ArticleReadingProgressAndComfort,
+  ArticleTableOfContents,
+  InlineCollapsiblePdfViewer,
+  SelectionSharePopover,
+} from './ArticleReaderClientTools';
+import { AcademicCitationBox } from './AcademicCitationBox';
+import { ArticleKnowledgeGraphLinks } from './ArticleKnowledgeGraphLinks';
 import { BilingualWorkReader } from '@/components/i18n/BilingualWorkReader';
-import { renderSafeMarkdown } from '@/lib/markdown';
+import { extractMarkdownHeadings, renderSafeMarkdown } from '@/lib/markdown';
 import { cleanSummaryWithoutRawUrls, extractUrlsFromText } from '@/lib/link-labeler';
 import { DestinationLinkButton } from '@/components/common/DestinationLinkButton';
 import { resolveWorkTranslation } from '@/lib/work-language';
+import type { ArticleIntertextualGraph } from '@/lib/articles/intertextual-links';
 import type { Article, ArticleTranslation, LacanianGlossaryTerm, Locale } from '@makaremi/shared';
 
 interface ArticleReaderProps {
   article: Article;
   translation?: ArticleTranslation;
   glossaryTerms: LacanianGlossaryTerm[];
+  intertextualGraph?: ArticleIntertextualGraph;
   locale: Locale;
 }
 
@@ -21,6 +31,7 @@ export function ArticleReader({
   article,
   translation,
   glossaryTerms,
+  intertextualGraph,
   locale,
 }: ArticleReaderProps) {
   const isFa = locale === 'fa';
@@ -55,14 +66,32 @@ export function ArticleReader({
           ? 'strategy'
           : 'human-rights';
 
+  const canonicalPath = `/${locale}/${pillarRoute}/articles/${article.slug}`;
+  const activeBodyForToc =
+    resolved.originalLang !== locale && resolved.translatedRecord?.body_markdown
+      ? resolved.translatedRecord.body_markdown
+      : body;
+  const headings = extractMarkdownHeadings(activeBodyForToc);
+
   return (
-    <article className="max-w-4xl mx-auto space-y-8">
+    <article id="makaremi-article-root" className="max-w-4xl mx-auto space-y-8 transition-colors">
       {/* Markdown Twin Link for AI/SEO Crawlers */}
       <link
         rel="alternate"
         type="text/markdown"
-        href={`/${locale}/${pillarRoute}/articles/${article.slug}.md`}
+        href={`${canonicalPath}.md`}
         title="Markdown Twin"
+      />
+
+      {/* Reading Progress Bar + Comfort Controls */}
+      <ArticleReadingProgressAndComfort locale={locale} />
+
+      {/* Highlight-to-Share, Calligraphic SVG Quote Card & Ask Assistant Popover */}
+      <SelectionSharePopover
+        articleTitle={title}
+        articleUrl={`https://makaremi.com${canonicalPath}`}
+        pillar={article.pillar}
+        locale={locale}
       />
 
       {/* Header Info */}
@@ -77,7 +106,7 @@ export function ArticleReader({
           </span>
           <address className="not-italic flex items-center gap-1">
             <User size={14} />
-            <span>{isFa ? 'دکتر حسن مکارمی' : isFr ? 'Dr Hassan Makaremi' : 'Dr Hassan Makaremi'}</span>
+            <span>{isFa ? 'دکتر حسن مکارمی' : 'Dr Hassan Makaremi'}</span>
           </address>
           {article.reading_time_minutes && (
             <span className="flex items-center gap-1">
@@ -98,8 +127,8 @@ export function ArticleReader({
           )}
         </div>
 
-        {/* Single H1 Tag */}
-        <h1 className="text-2xl sm:text-4xl font-black text-[var(--foreground)] tracking-tight">
+        {/* Strict Single H1 Tag */}
+        <h1 className="text-2xl sm:text-4xl font-black text-[var(--foreground)] tracking-tight leading-snug">
           {title}
         </h1>
         {subtitle && (
@@ -111,7 +140,7 @@ export function ArticleReader({
         <div className="flex flex-wrap items-center justify-between gap-4 pt-2">
           <ContentIntegrityBadge hash={article.content_sha256} locale={locale} slug={article.slug} />
 
-          <div className="flex flex-wrap items-center gap-2">
+          <div className="no-print flex flex-wrap items-center gap-2">
             {article.pdf_url && (
               <a
                 href={article.pdf_url}
@@ -151,8 +180,9 @@ export function ArticleReader({
               </a>
             )}
             <Link
-              href={`/${locale}/${pillarRoute}/articles/${article.slug}.md`}
-              target="_blank" rel="noopener noreferrer"
+              href={`${canonicalPath}.md`}
+              target="_blank"
+              rel="noopener noreferrer"
               className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-mono bg-[var(--surface-sunken)] hover:bg-[var(--surface-card)] border border-[var(--border-subtle)] text-[var(--foreground)] transition-colors"
               title="Clean Markdown Twin for AI Agents (AEO/GEO)"
             >
@@ -166,8 +196,14 @@ export function ArticleReader({
       {/* Professor Recorded Audio Narration / Intro (if attached) */}
       {article.audio_narration_url && (
         <section
-          aria-label={isFa ? 'معرفی صوتی مقاله با صدای دکتر مکارمی' : isFr ? 'Introduction audio de l’auteur' : 'Author Audio Introduction'}
-          className="rounded-2xl bg-[var(--surface-sunken)] border border-[var(--border-subtle)] p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-4"
+          aria-label={
+            isFa
+              ? 'معرفی صوتی مقاله با صدای دکتر مکارمی'
+              : isFr
+                ? 'Introduction audio de l’auteur'
+                : 'Author Audio Introduction'
+          }
+          className="no-print rounded-2xl bg-[var(--surface-sunken)] border border-[var(--border-subtle)] p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-4"
         >
           <div className="flex items-center gap-2.5 text-xs sm:text-sm font-bold text-[var(--foreground)]">
             <Volume2 size={18} className="text-[var(--primary)] shrink-0" />
@@ -188,7 +224,47 @@ export function ArticleReader({
         </section>
       )}
 
-      {/* AEO Key Takeaways Box (CNRS Empirical Research & Core Answers) */}
+      {/* Companion YouTube Video Lecture (ART-05) */}
+      {article.youtube_video_id && (
+        <section
+          aria-label={
+            isFa
+              ? 'ویدیوی سخنرانی مرتبط با مقاله'
+              : isFr
+                ? 'Conférence vidéo associée'
+                : 'Companion Video Lecture'
+          }
+          className="no-print rounded-2xl bg-[var(--surface-sunken)] border border-[var(--border-subtle)] p-4 space-y-3"
+        >
+          <div className="flex items-center gap-2 text-xs sm:text-sm font-bold text-[var(--foreground)]">
+            <Video size={17} className="text-[var(--primary)] shrink-0" />
+            <span>
+              {isFa
+                ? 'سخنرانی یا گفتگوی تصویری همراهِ این جستار'
+                : isFr
+                  ? 'Conférence vidéo accompagnant cet article'
+                  : 'Companion Video Lecture for this Essay'}
+            </span>
+          </div>
+          <div className="aspect-video w-full overflow-hidden rounded-xl border border-[var(--border-medium)] bg-black">
+            <iframe
+              src={`https://www.youtube-nocookie.com/embed/${encodeURIComponent(article.youtube_video_id)}`}
+              title={title}
+              loading="lazy"
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+              allowFullScreen
+              className="w-full h-full"
+            />
+          </div>
+        </section>
+      )}
+
+      {/* Inline Collapsible Archival PDF Reader (ART-05) */}
+      {article.pdf_url && (
+        <InlineCollapsiblePdfViewer pdfUrl={article.pdf_url} title={title} locale={locale} />
+      )}
+
+      {/* AEO Key Takeaways Box */}
       <AeoKeyTakeaways
         slug={article.slug}
         locale={locale}
@@ -196,7 +272,10 @@ export function ArticleReader({
         executiveSummary={summary}
       />
 
-      {/* 3-Mode Scholarly Bilingual Reader (Site Language Default / Show Original / Side-by-Side) */}
+      {/* Scroll-Spy Table of Contents (automatically shown when >= 2 headings exist) */}
+      <ArticleTableOfContents headings={headings} locale={locale} />
+
+      {/* 3-Mode Scholarly Bilingual Reader */}
       <BilingualWorkReader
         originalLang={resolved.originalLang}
         siteLocale={locale}
@@ -233,29 +312,29 @@ export function ArticleReader({
               aria-label={isFa ? 'متن اصلی مقاله' : isFr ? 'Texte intégral de l’article' : 'Article Body'}
               className="article-body text-base sm:text-lg leading-loose text-[var(--foreground)] font-serif space-y-6 break-words"
             >
-              {renderSafeMarkdown(body, { glossaryTerms, locale })}
+              {renderSafeMarkdown(body, { glossaryTerms, locale, enableSidenotes: true })}
             </section>
           </div>
         }
       />
 
-      {/* Academic Citation Footer */}
-      <footer className="mt-12 pt-6 border-t border-[var(--border-subtle)] rounded-2xl bg-[var(--surface-sunken)] p-6 text-xs text-[var(--foreground-muted)] space-y-3">
-        <span className="font-bold text-[var(--foreground)] block">
-          {isFa ? 'ارجاع علمی پیشنهادی (Citation):' : isFr ? 'Citation académique suggérée :' : 'Suggested Academic Citation:'}
-        </span>
-        <p className="font-mono text-[11px] leading-relaxed select-all bg-[var(--surface-card)] p-3 rounded-lg border border-[var(--border-subtle)]">
-          Makaremi, H. ({dateStr.slice(0, 4)}). &quot;{title}&quot;. Dr. Hassan Makaremi Official Digital Archive.
-        </p>
-        <div>
-          <DestinationLinkButton
-            href={`/${locale}/${pillarRoute}/articles/${article.slug}`}
-            label={isFa ? 'پیوند مرجع و ارجاع مقاله' : isFr ? 'Lien de référence de l’article' : 'Article Permalink'}
-            locale={locale}
-            compact
-          />
-        </div>
-      </footer>
+      {/* Intertextual Knowledge Graph Backlinks (Video Timestamps, Books, Poems, Companion Essays) */}
+      {intertextualGraph && (
+        <ArticleKnowledgeGraphLinks graph={intertextualGraph} locale={locale} />
+      )}
+
+      {/* 5-Format Academic Citation & Zotero COinS Box */}
+      <AcademicCitationBox
+        slug={article.slug}
+        title={title}
+        subtitle={subtitle}
+        year={dateStr.slice(0, 4)}
+        publishedIso={dateStr}
+        publicationVenue={article.publication_venue}
+        canonicalPath={canonicalPath}
+        pdfUrl={article.pdf_url}
+        locale={locale}
+      />
     </article>
   );
 }

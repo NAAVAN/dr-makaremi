@@ -195,12 +195,18 @@ export function buildArticleNode(article: Article, locale: Locale = 'fa') {
 
   const articleUrl = `https://makaremi.com/${locale}/${pillarSlug}/articles/${article.slug}`;
 
+  const pdfAbsoluteUrl = article.pdf_url
+    ? article.pdf_url.startsWith('http')
+      ? article.pdf_url
+      : `https://makaremi.com${article.pdf_url.startsWith('/') ? article.pdf_url : `/${article.pdf_url}`}`
+    : undefined;
+
   return {
     '@type': 'ScholarlyArticle',
     '@id': `${articleUrl}#article`,
     url: articleUrl,
     headline: trans?.title || article.slug,
-    alternativeHeadline: trans?.executive_summary || undefined,
+    alternativeHeadline: trans?.subtitle || trans?.executive_summary || undefined,
     abstract: trans?.executive_summary || undefined,
     author: { '@id': 'https://makaremi.com/#hassan-makaremi' },
     publisher: { '@id': 'https://makaremi.com/#hassan-makaremi' },
@@ -208,6 +214,23 @@ export function buildArticleNode(article: Article, locale: Locale = 'fa') {
     dateModified: article.updated_at || article.published_at || article.created_at,
     inLanguage: locale,
     articleSection: article.pillar,
+    wordCount: article.word_count || undefined,
+    timeRequired: article.reading_time_minutes ? `PT${article.reading_time_minutes}M` : undefined,
+    keywords:
+      article.tags && article.tags.length > 0
+        ? article.tags.join(', ')
+        : article.categories && article.categories.length > 0
+          ? article.categories.join(', ')
+          : undefined,
+    ...(pdfAbsoluteUrl
+      ? {
+          encoding: {
+            '@type': 'MediaObject',
+            contentUrl: pdfAbsoluteUrl,
+            encodingFormat: 'application/pdf',
+          },
+        }
+      : {}),
     identifier: {
       '@type': 'PropertyValue',
       propertyID: 'SHA-256',

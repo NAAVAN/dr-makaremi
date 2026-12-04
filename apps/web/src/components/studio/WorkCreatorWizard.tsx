@@ -29,8 +29,11 @@ import {
 } from '@makaremi/shared';
 import { AccessibleListbox, type ListboxOption } from './AccessibleListbox';
 import { StandardUploadDropzone } from './StandardUploadDropzone';
+import { RichBiDiMarkdownEditor } from './RichBiDiMarkdownEditor';
+import { StudioArticlePowerPanel } from './StudioArticlePowerPanel';
 import { VoiceRecorderWidget } from '../curation/VoiceRecorderWidget';
 import { normaliseExternalVideoUrl, suggestSeoFromContent } from '@/lib/studio/media-gatekeeper';
+import type { StudioOmnichannelBundleResult } from '@/lib/agents/omnichannel-publisher';
 
 const IDB_DRAFTS_INDEX_KEY = 'makaremi_studio_drafts_v2';
 
@@ -158,6 +161,8 @@ export function WorkCreatorWizard({
     ok: boolean;
     message: string;
   } | null>(null);
+  const [lastOmnichannelBundle, setLastOmnichannelBundle] =
+    useState<StudioOmnichannelBundleResult | null>(null);
   const [hydrated, setHydrated] = useState(false);
 
   // Load drafts from IndexedDB (+ fallback sync with /api/studio/drafts)
@@ -346,6 +351,12 @@ export function WorkCreatorWizard({
         );
       }
 
+      const omniFound =
+        (data.results || []).find(
+          (r: { omnichannelBundle?: StudioOmnichannelBundleResult }) => Boolean(r.omnichannelBundle)
+        )?.omnichannelBundle || null;
+      setLastOmnichannelBundle(omniFound);
+
       setPublishFeedback({ ok: true, message: summaryParts.join(' ') });
       onPublishedSuccess();
     } catch {
@@ -490,6 +501,14 @@ export function WorkCreatorWizard({
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
         {/* Right/Primary Column: Classification + Text + Optional Translations + SEO */}
         <div className="lg:col-span-7 space-y-5">
+          {activeDraft.workType === 'article' && (
+            <StudioArticlePowerPanel
+              draft={activeDraft}
+              onPatchDraft={patchActive}
+              lastOmnichannelBundle={lastOmnichannelBundle}
+            />
+          )}
+
           {/* Card 1: Classification & Original Language */}
           <section className="rounded-2xl bg-[var(--surface-card)] border border-[var(--border-subtle)] p-5 space-y-4">
             <div className="flex items-center gap-2 border-b border-[var(--border-subtle)] pb-3">
@@ -791,6 +810,40 @@ export function WorkCreatorWizard({
                       />
                     </div>
                   ))}
+                </div>
+              ) : activeDraft.workType === 'article' ? (
+                <div className="space-y-3">
+                  <label className="block text-sm font-bold text-[var(--foreground)]">
+                    متن کامل مقاله (با نوار ابزار علمی، پانویس‌ساز و پیش‌نمایش زنده)
+                  </label>
+                  <RichBiDiMarkdownEditor
+                    value={activeDraft.primary.body_markdown || ''}
+                    onChange={(nextMarkdown) =>
+                      patchActive((prev) => ({
+                        ...prev,
+                        primary: { ...prev.primary, body_markdown: nextMarkdown },
+                      }))
+                    }
+                    locale={activeDraft.originalLocale}
+                  />
+                  <div>
+                    <label className="block text-xs font-bold text-[var(--foreground-muted)] mb-1">
+                      پیوند ویدیوی سخنرانی مرتبط در یوتیوب (اختیاری — پخش مستقیم داخل مقاله)
+                    </label>
+                    <input
+                      type="url"
+                      dir="ltr"
+                      value={activeDraft.youtubeOrVideoUrl || ''}
+                      onChange={(e) =>
+                        patchActive((prev) => ({
+                          ...prev,
+                          youtubeOrVideoUrl: e.target.value,
+                        }))
+                      }
+                      placeholder="https://www.youtube.com/watch?v=..."
+                      className="w-full min-h-[40px] rounded-xl bg-[var(--surface-sunken)] border border-[var(--border-medium)] px-3 text-xs text-[var(--foreground)] focus:border-[var(--primary)] focus:outline-none"
+                    />
+                  </div>
                 </div>
               ) : (
                 <div>

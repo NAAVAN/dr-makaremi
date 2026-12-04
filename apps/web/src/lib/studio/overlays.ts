@@ -30,6 +30,7 @@ import {
   persistDynamicWorkToNeon,
   persistTranslationOverrideToNeon,
 } from './neon-cms-store';
+import { recordStudioWorkRevision } from './revisions-store';
 
 export function loadWorkEnrichmentsMap(): Record<string, WorkEnrichmentOverlay> {
   const diskMap = readOverlayJson<Record<string, WorkEnrichmentOverlay>>('work-enrichments.json', {});
@@ -162,7 +163,10 @@ export function createWorkSlug(title: string, workType: StudioWorkDraft['workTyp
   return ascii ? `${ascii}-${suffix}` : `${workType}-${Date.now().toString(36)}-${suffix}`;
 }
 
-export async function publishOrQueueStudioDraft(draft: StudioWorkDraft): Promise<{
+export async function publishOrQueueStudioDraft(
+  draft: StudioWorkDraft,
+  revisionNote?: string
+): Promise<{
   slug: string;
   collection: TranslationCollectionName;
   publishedDraft: StudioWorkDraft;
@@ -170,7 +174,12 @@ export async function publishOrQueueStudioDraft(draft: StudioWorkDraft): Promise
   autoTranslatedTargets: Locale[];
 }> {
   const collection = workTypeToCollection(draft.workType);
-  const slug = draft.id.startsWith('slug:') ? draft.id.slice(5) : createWorkSlug(draft.primary.title || draft.workType, draft.workType);
+  const explicitExisting = draft.editingExistingSlug?.trim();
+  const slug = explicitExisting
+    ? explicitExisting
+    : draft.id.startsWith('slug:')
+      ? draft.id.slice(5)
+      : createWorkSlug(draft.primary.title || draft.workType, draft.workType);
   const nowIso = new Date().toISOString();
 
   // Normalise primary text cleanly
@@ -282,6 +291,14 @@ export async function publishOrQueueStudioDraft(draft: StudioWorkDraft): Promise
 
   saveCustomStudioWork(publishedDraft);
   await persistDynamicWorkToNeon(publishedDraft, collection);
+  await recordStudioWorkRevision({
+    collection,
+    slug,
+    draftSnapshot: publishedDraft,
+    note:
+      revisionNote ||
+      (explicitExisting ? 'ویرایش و بازانتشار از پیشخوان' : 'ثبت و انتشار در پیشخوان'),
+  });
   deleteServerDraft(draft.id);
 
   return {
@@ -345,7 +362,12 @@ export function buildCustomArticleFromDraft(d: StudioWorkDraft): Article {
   const slug = d.id.startsWith('slug:') ? d.id.slice(5) : d.id;
   const packMap = loadPackTranslations('articles')[slug] || {};
   const baseBody = d.primary.body_markdown || d.primary.summary || '';
-  const resolvedPublishedAt = resolveDraftPublishedAt(d.publicationYear, d.createdAt);
+  const scheduledIso =
+    d.scheduledPublishAt && !Number.isNaN(Date.parse(d.scheduledPublishAt))
+      ? new Date(d.scheduledPublishAt).toISOString()
+      : null;
+  const resolvedPublishedAt =
+    scheduledIso || resolveDraftPublishedAt(d.publicationYear, d.createdAt);
   const { wordCount, readingMinutes } = estimateWordCountAndReadingMinutes(baseBody);
   const parsedVideo = normaliseExternalVideoUrl(d.youtubeOrVideoUrl || d.externalUrl || '');
 
@@ -421,6 +443,9 @@ export function buildCustomArticleFromDraft(d: StudioWorkDraft): Article {
     audio_duration_seconds: d.audioIntro?.durationSec || null,
     reading_time_minutes: readingMinutes,
     word_count: wordCount,
+    dossiers: Array.isArray(d.dossiers) ? d.dossiers.filter(Boolean) : [],
+    featured: Boolean(d.featured),
+    scheduled_publish_at: scheduledIso,
     categories: d.category ? [d.category] : [],
     tags: d.seo.keywords ? d.seo.keywords.split(/[،,]/).map((s) => s.trim()).filter(Boolean) : [],
     content_sha256: computeCanonicalSha256(canon),

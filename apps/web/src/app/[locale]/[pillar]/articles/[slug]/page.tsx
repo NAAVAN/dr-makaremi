@@ -19,6 +19,7 @@ import {
 } from '@/lib/schema-org';
 import { buildArticleAcademicMeta } from '@/lib/academic-metadata';
 import { buildTrilingualMetadata } from '@/lib/seo-helpers';
+import { computeArticleIntertextualGraph } from '@/lib/articles/intertextual-links';
 
 export const dynamicParams = true;
 
@@ -111,7 +112,10 @@ export default async function ArticleDetailPage({
   const isFa = locale === 'fa';
   const isFr = locale === 'fr';
   const tx = (fa: string, fr: string, en: string) => (isFa ? fa : isFr ? fr : en);
-  const glossaryTerms = await getLacanianGlossary();
+  const [glossaryTerms, intertextualGraph] = await Promise.all([
+    getLacanianGlossary(),
+    computeArticleIntertextualGraph(article, locale),
+  ]);
   const trans =
     article.translations?.find((t) => t.languages_code.startsWith(locale)) ||
     article.translations?.[0];
@@ -144,6 +148,7 @@ export default async function ArticleDetailPage({
         article={article}
         translation={trans}
         glossaryTerms={glossaryTerms}
+        intertextualGraph={intertextualGraph}
         locale={locale}
       />
     </div>

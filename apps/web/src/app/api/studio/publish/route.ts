@@ -6,9 +6,10 @@ import { hasPrototypePollution } from '@/lib/etl/types';
 import { isStudioRequestAuthorized } from '@/lib/studio/auth';
 import { validateDataUrlServerSide, normaliseExternalVideoUrl, MEDIA_UPLOAD_POLICIES } from '@/lib/studio/media-gatekeeper';
 import { getStoredBinaryAsset } from '@/lib/studio/blob-storage';
-import { publishOrQueueStudioDraft } from '@/lib/studio/overlays';
+import { publishOrQueueStudioDraft, buildCustomArticleFromDraft } from '@/lib/studio/overlays';
 import { revalidatePublicWorkPaths } from '@/lib/studio/works-index';
 import { syncEntityToRagKnowledgeBase, tryAutoExtractVideoTranscript } from '@/lib/rag/auto-indexer';
+import { dispatchStudioOmnichannelBundle, type StudioOmnichannelBundleResult } from '@/lib/agents/omnichannel-publisher';
 
 const MAX_PUBLISH_BYTES = 32 * 1024 * 1024;
 
@@ -136,6 +137,29 @@ export async function POST(request: NextRequest) {
       summary: `publish:${outcome.collection}/${outcome.slug}`,
     }).catch(() => undefined);
 
+    let omnichannelBundle: StudioOmnichannelBundleResult | undefined;
+    if (draft.workType === 'article' && draft.omnichannelDispatch?.enabled) {
+      const built = buildCustomArticleFromDraft(outcome.publishedDraft);
+      omnichannelBundle = await dispatchStudioOmnichannelBundle({
+        slug: outcome.slug,
+        pillar: draft.pillar,
+        locale: draft.originalLocale,
+        title: outcome.publishedDraft.primary.title,
+        subtitle: outcome.publishedDraft.primary.subtitle,
+        summary: outcome.publishedDraft.primary.summary || '',
+        bodyMarkdown: outcome.publishedDraft.primary.body_markdown || '',
+        coverImageUrl: built.cover_image_url,
+        sha256Digest: built.content_sha256,
+        channels: {
+          telegram: draft.omnichannelDispatch.telegram ?? true,
+          facebook: draft.omnichannelDispatch.facebook ?? true,
+          instagram: draft.omnichannelDispatch.instagram ?? true,
+          linkedin: draft.omnichannelDispatch.linkedin ?? true,
+          newsletter: draft.omnichannelDispatch.newsletter ?? true,
+        },
+      }).catch(() => undefined);
+    }
+
     results.push({
       draftId: draft.id,
       slug: outcome.slug,
@@ -145,6 +169,7 @@ export async function POST(request: NextRequest) {
       kbSynced: Boolean(kbSync?.ok),
       kbVersion: kbSync?.kbVersion,
       autoTranscript,
+      omnichannelBundle,
     });
   }
 

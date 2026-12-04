@@ -50,6 +50,7 @@ export interface Article {
     word_count?: number;
     dossiers?: string[];
     featured?: boolean;
+    scheduled_publish_at?: string | null;
     categories?: string[];
     tags?: string[];
     legacy_wp_slug?: string | null;

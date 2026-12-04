@@ -313,9 +313,19 @@ export async function getStudioWorkDetail(
     enrichment: enrichments[`${collection}:${found.slug}`] || null,
     metadata: {
       created_at: found.created_at,
+      published_at: found.published_at,
       youtube_video_id: found.youtube_video_id,
       isbn_13: found.isbn_13,
       publication_year: found.publication_year,
+      publication_venue: found.publication_venue,
+      external_source_url: found.external_source_url,
+      pdf_url: found.pdf_url,
+      cover_image_url: found.cover_image_url,
+      audio_narration_url: found.audio_narration_url,
+      dossiers: found.dossiers,
+      featured: found.featured,
+      categories: found.categories,
+      tags: found.tags,
     },
   };
 }

@@ -100,6 +100,25 @@ export interface StudioAudioAsset {
   createdAt: string;
 }
 
+export interface StudioOmnichannelDispatchConfig {
+  enabled: boolean;
+  telegram?: boolean;
+  facebook?: boolean;
+  instagram?: boolean;
+  linkedin?: boolean;
+  newsletter?: boolean;
+}
+
+export interface StudioWorkRevisionRecord {
+  revisionId: string;
+  slug: string;
+  collection: 'articles' | 'books' | 'poems' | 'videos' | 'exhibitions' | 'artworks' | 'pages';
+  title: string;
+  note?: string;
+  draftSnapshot: StudioWorkDraft;
+  createdAt: string;
+}
+
 export interface StudioWorkDraft {
   id: string;
   workType: StudioWorkType;
@@ -111,6 +130,11 @@ export interface StudioWorkDraft {
   isbnOrDimensions: string;
   externalUrl: string;
   youtubeOrVideoUrl?: string;
+  dossiers?: string[];
+  featured?: boolean;
+  scheduledPublishAt?: string | null;
+  editingExistingSlug?: string | null;
+  omnichannelDispatch?: StudioOmnichannelDispatchConfig;
   primary: StudioLocaleContentInput;
   includeTranslations: boolean;
   optionalTranslations: Partial<Record<Locale, StudioLocaleContentInput>>;

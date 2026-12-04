@@ -443,14 +443,49 @@ function buildArticlesCollection(): Article[] {
     });
   });
 
-  const existingSlugs = new Set(vaultArticles.map((a) => a.slug));
+  const nowMs = Date.now();
+  const isPubliclyReleased = (a: Article): boolean => {
+    if (!a.scheduled_publish_at) return true;
+    const ts = Date.parse(a.scheduled_publish_at);
+    return Number.isNaN(ts) || ts <= nowMs;
+  };
+
+  const customBySlug = new Map<string, Article>();
+  for (const cArt of customArticles) {
+    customBySlug.set(cArt.slug, cArt);
+  }
+
+  const overlaidVaultArticles = vaultArticles.map((vArt) => {
+    const override = customBySlug.get(vArt.slug);
+    if (!override) return vArt;
+    const overrideLangs = new Set(
+      (override.translations || []).map((t) => (t.languages_code || '').slice(0, 2).toLowerCase())
+    );
+    const preservedFallbackTrs = (vArt.translations || []).filter(
+      (t) => !overrideLangs.has((t.languages_code || '').slice(0, 2).toLowerCase())
+    );
+    return {
+      ...vArt,
+      ...override,
+      cover_image_url: override.cover_image_url || vArt.cover_image_url,
+      pdf_url: override.pdf_url || vArt.pdf_url,
+      youtube_video_id: override.youtube_video_id || vArt.youtube_video_id,
+      categories:
+        override.categories && override.categories.length > 0
+          ? override.categories
+          : vArt.categories,
+      translations: [...(override.translations || []), ...preservedFallbackTrs],
+    };
+  });
+
+  const existingSlugs = new Set(overlaidVaultArticles.map((a) => a.slug));
   const merged = [
     ...customArticles.filter((a) => !existingSlugs.has(a.slug)),
-    ...vaultArticles,
+    ...overlaidVaultArticles,
     ...SUPPLEMENTAL_ARTICLES.filter((a) => !existingSlugs.has(a.slug)).map((a) =>
       mergePackTranslationsForItem(a, 'articles', 'articles_id', packArticles)
     ),
-  ];
+  ].filter(isPubliclyReleased);
 
   // Put canonical featured scholarly works first so homepage & pillar previews open with key essays
   const canonicalOrder = [

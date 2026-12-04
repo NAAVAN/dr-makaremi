@@ -13,6 +13,7 @@
     "typecheck": "turbo run typecheck",
     "test": "turbo run test",
     "verify:all": "node infra/verify-all.mjs",
+    "verify:articles": "node scripts/verify-articles-platform.mjs",
     "verify:phase-7": "node infra/verify-phase-7.mjs",
     "verify:rag": "node scripts/eval-rag-golden.mjs",
     "verify:security": "node scripts/verify-ai-security.mjs",
