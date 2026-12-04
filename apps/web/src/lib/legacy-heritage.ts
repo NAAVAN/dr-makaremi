@@ -630,6 +630,14 @@ const EXPLICIT_BOOK_GENRES: Record<string, BookGenreKey> = {
   'listening-differently-in-psychoanalysis': 'psychoanalysis',
   'television-lacan': 'psychoanalysis',
   'sexologie-et-ecoute-psychanalytique': 'psychoanalysis',
+  'lacan-foundational-lectures-1': 'psychoanalysis',
+  'commentary-on-lacan-television-2': 'psychoanalysis',
+  'how-a-lacanian-psychoanalyst-works-3': 'psychoanalysis',
+  'intro-to-reading-lacan-vol1-dor': 'psychoanalysis',
+  'intro-to-reading-lacan-vol2-dor': 'psychoanalysis',
+  'structure-and-psychoanalytic-diagnosis-dor': 'psychoanalysis',
+  'oedipus-most-important-concept-nasio': 'psychoanalysis',
+  'five-lectures-on-lacan-theory-nasio': 'psychoanalysis',
   'listening-differently-to-hafez': 'hafez',
   'another-look-at-secret-of-hafez': 'hafez',
   'hafez-par-hafez': 'hafez',
@@ -639,6 +647,7 @@ const EXPLICIT_BOOK_GENRES: Record<string, BookGenreKey> = {
   'le-langage-des-oiseaux-projet-d-installation': 'art',
   'strategic-look-at-transition': 'strategy',
   'strategic-perspectives-future-iran': 'strategy',
+  'iran-way-out-of-deadlock': 'strategy',
   'document-de-reference-numero-3': 'strategy',
   'mutation-culturelle-livre-de-reference-les-haras-nationa': 'strategy',
   'mutation-culturelle-livre-de-reference2-les-haras-nation': 'strategy',
@@ -649,6 +658,7 @@ const EXPLICIT_BOOK_GENRES: Record<string, BookGenreKey> = {
   'geography-of-vakil-bazaar-mamdali': 'novel',
   'ketab-daftar-khaterat': 'memoir',
   'inevitable-escape-thirty-narratives': 'memoir',
+  'le-cahier-d-aziz-chowra-makaremi': 'memoir',
 };
 
 export function getBookStudioProfile(
@@ -669,7 +679,8 @@ export function getBookStudioProfile(
     slug.includes('le-langage-des-oiseaux') ||
     slug.includes('sexologie-et-ecoute') ||
     slug.includes('nouvel-entendement') ||
-    slug.includes('experience-de-mise-en-place');
+    slug.includes('experience-de-mise-en-place') ||
+    slug.includes('le-cahier-d-aziz');
 
   const genreMap: Record<ContentPillar, BookGenreKey> = {
     psychoanalysis: 'psychoanalysis',

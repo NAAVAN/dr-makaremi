@@ -56,3 +56,6 @@ packages/shared/src/data/commerce/runtime-withdrawals.json
 packages/shared/src/data/commerce/runtime-certificates.json
 packages/shared/src/data/commerce/runtime-catalog-overrides.json
 packages/shared/src/data/commerce/runtime-catalog-deleted.json
+
+# Raw WhatsApp working source photos (production WebP textures live in apps/web/public/images/books/)
+تصاویر جلد کتابها/

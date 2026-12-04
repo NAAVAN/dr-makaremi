@@ -159,17 +159,36 @@ export function buildBookNode(book: Book, locale: Locale = 'fa') {
     isPartOf: { '@id': 'https://makaremi.com/#website' },
   };
 
-  if (isLacanSeminar3) {
+  if (book.cover_image_url) {
+    baseNode.image = book.cover_image_url.startsWith('http')
+      ? book.cover_image_url
+      : `https://makaremi.com${book.cover_image_url}`;
+  }
+
+  if (isLacanSeminar3 || book.editorial_role === 'translator') {
     baseNode.workTranslation = {
       '@type': 'Book',
-      name: 'Le Séminaire, Livre III : Les Psychoses',
+      name: isLacanSeminar3 ? 'Le Séminaire, Livre III : Les Psychoses' : (trans?.title || book.slug),
       author: {
         '@type': 'Person',
-        name: 'Jacques Lacan',
+        name: book.original_author_name || 'Jacques Lacan',
       },
       inLanguage: 'fr',
     };
     baseNode.translator = { '@id': 'https://makaremi.com/#hassan-makaremi' };
+  } else if (book.editorial_role === 'series_director') {
+    baseNode.author = {
+      '@type': 'Person',
+      name: book.original_author_name || 'Author',
+    };
+    baseNode.editor = { '@id': 'https://makaremi.com/#hassan-makaremi' };
+    baseNode.illustrator = { '@id': 'https://makaremi.com/#hassan-makaremi' };
+  } else if (book.editorial_role === 'related_family_heritage') {
+    baseNode.author = {
+      '@type': 'Person',
+      name: book.original_author_name || 'Chowra Makaremi',
+      sameAs: 'https://booksandideas.net/_Makaremi-Chowra_',
+    };
   } else {
     baseNode.author = { '@id': 'https://makaremi.com/#hassan-makaremi' };
   }

@@ -19,12 +19,30 @@ export function BookMetadataCard({ book, translation, locale }: BookMetadataCard
   const year = book.publication_year;
   const isbn = book.isbn_13 || 'N/A';
 
+  const authorApa =
+    book.editorial_role === 'related_family_heritage'
+      ? 'Makaremi, C.'
+      : book.editorial_role === 'series_director' && book.original_author_name
+        ? `${book.original_author_name} (Dir. H. Makaremi)`
+        : book.slug === 'lacan-seminar-3-psychoses' || book.editorial_role === 'translator'
+          ? 'Lacan, J. (Trans. H. Makaremi)'
+          : 'Makaremi, H.';
+
+  const authorFull =
+    book.editorial_role === 'related_family_heritage'
+      ? book.original_author_name || 'Chowra Makaremi'
+      : book.editorial_role === 'series_director' && book.original_author_name
+        ? `${book.original_author_name} (Scientific Dir. Hassan Makaremi)`
+        : book.slug === 'lacan-seminar-3-psychoses' || book.editorial_role === 'translator'
+          ? 'Jacques Lacan (Trans. Hassan Makaremi)'
+          : 'Hassan Makaremi';
+
   const citations: Record<string, string> = {
-    APA: `Makaremi, H. (${year}). ${title}. ${city}: ${publisher}.`,
-    MLA: `Makaremi, Hassan. ${title}. ${publisher}, ${year}.`,
-    Chicago: `Makaremi, Hassan. ${title}. ${city}: ${publisher}, ${year}.`,
+    APA: `${authorApa} (${year}). ${title}. ${city}: ${publisher}.`,
+    MLA: `${authorFull}. ${title}. ${publisher}, ${year}.`,
+    Chicago: `${authorFull}. ${title}. ${city}: ${publisher}, ${year}.`,
     BibTeX: `@book{makaremi${year}${book.slug.replace(/[^a-zA-Z0-9]/g, '')},
-  author    = {Hassan Makaremi},
+  author    = {${authorFull}},
   title     = {${title}},
   year      = {${year}},
   publisher = {${publisher}},
@@ -71,6 +89,28 @@ export function BookMetadataCard({ book, translation, locale }: BookMetadataCard
           <dd className="font-bold text-[var(--foreground)] mt-0.5">{book.page_count || '—'}</dd>
         </div>
       </dl>
+
+      {book.editions && book.editions.length > 1 && (
+        <div className="border-t border-[var(--border-subtle)] pt-4 space-y-2">
+          <span className="text-[11px] font-bold text-[var(--foreground-muted)] block">
+            {tx('چاپ‌ها و ناشران ثبت‌شده این اثر:', 'Éditions répertoriées :', 'Registered Editions & Publishers:')}
+          </span>
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-xs">
+            {book.editions.map((ed) => (
+              <div
+                key={ed.id}
+                className="p-2.5 rounded-xl bg-[var(--surface-sunken)] border border-[var(--border-subtle)] space-y-0.5"
+              >
+                <p className="font-bold text-[var(--foreground)]">{ed.label[locale]}</p>
+                <p className="text-[11px] text-[var(--foreground-muted)]">
+                  {ed.publisher_name} {ed.publication_year ? `• ${ed.publication_year}` : ''}{' '}
+                  {ed.isbn_13 ? `• ISBN: ${ed.isbn_13}` : ''}
+                </p>
+              </div>
+            ))}
+          </div>
+        </div>
+      )}
 
       {/* Academic Citation Formats */}
       <div className="border-t border-[var(--border-subtle)] pt-4 space-y-2">

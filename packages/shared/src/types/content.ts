@@ -79,6 +79,20 @@ export interface BookGeoLinks {
   international: Array<{ platform: string; url: string; label: string }>;
 }
 
+export interface BookEditionVariant {
+  id: string;
+  label: { fa: string; fr: string; en: string };
+  publisher_name?: string;
+  publication_city?: string;
+  publication_year?: number;
+  isbn_13?: string | null;
+  front_cover_url?: string | null;
+  back_cover_url?: string | null;
+  spine_image_url?: string | null;
+  has_real_spine?: boolean;
+  direction?: 'rtl' | 'ltr';
+}
+
 export interface BookTranslation {
   id: string;
   books_id: string;
@@ -106,6 +120,13 @@ export interface Book {
   cover_3d_spine_id?: string | null;
   cover_3d_back_id?: string | null;
   cover_image_url?: string | null;
+  back_cover_url?: string | null;
+  spine_image_url?: string | null;
+  has_real_spine?: boolean;
+  editorial_role?: 'author' | 'translator' | 'series_director' | 'related_family_heritage';
+  editorial_role_label?: { fa: string; fr: string; en: string } | null;
+  original_author_name?: string | null;
+  editions?: BookEditionVariant[];
   pdf_urls?: string[];
   genres?: string[];
   genre_key?: string | null;

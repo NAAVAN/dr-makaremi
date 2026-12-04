@@ -73,7 +73,9 @@ export function BooksInteractiveCatalog({ books, locale }: BooksInteractiveCatal
 
   const [selectedGenre, setSelectedGenre] = useState<'all' | BookGenreKey>('all');
   const [spotlightSlug, setSpotlightSlug] = useState<string>(
-    books[0]?.slug || 'lacan-seminar-3-psychoses'
+    books.find((b) => Boolean(b.cover_image_url && b.back_cover_url))?.slug ||
+      books[0]?.slug ||
+      'lacan-seminar-3-psychoses'
   );
   const [showInlineReader, setShowInlineReader] = useState<boolean>(false);
   const [showOriginalIds, setShowOriginalIds] = useState<Record<string, boolean>>({});
@@ -143,6 +145,15 @@ export function BooksInteractiveCatalog({ books, locale }: BooksInteractiveCatal
                 <span className="px-3 py-1 rounded-full bg-amber-500/15 text-amber-800 dark:text-amber-300 border border-amber-500/30 font-bold">
                   {spotlightProfile.genreLabel[locale]}
                 </span>
+                {spotlightBook.editions && spotlightBook.editions.length > 1 && (
+                  <span className="px-2.5 py-1 rounded-full bg-teal-500/15 text-teal-900 dark:text-teal-300 border border-teal-500/30 font-bold">
+                    {tx(
+                      `${spotlightBook.editions.length} چاپ / ناشر در ویترین`,
+                      `${spotlightBook.editions.length} éditions disponibles`,
+                      `${spotlightBook.editions.length} Publisher Editions`
+                    )}
+                  </span>
+                )}
                 <span className="px-2.5 py-1 rounded-full bg-[var(--surface-card)] border border-[var(--border-subtle)] font-mono text-[var(--foreground-muted)]">
                   {spotlightBook.publication_year} • {spotlightTrans?.publisher_name}
                 </span>
@@ -150,6 +161,19 @@ export function BooksInteractiveCatalog({ books, locale }: BooksInteractiveCatal
                   {spotlightBook.page_count || 240} {tx('صفحه', 'p.', 'pp.')} ({spotlightProfile.spineWidthMm} mm)
                 </span>
               </div>
+
+              {spotlightBook.editorial_role_label?.[locale] && (
+                <div
+                  className={`inline-flex items-center gap-2 px-3 py-1.5 rounded-xl text-xs font-bold border ${
+                    spotlightBook.editorial_role === 'related_family_heritage'
+                      ? 'bg-rose-500/10 text-rose-900 dark:text-rose-300 border-rose-500/30'
+                      : 'bg-emerald-500/10 text-emerald-900 dark:text-emerald-300 border-emerald-500/30'
+                  }`}
+                >
+                  <span>✦</span>
+                  <span>{spotlightBook.editorial_role_label[locale]}</span>
+                </div>
+              )}
 
               <div className="space-y-2">
                 <h2 className="text-2xl sm:text-3xl font-black text-[var(--foreground)] leading-snug">
@@ -365,11 +389,16 @@ export function BooksInteractiveCatalog({ books, locale }: BooksInteractiveCatal
                     compact
                   />
 
-                  <div className="flex items-center justify-between gap-2">
+                  <div className="flex items-center justify-between gap-2 flex-wrap">
                     <span className="text-[10px] font-bold px-2.5 py-0.5 rounded-full bg-[var(--surface-sunken)] border border-[var(--border-subtle)] text-[var(--primary)]">
                       {prof.genreLabel[locale]}
                     </span>
                     <div className="flex items-center gap-1.5 text-[11px] font-mono text-[var(--foreground-muted)] tabular-nums shrink-0">
+                      {b.editions && b.editions.length > 1 && (
+                        <span className="px-1.5 py-0.5 rounded bg-teal-500/15 text-teal-800 dark:text-teal-300 font-sans font-bold">
+                          {tx(`${b.editions.length} چاپ`, `${b.editions.length} éd.`, `${b.editions.length} ed.`)}
+                        </span>
+                      )}
                       <span className="px-1.5 py-0.5 rounded bg-amber-500/10 text-amber-800 dark:text-amber-300">
                         {prof.direction.toUpperCase()}
                       </span>
@@ -377,20 +406,47 @@ export function BooksInteractiveCatalog({ books, locale }: BooksInteractiveCatal
                     </div>
                   </div>
 
-                  <div dir={activeDir} className="space-y-2">
-                    <h2 className="text-lg font-bold text-[var(--foreground)] group-hover:text-[var(--primary)] transition-colors break-words">
-                      <Link href={`/${locale}/books/${b.slug}`}>
-                        {displayTitle}
-                      </Link>
-                    </h2>
-                    {displaySubtitle && (
-                      <p className="text-xs text-[var(--foreground-muted)] font-medium break-words">
-                        {displaySubtitle}
-                      </p>
-                    )}
-                    <p className="text-xs text-[var(--foreground-muted)] line-clamp-3 leading-relaxed break-words">
-                      {displaySynopsis}
+                  {b.editorial_role_label?.[locale] && (
+                    <p
+                      className={`text-[11px] font-bold px-2.5 py-1 rounded-lg border leading-relaxed ${
+                        b.editorial_role === 'related_family_heritage'
+                          ? 'bg-rose-500/10 text-rose-800 dark:text-rose-300 border-rose-500/25'
+                          : 'bg-emerald-500/10 text-emerald-800 dark:text-emerald-300 border-emerald-500/25'
+                      }`}
+                    >
+                      {b.editorial_role_label[locale]}
                     </p>
+                  )}
+
+                  <div className="flex items-start gap-3.5" dir={activeDir}>
+                    {(b.cover_image_url || b.back_cover_url) && (
+                      <Link
+                        href={`/${locale}/books/${b.slug}`}
+                        className="shrink-0 w-16 sm:w-20 aspect-[2/3] rounded-lg overflow-hidden border border-[var(--border-subtle)] shadow-sm bg-stone-900 group-hover:scale-[1.03] transition-transform"
+                      >
+                        <img
+                          src={(b.cover_image_url || b.back_cover_url) ?? ''}
+                          alt={displayTitle}
+                          loading="lazy"
+                          className="w-full h-full object-cover"
+                        />
+                      </Link>
+                    )}
+                    <div className="space-y-2 min-w-0 flex-1">
+                      <h2 className="text-lg font-bold text-[var(--foreground)] group-hover:text-[var(--primary)] transition-colors break-words leading-snug">
+                        <Link href={`/${locale}/books/${b.slug}`}>
+                          {displayTitle}
+                        </Link>
+                      </h2>
+                      {displaySubtitle && (
+                        <p className="text-xs text-[var(--foreground-muted)] font-medium break-words">
+                          {displaySubtitle}
+                        </p>
+                      )}
+                      <p className="text-xs text-[var(--foreground-muted)] line-clamp-3 leading-relaxed break-words">
+                        {displaySynopsis}
+                      </p>
+                    </div>
                   </div>
                 </div>
 

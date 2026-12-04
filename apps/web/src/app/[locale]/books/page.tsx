@@ -21,19 +21,21 @@ export async function generateMetadata({
   if (!isValidLocale(locale)) return {};
   const isFa = locale === 'fa';
   const isFr = locale === 'fr';
+  const books = await getBooks(locale);
+  const count = books.length;
   return buildTrilingualMetadata({
     locale,
     path: '/books',
     title: isFa
-      ? 'کتاب‌خانه دیجیتال و ۲۵ عنوان کتاب دکتر حسن مکارمی (ویترین 3D)'
+      ? `کتاب‌خانه دیجیتال و ${count} عنوان کتاب دکتر حسن مکارمی (ویترین 3D)`
       : isFr
-        ? 'Bibliothèque 3D & 25 Livres du Dr Hassan Makaremi'
-        : '3D Digital Library & 25 Books by Dr. Hassan Makaremi',
+        ? `Bibliothèque 3D & ${count} Livres du Dr Hassan Makaremi`
+        : `3D Digital Library & ${count} Books by Dr. Hassan Makaremi`,
     description: isFa
-      ? 'مجموعه کامل ۲۵ عنوان کتاب تألیفی و ترجمه ژاک لکان در ۸ ژانر تخصصی همراه با کتاب‌خوان ورق‌خور سه‌بعدی و شناسنامه کتاب‌شناختی.'
+      ? `مجموعه کامل ${count} عنوان کتاب تألیفی، ترجمه و درس‌گفتارهای لکانی در ۸ ژانر تخصصی همراه با ویترین سه‌بعدی جلد واقعی و شناسنامه کتاب‌شناختی.`
       : isFr
-        ? 'Collection complète de 25 ouvrages de psychanalyse lacanienne, études sur Hafez, stratégie culturelle, poésie et romans.'
-        : 'Complete catalogue of 25 books on Lacanian psychoanalysis, Hafezology, cultural strategy, calligraphy, poetry, and memoirs.',
+        ? `Collection complète de ${count} ouvrages de psychanalyse lacanienne, études sur Hafez, stratégie culturelle, poésie et mémoires.`
+        : `Complete catalogue of ${count} books on Lacanian psychoanalysis, Hafezology, cultural strategy, calligraphy, poetry, and memoirs.`,
   });
 }
 

@@ -143,10 +143,23 @@ export default async function BookDetailPage({
 
         {/* Right Column: Book Identity & Actions */}
         <div className="lg:col-span-7 space-y-6">
-          <div className="space-y-2">
-            <span className="text-xs font-mono uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-[var(--surface-sunken)] border border-[var(--border-subtle)] font-bold text-[var(--primary)]">
-              {book.pillar.replace('_', ' ')}
-            </span>
+          <div className="space-y-2.5">
+            <div className="flex flex-wrap items-center gap-2">
+              <span className="text-xs font-mono uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-[var(--surface-sunken)] border border-[var(--border-subtle)] font-bold text-[var(--primary)]">
+                {book.pillar.replace('_', ' ')}
+              </span>
+              {book.editorial_role_label?.[locale] && (
+                <span
+                  className={`text-xs px-3 py-0.5 rounded-full font-bold border ${
+                    book.editorial_role === 'related_family_heritage'
+                      ? 'bg-rose-500/10 text-rose-900 dark:text-rose-300 border-rose-500/30'
+                      : 'bg-emerald-500/10 text-emerald-900 dark:text-emerald-300 border-emerald-500/30'
+                  }`}
+                >
+                  {book.editorial_role_label[locale]}
+                </span>
+              )}
+            </div>
 
             {/* STRICT SINGLE H1 PER PAGE */}
             <h1 className="text-2xl sm:text-4xl font-black text-[var(--foreground)] tracking-tight leading-tight">

@@ -1,0 +1,265 @@
+{
+  "regards-croises-calligraphie": {
+    "frontUrl": "/images/books/regards-croises-calligraphie/front.webp",
+    "backUrl": "/images/books/regards-croises-calligraphie/back.webp",
+    "spineUrl": "/images/books/regards-croises-calligraphie/spine-bg.webp",
+    "hasRealSpine": false,
+    "editions": []
+  },
+  "ketab-daftar-khaterat": {
+    "frontUrl": "/images/books/ketab-daftar-khaterat/front.webp",
+    "backUrl": "/images/books/ketab-daftar-khaterat/back.webp",
+    "spineUrl": "/images/books/ketab-daftar-khaterat/spine.webp",
+    "hasRealSpine": true,
+    "editions": []
+  },
+  "mutation-culturelle-livre-de-reference2-les-haras-nation": {
+    "frontUrl": null,
+    "backUrl": "/images/books/mutation-culturelle-livre-de-reference2-les-haras-nation/back.webp",
+    "spineUrl": "/images/books/mutation-culturelle-livre-de-reference2-les-haras-nation/spine-bg.webp",
+    "hasRealSpine": false,
+    "editions": []
+  },
+  "piano-with-four-hands": {
+    "frontUrl": "/images/books/piano-with-four-hands/front.webp",
+    "backUrl": "/images/books/piano-with-four-hands/back.webp",
+    "spineUrl": "/images/books/piano-with-four-hands/spine-bg.webp",
+    "hasRealSpine": false,
+    "editions": [
+      {
+        "id": "gardoon-berlin",
+        "frontUrl": "/images/books/piano-with-four-hands/front-gardoon-berlin.webp",
+        "backUrl": "/images/books/piano-with-four-hands/back-gardoon-berlin.webp",
+        "spineUrl": "/images/books/piano-with-four-hands/spine-bg.webp",
+        "hasRealSpine": false
+      },
+      {
+        "id": "harmattan-paris",
+        "frontUrl": null,
+        "backUrl": "/images/books/piano-with-four-hands/back-harmattan-paris.webp",
+        "spineUrl": "/images/books/piano-with-four-hands/spine-bg.webp",
+        "hasRealSpine": false
+      }
+    ]
+  },
+  "listening-differently-to-hafez": {
+    "frontUrl": "/images/books/listening-differently-to-hafez/front.webp",
+    "backUrl": "/images/books/listening-differently-to-hafez/back.webp",
+    "spineUrl": "/images/books/listening-differently-to-hafez/spine-bg.webp",
+    "hasRealSpine": false,
+    "editions": []
+  },
+  "another-look-at-secret-of-hafez": {
+    "frontUrl": "/images/books/another-look-at-secret-of-hafez/front.webp",
+    "backUrl": null,
+    "spineUrl": "/images/books/another-look-at-secret-of-hafez/spine-bg.webp",
+    "hasRealSpine": false,
+    "editions": [
+      {
+        "id": "hs-london-ed1",
+        "frontUrl": "/images/books/another-look-at-secret-of-hafez/front-hs-london-ed1.webp",
+        "backUrl": null,
+        "spineUrl": "/images/books/another-look-at-secret-of-hafez/spine-bg.webp",
+        "hasRealSpine": false
+      },
+      {
+        "id": "hs-london-ed2",
+        "frontUrl": "/images/books/another-look-at-secret-of-hafez/front-hs-london-ed2.webp",
+        "backUrl": null,
+        "spineUrl": "/images/books/another-look-at-secret-of-hafez/spine-bg.webp",
+        "hasRealSpine": false
+      }
+    ]
+  },
+  "geography-of-vakil-bazaar-mamdali": {
+    "frontUrl": "/images/books/geography-of-vakil-bazaar-mamdali/front.webp",
+    "backUrl": "/images/books/geography-of-vakil-bazaar-mamdali/back.webp",
+    "spineUrl": "/images/books/geography-of-vakil-bazaar-mamdali/spine-bg.webp",
+    "hasRealSpine": false,
+    "editions": []
+  },
+  "cultural-land-of-iran": {
+    "frontUrl": "/images/books/cultural-land-of-iran/front.webp",
+    "backUrl": "/images/books/cultural-land-of-iran/back.webp",
+    "spineUrl": "/images/books/cultural-land-of-iran/spine-bg.webp",
+    "hasRealSpine": false,
+    "editions": []
+  },
+  "listening-differently-to-past": {
+    "frontUrl": "/images/books/listening-differently-to-past/front.webp",
+    "backUrl": "/images/books/listening-differently-to-past/back.webp",
+    "spineUrl": "/images/books/listening-differently-to-past/spine-bg.webp",
+    "hasRealSpine": false,
+    "editions": []
+  },
+  "ce-jardin-tu-es-en-lair": {
+    "frontUrl": "/images/books/ce-jardin-tu-es-en-lair/front.webp",
+    "backUrl": "/images/books/ce-jardin-tu-es-en-lair/back.webp",
+    "spineUrl": "/images/books/ce-jardin-tu-es-en-lair/spine-bg.webp",
+    "hasRealSpine": false,
+    "editions": []
+  },
+  "pathology-of-fragmentation-death-drive": {
+    "frontUrl": "/images/books/pathology-of-fragmentation-death-drive/front.webp",
+    "backUrl": "/images/books/pathology-of-fragmentation-death-drive/back.webp",
+    "spineUrl": "/images/books/pathology-of-fragmentation-death-drive/spine-bg.webp",
+    "hasRealSpine": false,
+    "editions": []
+  },
+  "television-lacan": {
+    "frontUrl": "/images/books/television-lacan/front.webp",
+    "backUrl": "/images/books/television-lacan/back.webp",
+    "spineUrl": "/images/books/television-lacan/spine-bg.webp",
+    "hasRealSpine": false,
+    "editions": []
+  },
+  "hafez-par-hafez": {
+    "frontUrl": "/images/books/hafez-par-hafez/front.webp",
+    "backUrl": "/images/books/hafez-par-hafez/back.webp",
+    "spineUrl": "/images/books/hafez-par-hafez/spine.webp",
+    "hasRealSpine": true,
+    "editions": []
+  },
+  "mutation-culturelle-livre-de-reference-les-haras-nationa": {
+    "frontUrl": "/images/books/mutation-culturelle-livre-de-reference-les-haras-nationa/front.webp",
+    "backUrl": "/images/books/mutation-culturelle-livre-de-reference-les-haras-nationa/back.webp",
+    "spineUrl": "/images/books/mutation-culturelle-livre-de-reference-les-haras-nationa/spine-bg.webp",
+    "hasRealSpine": false,
+    "editions": []
+  },
+  "document-de-reference-numero-3": {
+    "frontUrl": "/images/books/document-de-reference-numero-3/front.webp",
+    "backUrl": "/images/books/document-de-reference-numero-3/back.webp",
+    "spineUrl": "/images/books/document-de-reference-numero-3/spine-bg.webp",
+    "hasRealSpine": false,
+    "editions": []
+  },
+  "empathies-of-a-psychoanalyst": {
+    "frontUrl": "/images/books/empathies-of-a-psychoanalyst/front.webp",
+    "backUrl": "/images/books/empathies-of-a-psychoanalyst/back.webp",
+    "spineUrl": "/images/books/empathies-of-a-psychoanalyst/spine-bg.webp",
+    "hasRealSpine": false,
+    "editions": []
+  },
+  "listening-differently-in-psychoanalysis": {
+    "frontUrl": "/images/books/listening-differently-in-psychoanalysis/front.webp",
+    "backUrl": "/images/books/listening-differently-in-psychoanalysis/back.webp",
+    "spineUrl": "/images/books/listening-differently-in-psychoanalysis/spine-bg.webp",
+    "hasRealSpine": false,
+    "editions": []
+  },
+  "strategic-perspectives-future-iran": {
+    "frontUrl": "/images/books/strategic-perspectives-future-iran/front.webp",
+    "backUrl": null,
+    "spineUrl": "/images/books/strategic-perspectives-future-iran/spine.webp",
+    "hasRealSpine": true,
+    "editions": [
+      {
+        "id": "hs-london",
+        "frontUrl": "/images/books/strategic-perspectives-future-iran/front-hs-london.webp",
+        "backUrl": null,
+        "spineUrl": "/images/books/strategic-perspectives-future-iran/spine.webp",
+        "hasRealSpine": false
+      },
+      {
+        "id": "forough-cologne",
+        "frontUrl": "/images/books/strategic-perspectives-future-iran/front-forough-cologne.webp",
+        "backUrl": null,
+        "spineUrl": "/images/books/strategic-perspectives-future-iran/spine-forough-cologne.webp",
+        "hasRealSpine": true
+      }
+    ]
+  },
+  "strategic-look-at-transition": {
+    "frontUrl": "/images/books/strategic-look-at-transition/front.webp",
+    "backUrl": null,
+    "spineUrl": "/images/books/strategic-look-at-transition/spine.webp",
+    "hasRealSpine": true,
+    "editions": [
+      {
+        "id": "hs-ed2",
+        "frontUrl": "/images/books/strategic-look-at-transition/front-hs-ed2.webp",
+        "backUrl": null,
+        "spineUrl": "/images/books/strategic-look-at-transition/spine-hs-ed2.webp",
+        "hasRealSpine": true
+      },
+      {
+        "id": "hs-ed1",
+        "frontUrl": "/images/books/strategic-look-at-transition/front-hs-ed1.webp",
+        "backUrl": null,
+        "spineUrl": "/images/books/strategic-look-at-transition/spine-hs-ed1.webp",
+        "hasRealSpine": true
+      }
+    ]
+  },
+  "iran-way-out-of-deadlock": {
+    "frontUrl": "/images/books/iran-way-out-of-deadlock/front.webp",
+    "backUrl": "/images/books/iran-way-out-of-deadlock/back.webp",
+    "spineUrl": "/images/books/iran-way-out-of-deadlock/spine-bg.webp",
+    "hasRealSpine": false,
+    "editions": []
+  },
+  "lacan-foundational-lectures-1": {
+    "frontUrl": "/images/books/lacan-foundational-lectures-1/front.webp",
+    "backUrl": "/images/books/lacan-foundational-lectures-1/back.webp",
+    "spineUrl": "/images/books/lacan-foundational-lectures-1/spine-bg.webp",
+    "hasRealSpine": false,
+    "editions": []
+  },
+  "commentary-on-lacan-television-2": {
+    "frontUrl": "/images/books/commentary-on-lacan-television-2/front.webp",
+    "backUrl": "/images/books/commentary-on-lacan-television-2/back.webp",
+    "spineUrl": "/images/books/commentary-on-lacan-television-2/spine-bg.webp",
+    "hasRealSpine": false,
+    "editions": []
+  },
+  "how-a-lacanian-psychoanalyst-works-3": {
+    "frontUrl": "/images/books/how-a-lacanian-psychoanalyst-works-3/front.webp",
+    "backUrl": "/images/books/how-a-lacanian-psychoanalyst-works-3/back.webp",
+    "spineUrl": "/images/books/how-a-lacanian-psychoanalyst-works-3/spine-bg.webp",
+    "hasRealSpine": false,
+    "editions": []
+  },
+  "intro-to-reading-lacan-vol1-dor": {
+    "frontUrl": "/images/books/intro-to-reading-lacan-vol1-dor/front.webp",
+    "backUrl": "/images/books/intro-to-reading-lacan-vol1-dor/back.webp",
+    "spineUrl": "/images/books/intro-to-reading-lacan-vol1-dor/spine-bg.webp",
+    "hasRealSpine": false,
+    "editions": []
+  },
+  "intro-to-reading-lacan-vol2-dor": {
+    "frontUrl": "/images/books/intro-to-reading-lacan-vol2-dor/front.webp",
+    "backUrl": "/images/books/intro-to-reading-lacan-vol2-dor/back.webp",
+    "spineUrl": "/images/books/intro-to-reading-lacan-vol2-dor/spine.webp",
+    "hasRealSpine": true,
+    "editions": []
+  },
+  "structure-and-psychoanalytic-diagnosis-dor": {
+    "frontUrl": "/images/books/structure-and-psychoanalytic-diagnosis-dor/front.webp",
+    "backUrl": null,
+    "spineUrl": "/images/books/structure-and-psychoanalytic-diagnosis-dor/spine-bg.webp",
+    "hasRealSpine": false,
+    "editions": []
+  },
+  "oedipus-most-important-concept-nasio": {
+    "frontUrl": "/images/books/oedipus-most-important-concept-nasio/front.webp",
+    "backUrl": "/images/books/oedipus-most-important-concept-nasio/back.webp",
+    "spineUrl": "/images/books/oedipus-most-important-concept-nasio/spine-bg.webp",
+    "hasRealSpine": false,
+    "editions": []
+  },
+  "five-lectures-on-lacan-theory-nasio": {
+    "frontUrl": "/images/books/five-lectures-on-lacan-theory-nasio/front.webp",
+    "backUrl": "/images/books/five-lectures-on-lacan-theory-nasio/back.webp",
+    "spineUrl": "/images/books/five-lectures-on-lacan-theory-nasio/spine-bg.webp",
+    "hasRealSpine": false,
+    "editions": []
+  },
+  "le-cahier-d-aziz-chowra-makaremi": {
+    "frontUrl": "/images/books/le-cahier-d-aziz-chowra-makaremi/front.webp",
+    "backUrl": "/images/books/le-cahier-d-aziz-chowra-makaremi/back.webp",
+    "spineUrl": "/images/books/le-cahier-d-aziz-chowra-makaremi/spine-bg.webp",
+    "hasRealSpine": false,
+    "editions": []
+  }
+}

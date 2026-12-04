@@ -45,6 +45,10 @@ import {
   loadCustomStudioWorks,
   loadWorkEnrichmentsMap,
 } from './studio/overlays';
+import {
+  NEW_RESTORED_BOOKS,
+  RESTORED_BOOK_COVER_OVERLAYS,
+} from './books/restored-books-data';
 import { getSyncTrainingSnapshot } from './rag/training-store';
 import {
   getDynamicTranslationOverridesSync,
@@ -517,18 +521,54 @@ function buildBooksCollection(): Book[] {
     .map((d, i) => buildCustomBookFromDraft(d, i + 1));
   const vaultBooks = loadVaultBooks();
   const existingSlugs = new Set(vaultBooks.map((b) => b.slug));
+  const supplementalPool = [...SUPPLEMENTAL_BOOKS, ...NEW_RESTORED_BOOKS].filter(
+    (b) => !existingSlugs.has(b.slug)
+  );
+  const allKnownSlugs = new Set([
+    ...existingSlugs,
+    ...supplementalPool.map((b) => b.slug),
+  ]);
+
   const merged = [
-    ...customBooks.filter((b) => !existingSlugs.has(b.slug)),
+    ...customBooks.filter((b) => !allKnownSlugs.has(b.slug)),
     ...SUPPLEMENTAL_BOOKS.filter((b) => !existingSlugs.has(b.slug)),
+    ...NEW_RESTORED_BOOKS.filter((b) => !existingSlugs.has(b.slug)),
     ...vaultBooks,
   ].map((b) => {
     const withPack = mergePackTranslationsForItem(b, 'books', 'books_id', packBooks);
+    const restoredOverlay = RESTORED_BOOK_COVER_OVERLAYS[b.slug];
+    // Strip dead legacy www.makaremi.com/wp-content/uploads URLs when no local restored cover exists
+    const sanitizedVaultCover =
+      withPack.cover_image_url &&
+      /^https?:\/\/(www\.)?makaremi\.com\/wp-content\//i.test(withPack.cover_image_url)
+        ? null
+        : withPack.cover_image_url;
+
+    const withRestored: Book = restoredOverlay
+      ? {
+          ...withPack,
+          ...restoredOverlay,
+          cover_image_url:
+            restoredOverlay.cover_image_url !== undefined
+              ? restoredOverlay.cover_image_url
+              : sanitizedVaultCover,
+        }
+      : {
+          ...withPack,
+          cover_image_url: sanitizedVaultCover,
+        };
+
     const enrich = enrichments[`books:${b.slug}`];
-    if (!enrich) return withPack;
+    if (!enrich) return withRestored;
     return {
-      ...withPack,
-      cover_image_url: enrich.bookCoverOverrides?.frontCoverDataUrl || withPack.cover_image_url,
-      translations: (withPack.translations || []).map((tr, idx) =>
+      ...withRestored,
+      cover_image_url:
+        enrich.bookCoverOverrides?.frontCoverDataUrl || withRestored.cover_image_url,
+      back_cover_url:
+        enrich.bookCoverOverrides?.backCoverDataUrl || withRestored.back_cover_url,
+      spine_image_url:
+        enrich.bookCoverOverrides?.spineImageDataUrl || withRestored.spine_image_url,
+      translations: (withRestored.translations || []).map((tr, idx) =>
         idx === 0 && enrich.links.length > 0
           ? {
             ...tr,

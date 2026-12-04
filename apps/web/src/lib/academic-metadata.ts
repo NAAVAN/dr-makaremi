@@ -125,12 +125,18 @@ export function buildBookAcademicMeta(
   const publisher = sanitizeMetaString(trans?.publisher_name || 'Publisher');
   const isbn = sanitizeMetaString(book.isbn_13 || '');
 
+  const citationAuthor =
+    book.slug === 'lacan-seminar-3-psychoses' || book.editorial_role === 'translator'
+      ? `${book.original_author_name || 'Lacan, Jacques'}; Makaremi, Hassan (Translator)`
+      : book.editorial_role === 'series_director'
+        ? `${book.original_author_name || 'Dor, Joël'}; Makaremi, Hassan (Scientific Director)`
+        : book.editorial_role === 'related_family_heritage'
+          ? book.original_author_name || 'Makaremi, Chowra'
+          : 'Makaremi, Hassan';
+
   const meta: Record<string, string> = {
     citation_title: title,
-    citation_author:
-      book.slug === 'lacan-seminar-3-psychoses'
-        ? 'Lacan, Jacques; Makaremi, Hassan (Translator)'
-        : 'Makaremi, Hassan',
+    citation_author: citationAuthor,
     citation_author_institution: 'Sorbonne University',
     citation_publication_date: pubYear,
     citation_online_date: pubYear,
@@ -141,7 +147,10 @@ export function buildBookAcademicMeta(
     citation_publisher: publisher,
 
     'DC.title': title,
-    'DC.creator': 'Dr. Hassan Makaremi',
+    'DC.creator':
+      book.editorial_role === 'related_family_heritage'
+        ? book.original_author_name || 'Dr. Chowra Makaremi'
+        : 'Dr. Hassan Makaremi',
     'DC.subject': `Book, ${book.pillar}`,
     'DC.description': summary,
     'DC.publisher': publisher,
