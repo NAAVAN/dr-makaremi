@@ -45,6 +45,40 @@ FNAME_RE = re.compile(
     re.IGNORECASE,
 )
 
+# Prefer sticker-free clean variants when both exist in the drop-in folder
+PACK2_PREFERRED_OVERRIDES = {
+    ("le-cahier-d-aziz-chowra-makaremi", "back"): "05__le-cahier-d-aziz-chowra-makaremi__back. قطع جیبی.jpeg",
+}
+
+
+def make_pure_spine_bg(front_im, back_im, is_rtl):
+    """Synthesize a pure, text-free, cylindrical-shaded binding cloth spine texture."""
+    import numpy as np
+    samples = []
+    if front_im is not None:
+        arr = np.asarray(front_im.convert("RGB"), dtype=np.float32)
+        w = arr.shape[1]
+        # Binding edge of front cover: right edge for RTL, left edge for LTR (outer 3.5% strip)
+        strip = arr[:, int(w * 0.965) :] if is_rtl else arr[:, : int(w * 0.035)]
+        samples.append(strip.reshape(-1, 3))
+    if back_im is not None:
+        arr = np.asarray(back_im.convert("RGB"), dtype=np.float32)
+        w = arr.shape[1]
+        # Binding edge of back cover: left edge for RTL, right edge for LTR (outer 3.5% strip)
+        strip = arr[:, : int(w * 0.035)] if is_rtl else arr[:, int(w * 0.965) :]
+        samples.append(strip.reshape(-1, 3))
+    merged = np.concatenate(samples, axis=0)
+    base_rgb = np.median(merged, axis=0)
+    h, sw = 1800, 180
+    x = np.linspace(-1.0, 1.0, sw)[None, :, None]
+    shade = 0.86 + 0.14 * np.cos(x * 1.15)
+    canvas = np.clip(base_rgb[None, None, :] * shade, 0, 255)
+    # Subtle linen micro-grain
+    rng = np.random.default_rng(42)
+    grain = rng.normal(0, 1.8, (h, sw, 1))
+    canvas = np.clip(canvas + grain, 0, 255).astype(np.uint8)
+    return Image.fromarray(canvas)
+
 QA_DIR = r"C:\Users\Acer\.gemini\antigravity\brain\dee33ca8-8211-48b8-b73d-9681c717f163\scratch\gemini_qa"
 
 LANDSCAPE_SLUGS = {"regards-croises-calligraphie"}
@@ -83,9 +117,23 @@ def main():
     for fn in files:
         m = FNAME_RE.match(fn)
         if not m:
-            print(f"SKIPPED (unmatched pattern): {fn}")
-            continue
-        slug, side, _ext = m.group(1).lower(), m.group(2).lower(), m.group(3)
+            # Allow explicitly preferred override filenames (e.g., sticker-free pocket variant)
+            matched_override = None
+            for (o_slug, o_side), o_fn in PACK2_PREFERRED_OVERRIDES.items():
+                if fn == o_fn:
+                    matched_override = (o_slug, o_side)
+                    break
+            if not matched_override:
+                print(f"SKIPPED (unmatched pattern): {fn}")
+                continue
+            slug, side = matched_override
+        else:
+            slug, side, _ext = m.group(1).lower(), m.group(2).lower(), m.group(3)
+            # Skip non-preferred file if preferred clean override exists in same folder
+            pref = PACK2_PREFERRED_OVERRIDES.get((slug, side))
+            if pref and os.path.exists(os.path.join(drop_in_dir, pref)) and fn != pref:
+                print(f"SKIPPED (superseded by clean variant '{pref}'): {fn}")
+                continue
         src_path = os.path.join(drop_in_dir, fn)
         bdir = os.path.join(PUBLIC_BOOKS_DIR, slug)
         os.makedirs(bdir, exist_ok=True)
@@ -105,9 +153,16 @@ def main():
         rel_url = f"/images/books/{slug}/{side}.webp"
         qa_items.append((f"{slug[:24]} [{side}]", im.copy()))
 
-        # Keep multi-edition Berlin Gardoon front in sync when piano-with-four-hands__front is updated
+        # Keep multi-edition Berlin Gardoon front/back in sync with default piano-with-four-hands cover
         if slug == "piano-with-four-hands" and side == "front":
             im.save(os.path.join(bdir, "front-gardoon-berlin.webp"), "WEBP", quality=90, method=6)
+        elif slug == "piano-with-four-hands" and side == "back-gardoon-berlin":
+            im.save(os.path.join(bdir, "back.webp"), "WEBP", quality=90, method=6)
+            entry_sync = manifest.setdefault(
+                slug,
+                {"frontUrl": None, "backUrl": None, "spineUrl": None, "hasRealSpine": False, "editions": []},
+            )
+            entry_sync["backUrl"] = "/images/books/piano-with-four-hands/back.webp"
 
         entry = manifest.setdefault(
             slug,
@@ -126,13 +181,13 @@ def main():
                 if ed.get("id") == ed_id:
                     ed[f"{ed_kind}Url"] = rel_url
 
-        if not entry.get("hasRealSpine") and side in ("front", "back"):
+        if not entry.get("hasRealSpine") and side in ("front", "back", "back-gardoon-berlin"):
             fp = os.path.join(bdir, "front.webp")
             bp = os.path.join(bdir, "back.webp")
             f_im = Image.open(fp).convert("RGB") if os.path.exists(fp) else None
             b_im = Image.open(bp).convert("RGB") if os.path.exists(bp) else None
             if f_im or b_im:
-                sp_im = rbc.synthesize_seamless_spine_strip(f_im or b_im, b_im, slug not in LTR_SLUGS)
+                sp_im = make_pure_spine_bg(f_im, b_im, slug not in LTR_SLUGS)
                 sp_im.save(os.path.join(bdir, "spine-bg.webp"), "WEBP", quality=88, method=6)
                 entry["spineUrl"] = f"/images/books/{slug}/spine-bg.webp"
 
