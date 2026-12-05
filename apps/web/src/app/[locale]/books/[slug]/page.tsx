@@ -136,8 +136,8 @@ export default async function BookDetailPage({
 
       {/* Main Book Showcase Grid */}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
-        {/* Left Column: Interactive 3D Mesh */}
-        <div className="lg:col-span-5 flex flex-col items-center justify-center p-6 rounded-3xl bg-[var(--surface-sunken)] border border-[var(--border-subtle)]">
+        {/* Left Column: Illuminated Museum 3D Pedestal */}
+        <div className="lg:col-span-5 flex flex-col items-center justify-center p-2 sm:p-3 rounded-3xl bg-[#0D1211] border border-amber-500/30 shadow-xl">
           <Book3DShowcase book={book} translation={trans} locale={locale} />
         </div>
 

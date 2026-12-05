@@ -32,9 +32,11 @@ rbc = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(rbc)
 
 FNAME_RE = re.compile(
-    r"^(?:\d+__)?([a-z0-9-]+)__(front|back|spine|front-[a-z0-9-]+|back-[a-z0-9-]+)\.(png|jpe?g|webp)$",
+    r"^(?:\d+__)?([a-z0-9-]+)__(front|back|spine|front-[a-z0-9-]+|back-[a-z0-9-]+)(?:\.png)?\.(png|jpe?g|webp)$",
     re.IGNORECASE,
 )
+
+QA_DIR = r"C:\Users\Acer\.gemini\antigravity\brain\dee33ca8-8211-48b8-b73d-9681c717f163\scratch\gemini_qa"
 
 LANDSCAPE_SLUGS = {"regards-croises-calligraphie"}
 LTR_SLUGS = {
@@ -60,10 +62,13 @@ def main():
     manifest = json.load(open(MANIFEST_PATH, "r", encoding="utf-8")) if os.path.exists(MANIFEST_PATH) else {}
     files = sorted(os.listdir(DROP_IN_DIR))
     imported = 0
+    qa_items = []
+    os.makedirs(QA_DIR, exist_ok=True)
 
     for fn in files:
         m = FNAME_RE.match(fn)
         if not m:
+            print(f"SKIPPED (unmatched pattern): {fn}")
             continue
         slug, side, _ext = m.group(1).lower(), m.group(2).lower(), m.group(3)
         src_path = os.path.join(DROP_IN_DIR, fn)
@@ -83,6 +88,11 @@ def main():
         out_path = os.path.join(bdir, f"{side}.webp")
         im.save(out_path, "WEBP", quality=90, method=6)
         rel_url = f"/images/books/{slug}/{side}.webp"
+        qa_items.append((f"{slug[:24]} [{side}]", im.copy()))
+
+        # Keep multi-edition Berlin Gardoon front in sync when piano-with-four-hands__front is updated
+        if slug == "piano-with-four-hands" and side == "front":
+            im.save(os.path.join(bdir, "front-gardoon-berlin.webp"), "WEBP", quality=90, method=6)
 
         entry = manifest.setdefault(
             slug,
@@ -96,13 +106,11 @@ def main():
             entry["spineUrl"] = rel_url
             entry["hasRealSpine"] = True
         else:
-            # Edition variant e.g. front-harmattan-paris
             ed_kind, ed_id = side.split("-", 1)
             for ed in entry.get("editions", []):
                 if ed.get("id") == ed_id:
                     ed[f"{ed_kind}Url"] = rel_url
 
-        # Refresh synthetic hinge spine if no real photographed spine exists
         if not entry.get("hasRealSpine") and side in ("front", "back"):
             fp = os.path.join(bdir, "front.webp")
             bp = os.path.join(bdir, "back.webp")
@@ -119,6 +127,28 @@ def main():
     if imported > 0:
         with open(MANIFEST_PATH, "w", encoding="utf-8") as mf:
             json.dump(manifest, mf, ensure_ascii=False, indent=2)
+        import math
+        from PIL import ImageDraw
+        per_sheet, cols = 20, 5
+        cw, ch, lh = 440, 660, 36
+        for s_i in range(math.ceil(len(qa_items) / per_sheet)):
+            batch = qa_items[s_i * per_sheet : (s_i + 1) * per_sheet]
+            rows = math.ceil(len(batch) / cols)
+            canvas = Image.new("RGB", (cols * cw, rows * (ch + lh)), (20, 22, 28))
+            dr = ImageDraw.Draw(canvas)
+            for bi, (lbl, img) in enumerate(batch):
+                r, c = bi // cols, bi % cols
+                x0, y0 = c * cw, r * (ch + lh)
+                dr.rectangle([x0 + 2, y0 + 2, x0 + cw - 2, y0 + lh - 2], fill=(38, 52, 68))
+                dr.text((x0 + 8, y0 + 10), lbl, fill=(255, 235, 130))
+                th = img.copy()
+                th.thumbnail((cw - 16, ch - 16), Image.Resampling.LANCZOS)
+                ox = x0 + (cw - th.size[0]) // 2
+                oy = y0 + lh + (ch - th.size[1]) // 2
+                canvas.paste(th, (ox, oy))
+            sp = os.path.join(QA_DIR, f"gemini_qa_{s_i + 1}.jpg")
+            canvas.save(sp, quality=90)
+            print("GEMINI_QA_SHEET:", sp)
     print(f"DONE: {imported} Gemini-restored book cover textures imported into Digital Library.")
 
 

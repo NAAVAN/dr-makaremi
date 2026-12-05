@@ -4,8 +4,8 @@ import React, { useEffect, useState } from 'react';
 import {
   RotateCw,
   BookOpen,
-  Play,
   Pause,
+  Play,
   Sparkles,
   ArrowLeft,
   ArrowRight,
@@ -26,7 +26,7 @@ interface Book3DShowcaseProps {
 }
 
 type CameraPose = 'isometric' | 'front' | 'spine' | 'back';
-type MotionMode = 'float' | 'turntable' | 'paused';
+type MotionMode = 'slow' | 'turntable' | 'paused';
 
 export function Book3DShowcase({ book, translation, locale }: Book3DShowcaseProps) {
   const profile = getBookStudioProfile(book.slug, book.page_count || 240, book.pillar, book.genre_key);
@@ -38,7 +38,8 @@ export function Book3DShowcase({ book, translation, locale }: Book3DShowcaseProp
   const [activeEditionId, setActiveEditionId] = useState<string | null>(editions?.[0]?.id || null);
   const [pose, setPose] = useState<CameraPose>('isometric');
   const [coverOpen, setCoverOpen] = useState(false);
-  const [motionMode, setMotionMode] = useState<MotionMode>('float');
+  // Default museum stand animation: ultra-slow graceful 360° pedestal rotation (44s/rev)
+  const [motionMode, setMotionMode] = useState<MotionMode>('slow');
   const [manualOffset, setManualOffset] = useState<{ rx: number; ry: number }>({ rx: 0, ry: 0 });
   const [hoverOffset, setHoverOffset] = useState<{ rx: number; ry: number } | null>(null);
   const [lightboxOpen, setLightboxOpen] = useState(false);
@@ -96,7 +97,7 @@ export function Book3DShowcase({ book, translation, locale }: Book3DShowcaseProp
         ? `${book.original_author_name} • ${tx('سرپرست علمی: دکتر حسن مکارمی', 'Dir. Dr H. Makaremi', 'Dir. Dr. H. Makaremi')}`
         : tx('دکتر حسن مکارمی', 'Dr Hassan Makaremi', 'Dr Hassan Makaremi');
 
-  // Authentic physical spine width & true cover aspect ratio (prevents stretching landscape monographs or slicing titles)
+  // Authentic physical spine width & true cover aspect ratio
   const spinePx = Math.max(26, Math.min(54, Math.round(profile.spineWidthMm * 1.65)));
   const halfSpine = spinePx / 2;
   const paperBlockDepth = spinePx - 4;
@@ -126,7 +127,7 @@ export function Book3DShowcase({ book, translation, locale }: Book3DShowcaseProp
   const finalRy = baseRot.ry + manualOffset.ry + (hoverOffset ? hoverOffset.ry : 0);
 
   const handleMouseMove = (e: React.MouseEvent<HTMLDivElement>) => {
-    if (pose === 'back' || motionMode === 'turntable') return;
+    if (pose === 'back' || motionMode === 'turntable' || motionMode === 'slow') return;
     const rect = e.currentTarget.getBoundingClientRect();
     const x = e.clientX - rect.left - rect.width / 2;
     const y = e.clientY - rect.top - rect.height / 2;
@@ -150,18 +151,22 @@ export function Book3DShowcase({ book, translation, locale }: Book3DShowcaseProp
   };
 
   const nudgeRotation = (dRx: number, dRy: number) => {
+    setMotionMode('paused');
     setManualOffset((prev) => ({
       rx: Math.max(-35, Math.min(35, prev.rx + dRx)),
       ry: prev.ry + dRy,
     }));
   };
 
-  const motionClass =
-    motionMode === 'turntable'
+  // Automatically suspend rotation while reading Page 1 or viewing flat back/spine preset
+  const effectivePaused =
+    motionMode === 'paused' || coverOpen || pose === 'back' || pose === 'front' || pose === 'spine';
+
+  const motionClass = effectivePaused
+    ? 'book-3d-motion-paused'
+    : motionMode === 'turntable'
       ? 'book-3d-motion-turntable'
-      : motionMode === 'float'
-        ? 'book-3d-motion-float'
-        : 'book-3d-motion-paused';
+      : 'book-3d-motion-slow-spin';
 
   const sliceCount = 22;
   const solidPaperSlices = Array.from({ length: sliceCount }, (_, i) => {
@@ -173,34 +178,34 @@ export function Book3DShowcase({ book, translation, locale }: Book3DShowcaseProp
   const hasAnyRealCover = Boolean(activeFrontUrl || activeBackUrl);
 
   return (
-    <div className="flex flex-col items-center select-none py-3 space-y-4 w-full">
+    <div className="flex flex-col items-center select-none p-4 sm:p-6 space-y-4 w-full rounded-2xl bg-gradient-to-b from-[#131B19] via-[#101413] to-[#0A0C0C] border border-amber-500/20 text-stone-100 shadow-inner">
       {/* Subtle Top Museum Tag */}
-      <div className="flex flex-wrap items-center justify-center gap-1.5 text-[11px] text-stone-700 dark:text-stone-300">
-        <span className="px-2.5 py-1 rounded-full bg-stone-200/80 dark:bg-stone-800/90 font-bold">
+      <div className="flex flex-wrap items-center justify-center gap-1.5 text-[11px]">
+        <span className="px-2.5 py-1 rounded-full bg-amber-500/15 text-amber-200 border border-amber-500/30 font-bold">
           {profile.genreLabel[locale]}
         </span>
-        <span className="px-2.5 py-1 rounded-full bg-amber-500/15 text-amber-900 dark:text-amber-300 border border-amber-500/30 font-bold">
+        <span className="px-2.5 py-1 rounded-full bg-white/10 text-stone-200 border border-white/15 font-bold">
           {isRtlBook
-            ? tx('صحافی فارسی (راست‌به‌چپ RTL)', 'Reliure Persane (RTL)', 'Persian Binding (RTL)')
-            : tx('صحافی لاتین (چپ‌به‌راست LTR)', 'Reliure Française (LTR)', 'European Binding (LTR)')}
+            ? tx('صحافی فارسی (RTL)', 'Reliure Persane (RTL)', 'Persian Binding (RTL)')
+            : tx('صحافی لاتین (LTR)', 'Reliure Française (LTR)', 'European Binding (LTR)')}
         </span>
-        <span className="px-2.5 py-1 rounded-full bg-stone-200/80 dark:bg-stone-800/90 font-bold tabular-nums">
-          {tx(`قطر عطف: ${profile.spineWidthMm} میلی‌متر`, `Dos : ${profile.spineWidthMm} mm`, `Spine: ${profile.spineWidthMm} mm`)}
+        <span className="px-2.5 py-1 rounded-full bg-white/10 text-stone-300 border border-white/10 font-mono font-bold tabular-nums">
+          {tx(`عطف ${profile.spineWidthMm}mm`, `Dos ${profile.spineWidthMm}mm`, `${profile.spineWidthMm}mm`)}
         </span>
       </div>
 
-      {/* Multi-Edition / Publisher Switcher (چاپ پاریس / برلین / لندن / کلن) */}
+      {/* Multi-Edition / Publisher Switcher */}
       {editions && editions.length > 1 && (
         <div
           role="group"
           aria-label={tx('تغییر چاپ و ناشر کتاب', 'Choisir l’édition', 'Select Book Edition')}
-          className="w-full max-w-sm rounded-2xl bg-amber-500/10 dark:bg-amber-500/10 border border-amber-600/30 p-2 space-y-1.5"
+          className="w-full max-w-sm rounded-2xl bg-amber-500/15 border border-amber-400/35 p-2 space-y-1.5 backdrop-blur-sm"
         >
-          <div className="flex items-center justify-center gap-1.5 text-[10px] font-extrabold text-amber-900 dark:text-amber-300">
+          <div className="flex items-center justify-center gap-1.5 text-[10px] font-extrabold text-amber-200">
             <Layers size={12} />
             <span>
               {tx(
-                'تغییر چاپ / ناشر روی ویترین سه‌بعدی:',
+                'تغییر چاپ / ناشر روی استند سه‌بعدی:',
                 'Changer d’édition / éditeur :',
                 'Switch Edition / Publisher:'
               )}
@@ -223,10 +228,10 @@ export function Book3DShowcase({ book, translation, locale }: Book3DShowcaseProp
                     }
                   }}
                   aria-pressed={isSelected}
-                  className={`px-2.5 py-1.5 rounded-xl text-[11px] font-bold transition-all cursor-pointer text-center leading-tight ${
+                  className={`px-2.5 py-1.5 rounded-xl text-[11px] font-bold transition-[background-color,border-color,transform] duration-150 ease-out active:scale-[0.97] cursor-pointer text-center leading-tight ${
                     isSelected
-                      ? 'bg-amber-700 text-white shadow-sm'
-                      : 'bg-[var(--surface-card)] text-[var(--foreground)] border border-[var(--border-subtle)] hover:border-amber-600/50'
+                      ? 'bg-amber-600 text-white shadow-sm border border-amber-400/60'
+                      : 'bg-stone-900/70 text-stone-200 border border-white/15 hover:border-amber-400/50'
                   }`}
                 >
                   {ed.label[locale]}
@@ -237,26 +242,45 @@ export function Book3DShowcase({ book, translation, locale }: Book3DShowcaseProp
         </div>
       )}
 
-      {/* 3D Sanctuary Stage */}
+      {/* 3D Illuminated Museum Pedestal Stage */}
       <div
-        className="relative w-64 sm:w-72 h-96 sm:h-[405px] cursor-grab active:cursor-grabbing flex items-center justify-center"
-        style={{ perspective: '1600px' }}
+        className="relative w-full max-w-[320px] h-[420px] cursor-grab active:cursor-grabbing flex items-center justify-center"
+        style={{ perspective: '1650px' }}
         onMouseMove={handleMouseMove}
         onMouseLeave={handleMouseLeave}
       >
-        {/* Dynamic Ambient Pedestal Shadow */}
+        {/* Warm Overhead Museum Gallery Spotlight Halo */}
         <div
-          className="absolute -bottom-4 w-52 h-8 rounded-full bg-black/30 dark:bg-black/55 blur-xl pointer-events-none transition-transform duration-700"
+          className="absolute -top-6 left-1/2 -translate-x-1/2 w-64 h-64 rounded-full pointer-events-none blur-3xl opacity-55"
           style={{
-            transform: coverOpen ? 'scaleX(1.4)' : 'scaleX(1)',
-            animation:
-              motionMode !== 'paused' ? 'bookPedestalShadow 6.5s ease-in-out infinite' : 'none',
+            background:
+              'radial-gradient(circle, rgba(245, 208, 130, 0.34) 0%, rgba(212, 175, 55, 0.10) 48%, transparent 72%)',
           }}
         />
 
+        {/* Sculpted Museum Rotating Plinth Stand & Ambient Shadow */}
+        <div className="absolute bottom-1 left-1/2 -translate-x-1/2 flex flex-col items-center pointer-events-none">
+          <div
+            className="w-56 h-8 rounded-full bg-black/60 blur-lg transition-transform duration-700"
+            style={{
+              transform: coverOpen ? 'scaleX(1.35)' : 'scaleX(1)',
+              animation: !effectivePaused ? 'bookPedestalShadow 6.5s ease-in-out infinite' : 'none',
+            }}
+          />
+          <div
+            className="-mt-4 w-64 h-9 rounded-[100%] border border-amber-400/35 shadow-[0_12px_30px_rgba(0,0,0,0.65)]"
+            style={{
+              background:
+                'radial-gradient(ellipse at 50% 35%, rgba(212,175,55,0.22) 0%, rgba(36,34,31,0.92) 55%, rgba(15,14,13,0.98) 100%)',
+            }}
+          >
+            <div className="w-[84%] h-[58%] mx-auto mt-1 rounded-[100%] border border-amber-300/20" />
+          </div>
+        </div>
+
         {/* OUTER 3D MOTION RIG */}
         <div
-          className={`relative ${motionClass}`}
+          className={`relative -mt-4 ${motionClass}`}
           style={{ width: `${bookW}px`, height: `${bookH}px` }}
         >
           {/* INNER 3D POSE RIG */}
@@ -335,7 +359,7 @@ export function Book3DShowcase({ book, translation, locale }: Book3DShowcaseProp
                 }deg)`,
               }}
             >
-              {/* Front Cover Outer Face — Real Photographed WebP Texture OR Museum Gold-Foil Fallback */}
+              {/* Front Cover Outer Face */}
               {activeFrontUrl ? (
                 <div
                   className="absolute inset-0 rounded-sm overflow-hidden bg-stone-900"
@@ -352,7 +376,7 @@ export function Book3DShowcase({ book, translation, locale }: Book3DShowcaseProp
                     className="w-full h-full object-fill select-none pointer-events-none"
                     draggable={false}
                   />
-                  {/* Physical Bookbinding Hinge Crease & Paper Sheen */}
+                  {/* Physical Bookbinding Hinge Crease & Gallery Paper Sheen */}
                   <div
                     className="absolute inset-0 pointer-events-none"
                     style={{
@@ -443,7 +467,7 @@ export function Book3DShowcase({ book, translation, locale }: Book3DShowcaseProp
               />
             </div>
 
-            {/* 3. SPINE (Real Photographed Spine OR Color-Matched Hinge Spine + Crisp Typography) */}
+            {/* 3. SPINE */}
             <div
               className="absolute top-0 bottom-0 flex items-center justify-center text-white shadow-inner overflow-hidden"
               style={{
@@ -566,7 +590,6 @@ export function Book3DShowcase({ book, translation, locale }: Book3DShowcaseProp
                 transform: `translateZ(-${halfSpine}px)`,
               }}
             >
-              {/* Back Cover Inner White Surface */}
               <div
                 className="absolute inset-0 rounded-sm"
                 style={{
@@ -575,7 +598,6 @@ export function Book3DShowcase({ book, translation, locale }: Book3DShowcaseProp
                 }}
               />
 
-              {/* Back Cover Outer Face — Real Photographed WebP Back Cover OR Synopsis Fallback */}
               {activeBackUrl ? (
                 <div
                   className="absolute inset-0 rounded-sm overflow-hidden shadow-2xl bg-stone-900"
@@ -656,7 +678,7 @@ export function Book3DShowcase({ book, translation, locale }: Book3DShowcaseProp
         </div>
       </div>
 
-      {/* Interactive 3D Controls */}
+      {/* Interactive Museum Stand Controls */}
       <div className="w-full max-w-sm space-y-2 pt-1">
         {/* Row 1: Open Front Cover onto Page 1 + Flip to Back Cover */}
         <div className="grid grid-cols-2 gap-2">
@@ -666,10 +688,10 @@ export function Book3DShowcase({ book, translation, locale }: Book3DShowcaseProp
               if (pose === 'back') setPose('isometric');
               setCoverOpen((prev) => !prev);
             }}
-            className={`flex items-center justify-center gap-1.5 px-3 py-2 rounded-xl text-xs font-bold transition-all cursor-pointer border ${
+            className={`flex items-center justify-center gap-1.5 px-3 py-2 rounded-xl text-xs font-bold transition-[background-color,border-color,transform] duration-150 ease-out active:scale-[0.97] cursor-pointer border ${
               coverOpen
-                ? 'bg-amber-700 text-white border-amber-700 shadow-sm'
-                : 'bg-[var(--surface-card)] text-[var(--foreground)] border-[var(--border-subtle)] hover:border-amber-600/60'
+                ? 'bg-amber-600 text-white border-amber-500 shadow-sm'
+                : 'bg-white/10 text-stone-100 border-white/15 hover:border-amber-400/60 hover:bg-white/15'
             }`}
           >
             <BookOpen size={14} />
@@ -683,10 +705,10 @@ export function Book3DShowcase({ book, translation, locale }: Book3DShowcaseProp
           <button
             type="button"
             onClick={() => selectPose(pose === 'back' ? 'isometric' : 'back')}
-            className={`flex items-center justify-center gap-1.5 px-3 py-2 rounded-xl text-xs font-bold transition-all cursor-pointer border ${
+            className={`flex items-center justify-center gap-1.5 px-3 py-2 rounded-xl text-xs font-bold transition-[background-color,border-color,transform] duration-150 ease-out active:scale-[0.97] cursor-pointer border ${
               pose === 'back'
-                ? 'bg-teal-800 text-white border-teal-800 shadow-sm'
-                : 'bg-[var(--surface-card)] text-[var(--foreground)] border-[var(--border-subtle)] hover:border-teal-600/60'
+                ? 'bg-teal-700 text-white border-teal-500 shadow-sm'
+                : 'bg-white/10 text-stone-100 border-white/15 hover:border-teal-400/60 hover:bg-white/15'
             }`}
           >
             <RotateCw
@@ -701,7 +723,7 @@ export function Book3DShowcase({ book, translation, locale }: Book3DShowcaseProp
           </button>
         </div>
 
-        {/* Optional Row: Full-Res Cover Lightbox Button */}
+        {/* Full-Res Cover Lightbox Button */}
         {hasAnyRealCover && (
           <button
             type="button"
@@ -709,12 +731,12 @@ export function Book3DShowcase({ book, translation, locale }: Book3DShowcaseProp
               setLightboxSide(pose === 'back' && activeBackUrl ? 'back' : activeFrontUrl ? 'front' : 'back');
               setLightboxOpen(true);
             }}
-            className="w-full flex items-center justify-center gap-1.5 px-3 py-2 rounded-xl text-xs font-bold bg-[var(--surface-card)] hover:bg-amber-500/10 text-[var(--foreground)] border border-[var(--border-subtle)] hover:border-amber-600/50 transition-all cursor-pointer"
+            className="w-full flex items-center justify-center gap-1.5 px-3 py-2 rounded-xl text-xs font-bold bg-amber-500/15 hover:bg-amber-500/25 text-amber-100 border border-amber-400/35 transition-[background-color,border-color,transform] duration-150 ease-out active:scale-[0.98] cursor-pointer"
           >
-            <ZoomIn size={14} className="text-amber-700 dark:text-amber-400" />
+            <ZoomIn size={14} className="text-amber-300" />
             <span>
               {tx(
-                'بزرگ‌نمایی کیفیت اصلی جلد رو و پشت جلد (خوانش متن روی جلد)',
+                'بزرگ‌نمایی موزه‌ای جلد رو و پشت جلد (کیفیت اصلی)',
                 'Zoom HD Couverture & Quatrième de couverture',
                 'Inspect High-Resolution Front & Back Covers'
               )}
@@ -722,57 +744,67 @@ export function Book3DShowcase({ book, translation, locale }: Book3DShowcaseProp
           </button>
         )}
 
-        {/* Row 2: Active 3D Animation Mode Selector */}
-        <div className="flex items-center justify-between gap-1 p-1 rounded-xl bg-[var(--surface-sunken)] border border-[var(--border-subtle)] text-[11px]">
+        {/* Row 2: Pedestal Rotation Speed Control — Default is Slow Museum Spin; Only Fast 360° + Pause */}
+        <div className="grid grid-cols-2 gap-1.5 p-1 rounded-xl bg-black/35 border border-white/10 text-[11px]">
           <button
             type="button"
-            onClick={() => setMotionMode('float')}
-            className={`flex-1 flex items-center justify-center gap-1 py-1.5 px-2 rounded-lg font-bold transition-all cursor-pointer ${
-              motionMode === 'float'
-                ? 'bg-teal-800 text-white shadow-sm'
-                : 'text-[var(--foreground-muted)] hover:text-[var(--foreground)]'
-            }`}
-          >
-            <Play size={12} />
-            <span>{tx('شناور ۳بعدی', 'Flottement 3D', '3D Float')}</span>
-          </button>
-
-          <button
-            type="button"
-            onClick={() => setMotionMode('turntable')}
-            className={`flex-1 flex items-center justify-center gap-1 py-1.5 px-2 rounded-lg font-bold transition-all cursor-pointer ${
+            onClick={() => {
+              setCoverOpen(false);
+              if (pose !== 'isometric') setPose('isometric');
+              setMotionMode((prev) => (prev === 'turntable' ? 'slow' : 'turntable'));
+            }}
+            aria-pressed={motionMode === 'turntable'}
+            className={`flex items-center justify-center gap-1.5 py-1.5 px-2.5 rounded-lg font-bold transition-[background-color,color,transform] duration-150 ease-out active:scale-[0.97] cursor-pointer ${
               motionMode === 'turntable'
-                ? 'bg-amber-700 text-white shadow-sm'
-                : 'text-[var(--foreground-muted)] hover:text-[var(--foreground)]'
+                ? 'bg-amber-600 text-white shadow-sm'
+                : 'bg-white/5 text-stone-200 hover:bg-white/10'
             }`}
           >
             <RefreshCw size={12} className={motionMode === 'turntable' ? 'animate-spin' : ''} />
-            <span>{tx('چرخش ۳۶۰°', 'Rotation 360°', '360° Spin')}</span>
+            <span>
+              {motionMode === 'turntable'
+                ? tx('بازگشت به چرخش آرام', 'Rotation lente', 'Back to Slow Spin')
+                : tx('چرخش ۳۶۰° (سریع‌تر)', 'Rotation 360°', '360° Fast Spin')}
+            </span>
           </button>
 
           <button
             type="button"
-            onClick={() => setMotionMode('paused')}
-            className={`flex items-center justify-center gap-1 py-1.5 px-2.5 rounded-lg font-bold transition-all cursor-pointer ${
+            onClick={() => {
+              if (motionMode === 'paused') {
+                setCoverOpen(false);
+                setPose('isometric');
+                setManualOffset({ rx: 0, ry: 0 });
+                setMotionMode('slow');
+              } else {
+                setMotionMode('paused');
+              }
+            }}
+            aria-pressed={motionMode === 'paused'}
+            className={`flex items-center justify-center gap-1.5 py-1.5 px-2.5 rounded-lg font-bold transition-[background-color,color,transform] duration-150 ease-out active:scale-[0.97] cursor-pointer ${
               motionMode === 'paused'
-                ? 'bg-stone-800 text-white shadow-sm'
-                : 'text-[var(--foreground-muted)] hover:text-[var(--foreground)]'
+                ? 'bg-emerald-700 text-white shadow-sm'
+                : 'bg-white/5 text-stone-200 hover:bg-white/10'
             }`}
           >
-            <Pause size={12} />
-            <span>{tx('توقف', 'Pause', 'Pause')}</span>
+            {motionMode === 'paused' ? <Play size={12} /> : <Pause size={12} />}
+            <span>
+              {motionMode === 'paused'
+                ? tx('ادامه چرخش آرام', 'Reprendre rotation', 'Resume Slow Spin')
+                : tx('توقف چرخش', 'Pause', 'Pause Spin')}
+            </span>
           </button>
         </div>
 
         {/* Row 3: Camera Angle Presets & Directional 3D Rotation Buttons */}
-        <div className="flex items-center justify-between gap-1 p-1 rounded-xl bg-[var(--surface-sunken)] border border-[var(--border-subtle)] text-[11px]">
+        <div className="flex items-center justify-between gap-1 p-1 rounded-xl bg-black/35 border border-white/10 text-[11px]">
           <button
             type="button"
             onClick={() => selectPose('isometric')}
             className={`px-2.5 py-1.5 rounded-lg font-bold transition-colors cursor-pointer ${
               pose === 'isometric' && manualOffset.rx === 0 && manualOffset.ry === 0
-                ? 'bg-[var(--surface-card)] text-[var(--foreground)] shadow-sm'
-                : 'text-[var(--foreground-muted)] hover:text-[var(--foreground)]'
+                ? 'bg-white/15 text-white shadow-sm'
+                : 'text-stone-300 hover:text-white'
             }`}
           >
             {tx('سه‌رخ', '3D Iso', '3D Iso')}
@@ -782,8 +814,8 @@ export function Book3DShowcase({ book, translation, locale }: Book3DShowcaseProp
             onClick={() => selectPose('front')}
             className={`px-2.5 py-1.5 rounded-lg font-bold transition-colors cursor-pointer ${
               pose === 'front' && manualOffset.rx === 0 && manualOffset.ry === 0
-                ? 'bg-[var(--surface-card)] text-[var(--foreground)] shadow-sm'
-                : 'text-[var(--foreground-muted)] hover:text-[var(--foreground)]'
+                ? 'bg-white/15 text-white shadow-sm'
+                : 'text-stone-300 hover:text-white'
             }`}
           >
             {tx('روبه‌رو', 'Face', 'Front')}
@@ -793,20 +825,20 @@ export function Book3DShowcase({ book, translation, locale }: Book3DShowcaseProp
             onClick={() => selectPose('spine')}
             className={`px-2.5 py-1.5 rounded-lg font-bold transition-colors cursor-pointer ${
               pose === 'spine' && manualOffset.rx === 0 && manualOffset.ry === 0
-                ? 'bg-[var(--surface-card)] text-[var(--foreground)] shadow-sm'
-                : 'text-[var(--foreground-muted)] hover:text-[var(--foreground)]'
+                ? 'bg-white/15 text-white shadow-sm'
+                : 'text-stone-300 hover:text-white'
             }`}
           >
             {tx('عطف', 'Dos', 'Spine')}
           </button>
 
-          <div className="h-4 w-px bg-[var(--border-subtle)] mx-0.5" />
+          <div className="h-4 w-px bg-white/15 mx-0.5" />
 
           <button
             type="button"
             onClick={() => nudgeRotation(0, -20)}
             title={tx('چرخش به چپ', 'Tourner à gauche', 'Rotate left')}
-            className="p-1.5 rounded-lg bg-[var(--surface-card)] text-[var(--foreground)] hover:bg-amber-500/15 transition-colors cursor-pointer"
+            className="p-1.5 rounded-lg bg-white/10 text-stone-100 hover:bg-amber-500/30 transition-colors cursor-pointer active:scale-95"
           >
             <ArrowLeft size={13} />
           </button>
@@ -814,7 +846,7 @@ export function Book3DShowcase({ book, translation, locale }: Book3DShowcaseProp
             type="button"
             onClick={() => nudgeRotation(0, 20)}
             title={tx('چرخش به راست', 'Tourner à droite', 'Rotate right')}
-            className="p-1.5 rounded-lg bg-[var(--surface-card)] text-[var(--foreground)] hover:bg-amber-500/15 transition-colors cursor-pointer"
+            className="p-1.5 rounded-lg bg-white/10 text-stone-100 hover:bg-amber-500/30 transition-colors cursor-pointer active:scale-95"
           >
             <ArrowRight size={13} />
           </button>
@@ -822,7 +854,7 @@ export function Book3DShowcase({ book, translation, locale }: Book3DShowcaseProp
             type="button"
             onClick={() => nudgeRotation(10, 0)}
             title={tx('زاویه بالا', 'Haut', 'Tilt up')}
-            className="p-1.5 rounded-lg bg-[var(--surface-card)] text-[var(--foreground)] hover:bg-amber-500/15 transition-colors cursor-pointer"
+            className="p-1.5 rounded-lg bg-white/10 text-stone-100 hover:bg-amber-500/30 transition-colors cursor-pointer active:scale-95"
           >
             <ArrowUp size={13} />
           </button>
@@ -830,24 +862,24 @@ export function Book3DShowcase({ book, translation, locale }: Book3DShowcaseProp
             type="button"
             onClick={() => nudgeRotation(-10, 0)}
             title={tx('زاویه پایین', 'Bas', 'Tilt down')}
-            className="p-1.5 rounded-lg bg-[var(--surface-card)] text-[var(--foreground)] hover:bg-amber-500/15 transition-colors cursor-pointer"
+            className="p-1.5 rounded-lg bg-white/10 text-stone-100 hover:bg-amber-500/30 transition-colors cursor-pointer active:scale-95"
           >
             <ArrowDown size={13} />
           </button>
         </div>
       </div>
 
-      {/* High-Resolution Cover & Back-Cover Lightbox Modal */}
+      {/* High-Resolution Museum Cover & Back-Cover Lightbox Modal */}
       {lightboxOpen && hasAnyRealCover && (
         <div
           role="dialog"
           aria-modal="true"
           aria-label={title}
-          className="fixed inset-0 z-50 bg-black/85 backdrop-blur-sm flex items-center justify-center p-4"
+          className="fixed inset-0 z-50 bg-black/90 backdrop-blur-md flex items-center justify-center p-4"
           onClick={() => setLightboxOpen(false)}
         >
           <div
-            className="relative max-w-4xl w-full bg-stone-950 border border-stone-800 rounded-3xl p-4 sm:p-6 space-y-4 shadow-2xl"
+            className="relative max-w-4xl w-full bg-stone-950 border border-amber-500/30 rounded-3xl p-4 sm:p-6 space-y-4 shadow-2xl"
             onClick={(e) => e.stopPropagation()}
           >
             <div className="flex flex-wrap items-center justify-between gap-3 border-b border-stone-800 pb-3">
@@ -864,7 +896,7 @@ export function Book3DShowcase({ book, translation, locale }: Book3DShowcaseProp
                       type="button"
                       onClick={() => setLightboxSide('front')}
                       className={`px-3 py-1 rounded-lg font-bold cursor-pointer ${
-                        lightboxSide === 'front' ? 'bg-amber-700 text-white' : 'text-stone-300'
+                        lightboxSide === 'front' ? 'bg-amber-600 text-white' : 'text-stone-300'
                       }`}
                     >
                       {tx('روی جلد', 'Couverture', 'Front Cover')}

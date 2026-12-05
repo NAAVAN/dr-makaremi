@@ -123,9 +123,9 @@ body {
   }
 }
 
-.book-3d-motion-float {
+.book-3d-motion-slow-spin {
   transform-style: preserve-3d;
-  animation: bookSanctuaryFloat 6.5s ease-in-out infinite;
+  animation: bookSanctuaryTurntable 44s linear infinite;
 }
 
 .book-3d-motion-turntable {
@@ -136,6 +136,13 @@ body {
 .book-3d-motion-paused {
   transform-style: preserve-3d;
   animation: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .book-3d-motion-slow-spin,
+  .book-3d-motion-turntable {
+    animation: none;
+  }
 }
 
 /* 3D Page-Flip Leaf Animations (RTL & LTR) */

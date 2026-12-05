@@ -35,7 +35,7 @@
       },
       {
         "id": "harmattan-paris",
-        "frontUrl": null,
+        "frontUrl": "/images/books/piano-with-four-hands/front-harmattan-paris.webp",
         "backUrl": "/images/books/piano-with-four-hands/back-harmattan-paris.webp",
         "spineUrl": "/images/books/piano-with-four-hands/spine-bg.webp",
         "hasRealSpine": false
@@ -214,6 +214,13 @@
     "frontUrl": "/images/books/le-cahier-d-aziz-chowra-makaremi/front.webp",
     "backUrl": "/images/books/le-cahier-d-aziz-chowra-makaremi/back.webp",
     "spineUrl": "/images/books/le-cahier-d-aziz-chowra-makaremi/spine-bg.webp",
+    "hasRealSpine": false,
+    "editions": []
+  },
+  "lacan-seminar-3-psychoses": {
+    "frontUrl": "/images/books/lacan-seminar-3-psychoses/front.webp",
+    "backUrl": null,
+    "spineUrl": "/images/books/lacan-seminar-3-psychoses/spine-bg.webp",
     "hasRealSpine": false,
     "editions": []
   }

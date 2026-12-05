@@ -5,6 +5,12 @@ import type { Book } from '@makaremi/shared';
  * overlays for existing Digital Library books (without mutating immutable vault JSONs).
  */
 export const RESTORED_BOOK_COVER_OVERLAYS: Record<string, Partial<Book>> = {
+  'lacan-seminar-3-psychoses': {
+    cover_image_url: '/images/books/lacan-seminar-3-psychoses/front.webp',
+    back_cover_url: null,
+    spine_image_url: '/images/books/lacan-seminar-3-psychoses/spine-bg.webp',
+    has_real_spine: false,
+  },
   'regards-croises-calligraphie': {
     cover_image_url: '/images/books/regards-croises-calligraphie/front.webp',
     back_cover_url: '/images/books/regards-croises-calligraphie/back.webp',
@@ -57,7 +63,7 @@ export const RESTORED_BOOK_COVER_OVERLAYS: Record<string, Partial<Book>> = {
         publication_city: 'پاریس',
         publication_year: 2013,
         isbn_13: '978-2-343-01433-3',
-        front_cover_url: null,
+        front_cover_url: '/images/books/piano-with-four-hands/front-harmattan-paris.webp',
         back_cover_url: '/images/books/piano-with-four-hands/back-harmattan-paris.webp',
         spine_image_url: null,
         has_real_spine: false,

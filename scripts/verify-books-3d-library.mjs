@@ -119,7 +119,7 @@ for (const pairedSlug of [
   );
 }
 
-// 5. Verify Book3DShowcase 2.0 capabilities
+// 5. Verify Book3DShowcase 2.0 capabilities & Museum Slow-Spin Default
 const showcaseTsx = fs.readFileSync(
   path.join(ROOT, 'apps/web/src/components/books/Book3DShowcase.tsx'),
   'utf8'
@@ -127,8 +127,9 @@ const showcaseTsx = fs.readFileSync(
 check('Book3DShowcase renders real front cover texture (activeFrontUrl)', showcaseTsx.includes('activeFrontUrl'));
 check('Book3DShowcase renders real back cover texture (activeBackUrl)', showcaseTsx.includes('activeBackUrl'));
 check('Book3DShowcase renders real spine texture (activeHasRealSpine)', showcaseTsx.includes('activeHasRealSpine'));
-check('Book3DShowcase includes multi-edition switcher UI', showcaseTsx.includes('activeEditionId'));
-check('Book3DShowcase includes HD cover lightbox modal', showcaseTsx.includes('lightboxOpen'));
+check('Book3DShowcase defaults to slow museum pedestal spin without wobble button', showcaseTsx.includes("useState<MotionMode>('slow')") && !showcaseTsx.includes('book-3d-motion-float'));
+check('Book3DShowcase retains fast 360° spin button & HD cover lightbox modal', showcaseTsx.includes('book-3d-motion-turntable') && showcaseTsx.includes('lightboxOpen'));
+check('Flagship Lacan Seminar III & Paris Harmattan edition have Gemini covers', Boolean(manifest['lacan-seminar-3-psychoses']?.frontUrl) && Boolean(manifest['piano-with-four-hands']?.editions?.find((e) => e.id === 'harmattan-paris')?.frontUrl));
 
 // 6. Verify total book catalog size (23 vault + 2 existing supplemental + 10 new = 35)
 const vaultBooks = JSON.parse(
