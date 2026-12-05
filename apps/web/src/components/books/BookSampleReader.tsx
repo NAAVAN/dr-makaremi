@@ -15,7 +15,8 @@ import {
   FileText,
 } from 'lucide-react';
 import { renderSafeMarkdown } from '@/lib/markdown';
-import { getBookStudioProfile } from '@/lib/legacy-heritage';
+import { BOOK_STUDIO_PROFILES, getBookStudioProfile } from '@/lib/legacy-heritage';
+import { resolveBookAttribution } from '@/lib/books/book-attribution';
 import type { Book, Locale } from '@makaremi/shared';
 
 interface BookSampleReaderProps {
@@ -48,7 +49,8 @@ export function BookSampleReader({
   const profile = getBookStudioProfile(
     book?.slug || 'lacan-seminar-3-psychoses',
     book?.page_count || 240,
-    book?.pillar || 'psychoanalysis'
+    book?.pillar || 'psychoanalysis',
+    book?.genre_key
   );
 
   const isFa = locale === 'fa';
@@ -56,6 +58,56 @@ export function BookSampleReader({
   const tx = (fa: string, fr: string, en: string) => (isFa ? fa : isFr ? fr : en);
   const isRtlBook = profile.direction === 'rtl';
   const totalPages = book?.page_count || 240;
+  const creatorDisplay = resolveBookAttribution(book, locale).displayName;
+
+  const hasCustomProfile = Boolean(book?.slug && BOOK_STUDIO_PROFILES[book.slug]);
+  const dynamicColophon =
+    hasCustomProfile || !publisherName
+      ? profile.colophonText[locale]
+      : [
+          publisherName,
+          book?.publication_year ? String(book.publication_year) : null,
+          book?.isbn_13 ? `ISBN: ${book.isbn_13}` : null,
+          creatorDisplay,
+        ]
+          .filter(Boolean)
+          .join(' • ');
+
+  const cleanedExcerptParagraphs = React.useMemo(() => {
+    const raw = (sampleChapter || '').replace(/^#+\s*/gm, '').trim();
+    if (!raw) return [] as string[];
+    return raw
+      .split(/\n{2,}/)
+      .map((p) => p.replace(/\[([^\]]+)\]\([^)]+\)/g, '$1').replace(/\s+/g, ' ').trim())
+      .filter((p) => p.length > 35 && !/^https?:\/\//i.test(p))
+      .slice(0, 4);
+  }, [sampleChapter]);
+
+  const effectivePreviewPages = React.useMemo<typeof profile.previewPages>(() => {
+    if (hasCustomProfile || cleanedExcerptParagraphs.length === 0) {
+      return profile.previewPages;
+    }
+    const mid = Math.max(1, Math.ceil(cleanedExcerptParagraphs.length / 2));
+    const p1Paras = cleanedExcerptParagraphs.slice(0, mid);
+    const p2Paras = cleanedExcerptParagraphs.slice(mid);
+    const pages: typeof profile.previewPages = [
+      {
+        pageNumber: profile.previewStartPage,
+        chapterTitle: title,
+        heading: tx('گزیدهٔ متن و پیش‌گفتار کتاب', 'Extrait de l’ouvrage', 'Selected Excerpt'),
+        bodyParagraphs: p1Paras,
+      },
+    ];
+    if (p2Paras.length > 0) {
+      pages.push({
+        pageNumber: profile.previewStartPage + 1,
+        chapterTitle: title,
+        heading: tx('ادامهٔ گزیدهٔ متن', 'Suite de l’extrait', 'Excerpt (Continued)'),
+        bodyParagraphs: p2Paras,
+      });
+    }
+    return pages;
+  }, [hasCustomProfile, cleanedExcerptParagraphs, profile.previewPages, profile.previewStartPage, title, isFa, isFr]);
 
   const [activeTab, setActiveTab] = useState<'flipbook' | 'sample' | 'toc'>('flipbook');
   const [spreadIndex, setSpreadIndex] = useState<number>(0);
@@ -73,9 +125,9 @@ export function BookSampleReader({
   // Spread 0 is ALWAYS Page 1 (Interior Title Page) & Page 2 (Colophon & TOC)
   // Spread 1+ are the Admin-configured preview range pages (e.g., 108-109, 110-111)
   const previewPairs: Array<{ firstPageNum: number; secondPageNum: number; idx: number }> = [];
-  for (let i = 0; i < profile.previewPages.length; i += 2) {
-    const p1 = profile.previewPages[i];
-    const p2 = profile.previewPages[i + 1] || {
+  for (let i = 0; i < effectivePreviewPages.length; i += 2) {
+    const p1 = effectivePreviewPages[i];
+    const p2 = effectivePreviewPages[i + 1] || {
       pageNumber: p1.pageNumber + 1,
       chapterTitle: p1.chapterTitle,
       heading: tx('ادامه متن و یادداشت‌های تحلیلی', 'Suite du texte', 'Continuation & Analytical Notes'),
@@ -161,7 +213,7 @@ export function BookSampleReader({
                 ✦
               </div>
               <p className="text-xs font-bold uppercase tracking-widest text-amber-800 dark:text-amber-400">
-                {tx('دکتر حسن مکارمی', 'Dr Hassan Makaremi', 'Dr Hassan Makaremi')}
+                {creatorDisplay}
               </p>
               <h3 className="text-xl sm:text-2xl font-black leading-snug">{title}</h3>
               {subtitle && (
@@ -186,7 +238,7 @@ export function BookSampleReader({
       }
 
       const pageData =
-        profile.previewPages[(targetSpread - 1) * 2] || profile.previewPages[0];
+        effectivePreviewPages[(targetSpread - 1) * 2] || effectivePreviewPages[0];
       return (
         <div
           className="p-6 sm:p-10 min-h-[430px] sm:min-h-[480px] h-full flex flex-col justify-between relative select-none"
@@ -241,7 +293,7 @@ export function BookSampleReader({
 
           <div className="my-auto py-4 space-y-5 text-xs sm:text-sm leading-relaxed">
             <div className="p-4 rounded-xl bg-black/5 dark:bg-white/5 space-y-1.5 text-xs">
-              <p className="font-bold">{profile.colophonText[locale]}</p>
+              <p className="font-bold">{dynamicColophon}</p>
               <p className="opacity-75">
                 {profile.trimSizeLabel[locale]} • {profile.paperLabel[locale]} • {totalPages}{' '}
                 {tx('صفحه', 'pages', 'pages')}
@@ -284,8 +336,8 @@ export function BookSampleReader({
     }
 
     const firstPage =
-      profile.previewPages[(targetSpread - 1) * 2] || profile.previewPages[0];
-    const secondPage = profile.previewPages[(targetSpread - 1) * 2 + 1];
+      effectivePreviewPages[(targetSpread - 1) * 2] || effectivePreviewPages[0];
+    const secondPage = effectivePreviewPages[(targetSpread - 1) * 2 + 1];
     const pNum = secondPage ? secondPage.pageNumber : firstPage.pageNumber + 1;
 
     return (

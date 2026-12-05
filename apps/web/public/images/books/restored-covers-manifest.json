@@ -9,8 +9,8 @@
   "ketab-daftar-khaterat": {
     "frontUrl": "/images/books/ketab-daftar-khaterat/front.webp",
     "backUrl": "/images/books/ketab-daftar-khaterat/back.webp",
-    "spineUrl": "/images/books/ketab-daftar-khaterat/spine.webp",
-    "hasRealSpine": true,
+    "spineUrl": "/images/books/ketab-daftar-khaterat/spine-bg.webp",
+    "hasRealSpine": false,
     "editions": []
   },
   "mutation-culturelle-livre-de-reference2-les-haras-nation": {
@@ -101,8 +101,8 @@
   "hafez-par-hafez": {
     "frontUrl": "/images/books/hafez-par-hafez/front.webp",
     "backUrl": "/images/books/hafez-par-hafez/back.webp",
-    "spineUrl": "/images/books/hafez-par-hafez/spine.webp",
-    "hasRealSpine": true,
+    "spineUrl": "/images/books/hafez-par-hafez/spine-bg.webp",
+    "hasRealSpine": false,
     "editions": []
   },
   "mutation-culturelle-livre-de-reference-les-haras-nationa": {

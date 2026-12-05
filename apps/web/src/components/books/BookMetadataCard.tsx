@@ -2,6 +2,7 @@
 
 import React, { useState } from 'react';
 import { Copy, Check, BookMarked } from 'lucide-react';
+import { resolveBookAttribution } from '@/lib/books/book-attribution';
 import type { Book, BookTranslation, Locale } from '@makaremi/shared';
 
 interface BookMetadataCardProps {
@@ -19,23 +20,7 @@ export function BookMetadataCard({ book, translation, locale }: BookMetadataCard
   const year = book.publication_year;
   const isbn = book.isbn_13 || 'N/A';
 
-  const authorApa =
-    book.editorial_role === 'related_family_heritage'
-      ? 'Makaremi, C.'
-      : book.editorial_role === 'series_director' && book.original_author_name
-        ? `${book.original_author_name} (Dir. H. Makaremi)`
-        : book.slug === 'lacan-seminar-3-psychoses' || book.editorial_role === 'translator'
-          ? 'Lacan, J. (Trans. H. Makaremi)'
-          : 'Makaremi, H.';
-
-  const authorFull =
-    book.editorial_role === 'related_family_heritage'
-      ? book.original_author_name || 'Chowra Makaremi'
-      : book.editorial_role === 'series_director' && book.original_author_name
-        ? `${book.original_author_name} (Scientific Dir. Hassan Makaremi)`
-        : book.slug === 'lacan-seminar-3-psychoses' || book.editorial_role === 'translator'
-          ? 'Jacques Lacan (Trans. Hassan Makaremi)'
-          : 'Hassan Makaremi';
+  const { apaAuthor: authorApa, fullAuthor: authorFull } = resolveBookAttribution(book, locale);
 
   const citations: Record<string, string> = {
     APA: `${authorApa} (${year}). ${title}. ${city}: ${publisher}.`,

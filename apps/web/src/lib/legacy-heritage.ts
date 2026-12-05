@@ -468,9 +468,9 @@ export const BOOK_STUDIO_PROFILES: Record<string, BookStudioProfile> = {
     previewStartPage: 48,
     previewEndPage: 86,
     colophonText: {
-      fa: 'انتشارات آلیان و نشر فروغ • پاریس / کلن • شابک: 978-2954890017 • مجموعه پژوهش‌های حافظ‌پژوهی و روانکاوی ادبیات.',
-      fr: 'Éditions Alian / Forough • Paris / Cologne • ISBN : 978-2954890017',
-      en: 'Éditions Alian / Forough • Paris / Cologne • ISBN: 978-2954890017',
+      fa: 'انتشارات پردیس دانش (با همکاری مرکز خدمات روان‌شناسی سیاووشان) • تهران • شابک: 978-600-300-138-1 • مجموعه پژوهش‌های حافظ‌پژوهی روان‌کاوانه.',
+      fr: 'Éditions Pardis Danesh (avec le Centre Siavoshan) • Téhéran • ISBN : 978-600-300-138-1',
+      en: 'Pardis Danesh Publishing (with Siavoshan Centre) • Tehran • ISBN: 978-600-300-138-1',
     },
     dedicationText: {
       fa: 'به شیراز، زادگاهم، و به روح بلند خواجه شمس‌الدین محمد حافظ شیرازی که آیینه ناخودآگاه سرزمین فرهنگی ایران است.',
@@ -531,31 +531,31 @@ export const BOOK_STUDIO_PROFILES: Record<string, BookStudioProfile> = {
     previewStartPage: 72,
     previewEndPage: 112,
     colophonText: {
-      fa: 'انتشارات اچ‌انداس مدیا (H&S Media) • لندن ۲۰۱۲ • شابک: 978-1780831022',
-      fr: 'H&S Media • Londres 2012 • ISBN : 978-1780831022',
-      en: 'H&S Media • London 2012 • ISBN: 978-1780831022',
+      fa: 'انتشارات اچ‌انداس مدیا (H&S Media) • لندن ۲۰۱۲ • شابک: 978-1-78083-102-2',
+      fr: 'H&S Media • Londres 2012 • ISBN : 978-1-78083-102-2',
+      en: 'H&S Media • London 2012 • ISBN: 978-1-78083-102-2',
     },
     dedicationText: {
-      fa: 'به جوانان و شهروندان ایران که برای آزادی، دموکراسی سکولار و حقوق بشر می‌کوشند.',
-      fr: 'Aux citoyens d’Iran œuvrant pour la démocratie laïque et les droits humains.',
-      en: 'To the citizens of Iran striving for secular democracy and human rights.',
+      fa: 'تقدیم به استاد باقر مؤمنی، آموزگار زیستن و شرافت، و به تمامی شهروندانی که برای آزادی و بازسازی ایران می‌کوشند.',
+      fr: 'Dédié à Bagher Momeni et aux citoyens œuvrant pour la liberté et la reconstruction de l’Iran.',
+      en: 'Dedicated to Bagher Momeni and to citizens striving for Iran’s freedom and reconstruction.',
     },
     previewPages: [
       {
         pageNumber: 72,
-        chapterTitle: 'فصل سوم: مدیریت بحران و عدالت انتقالی در دوران گذار',
-        heading: 'پرهیز از چرخه خشونت و استقرار حاکمیت قانون',
+        chapterTitle: 'بخش یکم: پیش و پس از ۲۲ خرداد ۱۳۸۸',
+        heading: 'نگاه راهبردی به تحولات جنبش سبز و جامعهٔ مدنی',
         bodyParagraphs: [
-          'تجربه تاریخی ملت‌ها نشان می‌دهد که گذار پایدار به دموکراسی، بدون برنامه‌ریزی دقیق برای صد روز نخست پس از تغییر، با خطر هرج‌ومرج یا بازتولید استبداد روبرو می‌شود.',
-          'عدالت انتقالی و دادخواهی شفاف در دادگاه‌های صالحه و مستقل، تنها راه جایگزین کردن انتقام‌جویی فردی با حاکمیت قانون و آشتی ملی بر پایه حقیقت است.',
+          'مبنای همهٔ گفتارهای این مجموعه، عشق و امید به سازندگی و سرفرازی ایران است. در طی بیش از چهل سال پویش در مسیر دانش و شناخت، سه ابزار اصلی راهگشا بوده‌اند: خدمات استراتژیک، روان‌کاوی بالینی، و دفاع از حقوق بشر در ایران.',
+          'بخش نخست این دفتر به تحلیل راهبردی رویدادهای پیش و پس از ۲۲ خرداد ۱۳۸۸، نقش جامعهٔ مدنی و استانداردهای حقوق بشری در گذار خشونت‌پرهیز می‌پردازد.',
         ],
       },
       {
         pageNumber: 73,
-        chapterTitle: 'فصل سوم: مدیریت بحران و عدالت انتقالی در دوران گذار',
-        heading: 'تمرکززدایی اداری در چارچوب یکپارچگی سرزمینی',
+        chapterTitle: 'بخش دوم: چند نگاه راهبردی در راه بازسازی ایران',
+        heading: 'نقشه‌های راه و کتاب سفید جمهوری آیندهٔ ایران',
         bodyParagraphs: [
-          'سرزمین ایران با تنوع کم‌نظیر زبانی و اقلیمی خود، نیازمند الگویی مدرن از مدیریت محلی و استانی است تا شهروندان هر منطقه در تصمیم‌گیری‌های عمرانی، فرهنگی و اقتصادی خود مشارکت مستقیم داشته باشند.',
+          'در گفتارهای بخش دوم، موانع، امکانات و اهداف راهبردی بازسازی ایران بررسی می‌شود تا بر پایهٔ واقعیت عینی سرزمین فرهنگی ایران، تجربهٔ یک‌صدوپنجاه‌سالهٔ تجددخواهی و توان نسل جوان، نقشهٔ راهی شفاف و کارآمد برای آینده ترسیم گردد.',
         ],
       },
     ],
@@ -592,9 +592,9 @@ export const BOOK_STUDIO_PROFILES: Record<string, BookStudioProfile> = {
     previewStartPage: 34,
     previewEndPage: 68,
     colophonText: {
-      fa: 'انتشارات لارماتان (Éditions L’Harmattan) • پاریس • به زبان فرانسه (چپ‌به‌راست LTR)',
-      fr: 'Éditions L’Harmattan • Collection Iran en Transition • Paris',
-      en: 'Éditions L’Harmattan • Paris (French LTR Edition)',
+      fa: 'انتشارات لارماتان (Éditions L’Harmattan) • پاریس ۲۰۱۲ • شابک: 978-2-296-96801-1 • به زبان فرانسه (چپ‌به‌راست LTR)',
+      fr: 'Éditions L’Harmattan • Paris 2012 • ISBN : 978-2-296-96801-1',
+      en: 'Éditions L’Harmattan • Paris 2012 • ISBN: 978-2-296-96801-1 (French LTR Edition)',
     },
     dedicationText: {
       fa: 'به خوانندگان فرانسوی‌زبان که جویای شناخت راز غزل حافظ و روح فرهنگ ایرانی هستند.',
@@ -675,6 +675,7 @@ export function getBookStudioProfile(
     slug.includes('regards-croises') ||
     slug.includes('mutation-culturelle') ||
     slug.includes('hafez-par-hafez') ||
+    slug.includes('ce-jardin-tu-es-en-lair') ||
     slug.includes('document-de-reference') ||
     slug.includes('le-langage-des-oiseaux') ||
     slug.includes('sexologie-et-ecoute') ||
@@ -774,40 +775,26 @@ export function getBookStudioProfile(
     previewStartPage: startP,
     previewEndPage: endP,
     colophonText: {
-      fa: 'انتشارات آلیان / اچ‌انداس مدیا • پاریس و لندن • کلیه حقوق نشر و امضای دیجیتال برای دکتر حسن مکارمی محفوظ است.',
-      fr: 'Éditions Alian / L’Harmattan • Paris • Tous droits réservés au Dr Hassan Makaremi.',
-      en: 'Éditions Alian / L’Harmattan • Paris • All rights reserved by Dr. Hassan Makaremi.',
+      fa: 'ثبت‌شده در کتابخانهٔ دیجیتال رسمی دکتر حسن مکارمی • کلیه حقوق نشر محفوظ است.',
+      fr: 'Répertorié dans la bibliothèque numérique officielle du Dr Hassan Makaremi • Tous droits réservés.',
+      en: 'Catalogued in the Official Digital Library of Dr. Hassan Makaremi • All rights reserved.',
     },
     dedicationText: {
-      fa: 'تقدیم به اهل اندیشه، فرهنگ و جویندگان راه آزادی و کرامت انسانی در سرزمین فرهنگی ایران.',
+      fa: 'تقدیم به اهل اندیشه، فرهنگ و جویندگان راه آزادی و کرامت انسانی.',
       fr: 'Dédié aux amoureux de la culture, de la liberté et de la dignité humaine.',
       en: 'Dedicated to seekers of culture, freedom, and human dignity.',
     },
     previewPages: [
       {
         pageNumber: startP,
-        chapterTitle: isFrenchLtr ? 'Chapitre I : Introduction et Perspectives' : 'فصل برگزیده: درآمدی بر دیگرشنیدن و واکاوی متن',
-        heading: isFrenchLtr ? 'Approche analytique et culturelle' : 'پیوند ناخودآگاه، زبان و حافظه تاریخی',
+        chapterTitle: isFrenchLtr ? 'Présentation de l’ouvrage' : 'معرفی و چکیدهٔ اثر',
+        heading: isFrenchLtr ? 'Repères de lecture' : 'درآمدی بر مباحث کتاب',
         bodyParagraphs: isFrenchLtr
           ? [
-            'Dans cet ouvrage, le Dr Hassan Makaremi propose une lecture croisée où la clinique psychanalytique éclaire les mutations culturelles et artistiques.',
-            'Chaque chapitre invite le lecteur à dépasser les évidences immédiates pour interroger la structure profonde du discours et de la mémoire.',
+            'Consultez l’onglet « Texte Continu » ou la fiche complète de l’ouvrage pour lire l’intégralité de la présentation, des extraits et des références bibliographiques vérifiées.',
           ]
           : [
-            'در این بخش از کتاب، دکتر حسن مکارمی با تکیه بر روش‌شناسی «دگرشنیدن»، لایه‌های پنهان زبان، فرهنگ و تجربه زیسته را از ورای عادت‌های روزمره واکاوی می‌کند.',
-            'خواننده در این تورق با پیوند ظریف میان ساختار روان، تاریخ اجتماعی و آفرینش هنری روبرو می‌شود؛ جایی که واژگان به آیینه‌ای برای شناخت خویشتن بدل می‌گردند.',
-          ],
-      },
-      {
-        pageNumber: startP + 1,
-        chapterTitle: isFrenchLtr ? 'Chapitre I : Suite' : 'ادامه فصل برگزیده: افق‌های نو در اندیشه و عمل',
-        heading: isFrenchLtr ? 'Dialogue des cultures et subjectivité' : 'از آسیب‌شناسی گسست تا بازسازی پیوند نمادین',
-        bodyParagraphs: isFrenchLtr
-          ? [
-            'La reconstruction du lien symbolique passe par la parole vraie, la création artistique et la reconnaissance mutuelle au sein de la cité.',
-          ]
-          : [
-            'التیام زخم‌های تاریخی و فردی تنها زمانی ممکن می‌شود که رنج‌های ناگفته به ساحت کلام و قانون راه یابند و به جای تکرار خشونت، به آگاهی و همبستگی مدنی منتهی شوند.',
+            'برای مطالعهٔ کامل پیش‌گفتار، متن نمونه و شناسنامهٔ مستند این کتاب، از زبانهٔ «نمای متنی پیوسته» یا صفحهٔ اختصاصی اثر استفاده کنید.',
           ],
       },
     ],

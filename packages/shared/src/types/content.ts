@@ -123,7 +123,13 @@ export interface Book {
   back_cover_url?: string | null;
   spine_image_url?: string | null;
   has_real_spine?: boolean;
-  editorial_role?: 'author' | 'translator' | 'series_director' | 'related_family_heritage';
+  editorial_role?:
+    | 'author'
+    | 'co_author'
+    | 'translator'
+    | 'series_director'
+    | 'contributor'
+    | 'related_family_heritage';
   editorial_role_label?: { fa: string; fr: string; en: string } | null;
   original_author_name?: string | null;
   editions?: BookEditionVariant[];

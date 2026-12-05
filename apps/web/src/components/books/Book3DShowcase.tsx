@@ -17,6 +17,7 @@ import {
   X,
 } from 'lucide-react';
 import { getBookStudioProfile } from '@/lib/legacy-heritage';
+import { resolveBookAttribution } from '@/lib/books/book-attribution';
 import type { Book, BookTranslation, Locale } from '@makaremi/shared';
 
 interface Book3DShowcaseProps {
@@ -90,12 +91,7 @@ export function Book3DShowcase({ book, translation, locale }: Book3DShowcaseProp
     activeEdition?.isbn_13 !== undefined ? activeEdition.isbn_13 : book.isbn_13;
   const pageCount = book.page_count || 240;
 
-  const displayCreatorName =
-    book.editorial_role === 'related_family_heritage'
-      ? tx('دکتر شورا مکارمی', 'Chowra Makaremi', 'Chowra Makaremi')
-      : book.editorial_role === 'series_director' && book.original_author_name
-        ? `${book.original_author_name} • ${tx('سرپرست علمی: دکتر حسن مکارمی', 'Dir. Dr H. Makaremi', 'Dir. Dr. H. Makaremi')}`
-        : tx('دکتر حسن مکارمی', 'Dr Hassan Makaremi', 'Dr Hassan Makaremi');
+  const displayCreatorName = resolveBookAttribution(book, locale).displayName;
 
   // Authentic physical spine width & true cover aspect ratio
   const spinePx = Math.max(26, Math.min(54, Math.round(profile.spineWidthMm * 1.65)));

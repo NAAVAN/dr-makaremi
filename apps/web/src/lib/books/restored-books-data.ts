@@ -20,8 +20,8 @@ export const RESTORED_BOOK_COVER_OVERLAYS: Record<string, Partial<Book>> = {
   'ketab-daftar-khaterat': {
     cover_image_url: '/images/books/ketab-daftar-khaterat/front.webp',
     back_cover_url: '/images/books/ketab-daftar-khaterat/back.webp',
-    spine_image_url: '/images/books/ketab-daftar-khaterat/spine.webp',
-    has_real_spine: true,
+    spine_image_url: '/images/books/ketab-daftar-khaterat/spine-bg.webp',
+    has_real_spine: false,
   },
   'mutation-culturelle-livre-de-reference2-les-haras-nation': {
     cover_image_url: null,
@@ -44,7 +44,7 @@ export const RESTORED_BOOK_COVER_OVERLAYS: Record<string, Partial<Book>> = {
         },
         publisher_name: 'انتشارات گردون (Gardoon Verlag)',
         publication_city: 'برلین',
-        publication_year: 2014,
+        publication_year: 2008,
         isbn_13: '978-3-86433-112-1',
         front_cover_url: '/images/books/piano-with-four-hands/front-gardoon-berlin.webp',
         back_cover_url: '/images/books/piano-with-four-hands/back-gardoon-berlin.webp',
@@ -124,17 +124,17 @@ export const RESTORED_BOOK_COVER_OVERLAYS: Record<string, Partial<Book>> = {
     editorial_role: 'translator',
     original_author_name: 'Jacques Lacan',
     editorial_role_label: {
-      fa: 'نویسنده: ژاک لکان • ترجمه از فرانسه: دکتر حسن مکارمی',
-      fr: 'Jacques Lacan • Traduit en persan par le Dr Hassan Makaremi',
-      en: 'Jacques Lacan • Translated into Persian by Dr. Hassan Makaremi',
+      fa: 'نویسنده: ژاک لاکان • ترجمه‌ی انجمن روان‌پژوهان فارسی‌زبان فرانسه (با حضور دکتر حسن مکارمی)',
+      fr: 'Jacques Lacan • Traduction collective (Assoc. des psycho-chercheurs iraniens en France, avec Dr H. Makaremi)',
+      en: 'Jacques Lacan • Collective Persian Translation (Assoc. of Psycho-Researchers in France, incl. Dr. H. Makaremi)',
     },
   },
   'hafez-par-hafez': {
     isbn_13: '978-2-296-96801-1',
     cover_image_url: '/images/books/hafez-par-hafez/front.webp',
     back_cover_url: '/images/books/hafez-par-hafez/back.webp',
-    spine_image_url: '/images/books/hafez-par-hafez/spine.webp',
-    has_real_spine: true,
+    spine_image_url: '/images/books/hafez-par-hafez/spine-bg.webp',
+    has_real_spine: false,
   },
   'mutation-culturelle-livre-de-reference-les-haras-nationa': {
     cover_image_url: '/images/books/mutation-culturelle-livre-de-reference-les-haras-nationa/front.webp',
@@ -185,11 +185,11 @@ export const RESTORED_BOOK_COVER_OVERLAYS: Record<string, Partial<Book>> = {
  *   - 1 independent family transitional-justice work: Le cahier d'Aziz by Dr. Chowra Makaremi (Gallimard Folio Actuel)
  */
 export const NEW_RESTORED_BOOKS: Book[] = [
-  // 1. ایران: خروج از بن‌بست (انتشارات فروغ — کلن)
+  // 1. ایران: خروج از بن‌بست (نشر کتاب آزاد — AzadBook.com)
   {
     id: 'b4000000-0000-0000-0000-000000000001',
     slug: 'iran-way-out-of-deadlock',
-    isbn_13: null,
+    isbn_13: '979-8-2840-3165-0',
     publication_year: 2021,
     page_count: 264,
     pillar: 'cultural_strategy',
@@ -209,21 +209,21 @@ export const NEW_RESTORED_BOOKS: Book[] = [
         languages_code: 'fa-IR',
         title: 'ایران: خروج از بن‌بست',
         subtitle: 'نظریه استراتژی سیاسی توسعه پایدار فرهنگ‌محور و اقلیم‌نگر',
-        publisher_name: 'انتشارات فروغ (Forough Book)',
-        publication_city: 'کلن (آلمان)',
+        publisher_name: 'نشر کتاب آزاد (Azad Book)',
+        publication_city: 'پاریس / بین‌المللی',
         synopsis:
-          'تدوین نظریه استراتژی سیاسی برای برون‌رفت مسالمت‌آمیز و ساختارمند ایران از بن‌بست‌های انباشته سیاسی، زیست‌محیطی و نهادی بر پایه توسعه پایدار فرهنگ‌محور، آمایش اقلیمی، دموکراسی سکولار و همبستگی سرزمین فرهنگی ایران.',
+          'تدوین نظریهٔ استراتژی سیاسی برای برون‌رفت مسالمت‌آمیز و ساختارمند ایران از بن‌بست‌های انباشته بر پایهٔ توسعهٔ پایدار فرهنگ‌محور و اقلیم‌نگر؛ پاسخ به این پرسش بنیادین پشت جلد که آیا دانش-هنر مدرن استراتژی می‌تواند در راهیابی آیندهٔ ایران و تعریف جامعهٔ مطلوب-ممکن یاری رساند و چگونه؟',
         table_of_contents_markdown: `1. کالبدشکافی بن‌بست ساختاری و بحران‌های هم‌افزا در ایران معاصر
 2. مبانی نظریه توسعه پایدار فرهنگ‌محور و اقلیم‌نگر
 3. آمایش سرزمین، بحران آب و تمرکززدایی اداری در چارچوب یکپارچگی ملی
 4. گذار خشونت‌پرهیز، حاکمیت قانون و بازسازی اعتماد اجتماعی`,
         sample_chapter_markdown: `### درآمدی بر نظریه توسعه پایدار فرهنگ‌محور و اقلیم‌نگر
 
-برون‌رفت ایران از بن‌بست تاریخی معاصر نیازمند نگاهی فراتر از شعارهای مقطعی است؛ راهبردی که هم‌زمان واقعیت شکننده اقلیم ایران و سرمایه نمادین سرزمین فرهنگی ایران را در کانون برنامه‌ریزی سیاسی قرار دهد.`,
+آیا دانش-هنر استراتژی را تنها باید پس از به‌دست‌گرفتن قدرت و تنها برای اداره و هدایت جامعه به کار برد؟ یا در راه مبارزهٔ به‌دست‌آوردن قدرت هم می‌توان آن را به کار گرفت؟ آیا دانش-هنر مدرن استراتژی می‌تواند در راهیابی آیندهٔ ایران کمک کند؟ و چگونه می‌توان جامعهٔ مطلوب-ممکن آیندهٔ ایران را تعریف کرد؟`,
         geo_acquisition_links: {
           iran: [],
           international: [
-            { platform: 'Forough Book', url: 'https://foroughbook.com', label: 'انتشارات فروغ (کلن)' },
+            { platform: 'Azad Book', url: 'https://www.azadbook.com', label: 'نشر کتاب آزاد (AzadBook.com)' },
           ],
         },
       },
@@ -233,14 +233,14 @@ export const NEW_RESTORED_BOOKS: Book[] = [
         languages_code: 'fr-FR',
         title: 'L’Iran : Sortir de l’impasse',
         subtitle: 'Théorie de stratégie politique du développement durable axé sur la culture et le climat',
-        publisher_name: 'Éditions Forough',
-        publication_city: 'Cologne',
+        publisher_name: 'Éditions Azad Book',
+        publication_city: 'International',
         synopsis:
-          'Formulation d’une stratégie politique globale pour sortir l’Iran de ses impasses institutionnelles et écologiques, fondée sur un développement durable respectueux de la géographie climatique et de la matrice culturelle iranienne.',
+          'Formulation d’une stratégie politique globale pour sortir l’Iran de ses impasses institutionnelles et écologiques (Éditions Azad Book), fondée sur un développement durable respectueux de la géographie climatique et de la matrice culturelle iranienne.',
         geo_acquisition_links: {
           iran: [],
           international: [
-            { platform: 'Forough Book', url: 'https://foroughbook.com', label: 'Éditions Forough (Cologne)' },
+            { platform: 'Azad Book', url: 'https://www.azadbook.com', label: 'Éditions Azad Book (AzadBook.com)' },
           ],
         },
       },
@@ -250,14 +250,14 @@ export const NEW_RESTORED_BOOKS: Book[] = [
         languages_code: 'en-GB',
         title: 'Iran: Way Out of the Deadlock',
         subtitle: 'A Political Strategy Theory of Culture-Centered and Climate-Conscious Sustainable Development',
-        publisher_name: 'Forough Publishing',
-        publication_city: 'Cologne',
+        publisher_name: 'Azad Book Publishing',
+        publication_city: 'International',
         synopsis:
-          'A comprehensive strategic framework proposing a non-violent, institutional exit from Iran’s structural crises through culture-centered and climate-conscious sustainable development.',
+          'A comprehensive political strategy framework (Azad Book Publishing) addressing how the modern science-art of strategy can define a desirable, achievable future for Iran through culture-centered and climate-conscious sustainable development.',
         geo_acquisition_links: {
           iran: [],
           international: [
-            { platform: 'Forough Book', url: 'https://foroughbook.com', label: 'Forough Publishing (Cologne)' },
+            { platform: 'Azad Book', url: 'https://www.azadbook.com', label: 'Azad Book Publishing (AzadBook.com)' },
           ],
         },
       },
@@ -296,7 +296,7 @@ export const NEW_RESTORED_BOOKS: Book[] = [
         publisher_name: 'انتشارات نشانه',
         publication_city: 'تهران',
         synopsis:
-          'مجموعه درس‌گفتارهای بنیادین دکتر حسن مکارمی در تبیین نظام مفهومی ژاک لکان به زبان فارسی روشن و دقیق بالینی: سه ساحت امر نمادین، امر خیالی و امر واقعی، مرحله آینه، دال و مدلول، سوژه خط‌خورده، نام پدر و جایگاه ابژه کوچک a در کلینیک روان‌کاوی. نقاشی روی جلد از آثار دکتر حسن مکارمی است.',
+          'مجموعه درس‌گفتارهای بنیادین دکتر حسن مکارمی (حاصل ۲۵ سال آموزش و بالین روان‌کاوی در زبان‌های گوناگون و برگردان آموزه‌های ژاک لاکان به زبان فرهنگی شنوندگان فارسی‌زبان)؛ تبیین نظام مفهومی لکان با بهره‌گیری از غنای زبان و فرهنگ فارسی همراه با حفظ لحن شفاهی تدریس و نقاشی روی جلد اثر دکتر مکارمی.',
         table_of_contents_markdown: `1. بازگشت لکان به فروید: ناخودآگاه به مثابه دستگاه زبان
 2. مرحله آینه و تکوین من (Moi) در ساحت خیالی
 3. زنجیره دلالت، استعاره پدری و دال نام پدر
@@ -368,7 +368,7 @@ export const NEW_RESTORED_BOOKS: Book[] = [
         publisher_name: 'انتشارات نشانه',
         publication_city: 'تهران',
         synopsis:
-          'واکاوی بندبه‌بند و شرح بالینی-فلسفی متن فشرده و знамениت «تلویزیون» (۱۹۷۳) ژاک لکان بر پایه درس‌گفتارهای دوم دکتر حسن مکارمی؛ بررسی رابطه حقیقت و «نیمه‌گفتن» (Mi-dire)، عواطف، اندوه و شوق، چهار گفتمان لکانی و جایگاه اخلاقی روان‌کاو در جهان معاصر.',
+          'واکاوی بندبه‌بند و شرح بالینی-فلسفی متن فشرده و نامدار «تلویزیون» (۱۹۷۳) ژاک لکان بر پایهٔ درس‌گفتارهای دوم دکتر حسن مکارمی (محصول کارگروه گسترش آموزه‌های لکانی، با گردآوری دکتر نرگس شریف‌زاده و ویراستاری علمی و ادبی دکتر مهدی خوریانیان)؛ شکل‌گرفته در پی نایاب شدن نسخهٔ دوزبانهٔ «تلویزیون» برای خوانش عمیق حقیقت، نیمه‌گفتن، عواطف و اخلاق روان‌کاوی.',
         table_of_contents_markdown: `1. همیشه حقیقت را نمی‌توان تمام‌وکمال گفت: منطق نیمه‌گفتن (Mi-dire)
 2. ناخودآگاه، تن و عواطف از دیدگاه لکان در تلویزیون
 3. چهار گفتمان (سرور، دانشگاه، هیستریک، تحلیل‌گر) و گفتمان سرمایه‌داری
@@ -440,14 +440,15 @@ export const NEW_RESTORED_BOOKS: Book[] = [
         publisher_name: 'انتشارات نشانه',
         publication_city: 'تهران',
         synopsis:
-          'سومین حلقه از درس‌گفتارهای بالینی دکتر حسن مکارمی با تمرکز بر پراتیک و فن روان‌کاوی لکانی در اتاق درمان: مصاحبه مقدماتی، تشخیص ساختاری (روان‌نژندی، روان‌پریشی، انحراف)، انتقال (Transfert)، زمان متغیر و برش جلسه (Scansion)، و هنر «دگرشنیدن» دال‌ها بدون تحمیل ایگوی درمانگر.',
-        table_of_contents_markdown: `1. جلسات مقدماتی و گذار از شکایت به تقاضای تحلیل
-2. تشخیص ساختاری در برابر برچسب‌گذاری نشانه‌شناختی
-3. جایگاه سوژه مفروض به دانستن و مدیریت انتقال
-4. برش جلسه (Scansion)، تأویل دلالتی و پایان تحلیل`,
-        sample_chapter_markdown: `### هنر دگرشنیدن در اتاق درمان لکانی
+          'سومین دفتر از درس‌گفتارهای بالینی دکتر حسن مکارمی (به اهتمام پریس تنظیفی، با خوشنویسی روی جلد اثر دکتر مکارمی): شکل‌گرفته از یک سخنرانی و مقالهٔ عمومی دربارهٔ شیوهٔ کار روان‌کاو لکانی و سپس خوانش درس‌های نخست «سمینار یک لکان» (مروری بر نوشته‌های بالینی فروید) با محوریت مفاهیم بنیادین «انتقال»، «انتقال متقابل»، «مقاومت» و «دفاع»، به همراه شش سال تجربهٔ نظارت بالینی (سوپرویژن) فردی و گروهی و متن کامل کارگاه آموزشی بیست‌ساعته.',
+        table_of_contents_markdown: `1. درآمد: یک روان‌کاو مکتب لکان چگونه کار می‌کند؟
+2. خوانش درس‌های نخست سمینار یک لکان (مرور نوشته‌های بالینی فروید)
+3. مفاهیم پایهٔ بالین: انتقال، انتقال متقابل، مقاومت و دفاع
+4. شش سال تجربه و نتایج نظارت‌های بالینی فردی و گروهی
+5. متن مکتوب کارگاه آموزشی بیست‌ساعتهٔ دوره‌ای`,
+        sample_chapter_markdown: `### برگرفته از پشت جلد کتاب
 
-روان‌کاو مکتب لکان با گوش سپردن به معنای متعارف جملات بسنده نمی‌کند؛ او به تپش‌ها، مکث‌ها، تکرارها و برش‌های زنجیره دلالت گوش می‌سپارد؛ جایی که سوژه ناخودآگاه از لابه‌لای شکاف گفتار سر برمی‌آورد.`,
+نخست یک سخنرانی بود، سپس به مقاله‌ای عمومی در مورد نحوهٔ کار یک روان‌کاو لکانی تبدیل شد. در پیِ آن با همکارانم در ایران تصمیم گرفتیم چند درس نخست «سمینار یک لکان» را بخوانیم که مروری بر نوشته‌های بالینی فروید است. در این درس‌ها سخن از مفاهیم بسیار اساسیِ کار روان‌کاوی مانند «انتقال»، «انتقال متقابل»، «مقاومت» و «دفاع» است؛ سپس ظرف شش سال تجربیات و نتایج نظارت‌های بالینی فردی و گروهی و در انتها متن کارگاه آموزشی بیست‌ساعته را نیز مکتوب کردیم.`,
         geo_acquisition_links: {
           iran: [{ platform: 'نشر نشانه', url: 'https://taaghche.com', label: 'انتشارات نشانه (تهران)' }],
           international: [],
@@ -462,7 +463,7 @@ export const NEW_RESTORED_BOOKS: Book[] = [
         publisher_name: 'Éditions Neshaneh',
         publication_city: 'Téhéran',
         synopsis:
-          'Troisième cycle des séminaires cliniques du Dr Hassan Makaremi dédié à la pratique concrète de la cure lacanienne : entretiens préliminaires, diagnostic structural, maniement du transfert, scansion et éthique de l’écoute.',
+          'Troisième cycle des séminaires cliniques du Dr Hassan Makaremi (Éditions Neshaneh) : né d’une conférence puis d’une lecture des premières leçons du Séminaire I de Lacan sur les écrits techniques de Freud (transfert, contre-transfert, résistance et défense), enrichi de six années de supervisions cliniques et d’un atelier intensif de vingt heures.',
         geo_acquisition_links: { iran: [], international: [] },
       },
       {
@@ -474,7 +475,7 @@ export const NEW_RESTORED_BOOKS: Book[] = [
         publisher_name: 'Neshaneh Publishing',
         publication_city: 'Tehran',
         synopsis:
-          'Practical clinical seminars by Dr. Hassan Makaremi on Lacanian analytic technique: preliminary interviews, structural diagnosis, transference handling, variable-length sessions (scansion), and listening differently.',
+          'Third clinical seminar volume by Dr. Hassan Makaremi (Neshaneh Publishing), evolving from an introductory lecture into a close reading of the opening lessons of Lacan’s Seminar I on Freud’s technical papers—transference, counter-transference, resistance, and defense—together with six years of clinical supervisions and a 20-hour training workshop.',
         geo_acquisition_links: { iran: [], international: [] },
       },
     ],
@@ -574,7 +575,7 @@ export const NEW_RESTORED_BOOKS: Book[] = [
         id: 'bt400000-0000-0000-0000-000000000051',
         books_id: 'b4000000-0000-0000-0000-000000000006',
         languages_code: 'fa-IR',
-        title: 'درآمدی بر خوانش لاکان: ساختار سوژه (بخش دوم و سوم)',
+        title: 'درآمدی بر خوانش لاکان: ناخودآگاه همانند دستگاه زبان ساختار می‌یابد (بخش دوم و سوم)',
         subtitle: 'نویسنده: ژوئل دُر • مترجم: دکتر مهدی خوریانیان • سرپرست کارگروه گسترش آموزه‌های لکانی و نقاش جلد: دکتر حسن مکارمی',
         publisher_name: 'انتشارات نشانه',
         publication_city: 'تهران',

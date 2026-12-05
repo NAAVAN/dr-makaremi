@@ -151,7 +151,7 @@ export function BooksInteractiveCatalog({ books, locale }: BooksInteractiveCatal
 
   const curatedStripBooks = useMemo(() => {
     const picked = CURATED_PEDESTAL_SLUGS.map((slug) => books.find((b) => b.slug === slug)).filter(
-      (b): b is Book => Boolean(b && (b.cover_image_url || b.back_cover_url))
+      (b): b is Book => Boolean(b && b.cover_image_url)
     );
     return picked.length >= 6 ? picked : books.filter((b) => Boolean(b.cover_image_url)).slice(0, 10);
   }, [books]);
@@ -521,7 +521,9 @@ export function BooksInteractiveCatalog({ books, locale }: BooksInteractiveCatal
 
             const prof = getBookStudioProfile(b.slug, b.page_count || 240, b.pillar, b.genre_key);
             const isSpotlight = b.slug === spotlightBook?.slug;
-            const coverSrc = b.cover_image_url || b.back_cover_url;
+            // Never render a back cover in place of a missing front cover on catalog cards
+            const coverSrc = b.cover_image_url || null;
+            const hasBackOnly = !b.cover_image_url && Boolean(b.back_cover_url);
             const isWideArtBook = b.slug === 'regards-croises-calligraphie';
 
             return (
@@ -603,7 +605,11 @@ export function BooksInteractiveCatalog({ books, locale }: BooksInteractiveCatal
                         <span className="text-xs font-black text-white leading-snug line-clamp-4">
                           {displayTitle}
                         </span>
-                        <span className="text-[9px] text-amber-200/80">✦</span>
+                        <span className="text-[9px] text-amber-200/85">
+                          {hasBackOnly
+                            ? tx('پشت جلد واقعی در نمای 3D', '4e de couv. en 3D', 'Real Back in 3D')
+                            : '✦'}
+                        </span>
                       </div>
                     )}
                     {/* Grounded Plinth Reflection Shadow */}

@@ -49,6 +49,7 @@ import {
   NEW_RESTORED_BOOKS,
   RESTORED_BOOK_COVER_OVERLAYS,
 } from './books/restored-books-data';
+import { applyCuratorialBookOverlay } from './books/curatorial-book-overlays';
 import { getSyncTrainingSnapshot } from './rag/training-store';
 import {
   getDynamicTranslationOverridesSync,
@@ -161,6 +162,13 @@ const SUPPLEMENTAL_BOOKS: Book[] = [
     page_count: 420,
     pillar: 'psychoanalysis',
     genre_key: 'psychoanalysis',
+    editorial_role: 'translator',
+    original_author_name: 'Jacques Lacan',
+    editorial_role_label: {
+      fa: 'نویسنده: ژاک لکان • نخستین ترجمه مستقیم از فرانسه: دکتر حسن مکارمی',
+      fr: 'Jacques Lacan • Première traduction directe en persan : Dr Hassan Makaremi',
+      en: 'Jacques Lacan • First Direct Persian Translation: Dr. Hassan Makaremi',
+    },
     order_index: 1,
     status: 'published',
     created_at: '2018-01-01T00:00:00Z',
@@ -197,11 +205,12 @@ const SUPPLEMENTAL_BOOKS: Book[] = [
   {
     id: 'b3000000-0000-0000-0000-000000000003',
     slug: 'empathies-of-a-psychoanalyst',
-    isbn_13: '978-6007435300',
+    isbn_13: '978-622-6674-06-5',
     publication_year: 2022,
-    page_count: 310,
+    page_count: 240,
     pillar: 'psychoanalysis',
     genre_key: 'psychoanalysis',
+    editorial_role: 'author',
     order_index: 2,
     status: 'published',
     created_at: '2022-03-01T00:00:00Z',
@@ -211,18 +220,19 @@ const SUPPLEMENTAL_BOOKS: Book[] = [
         books_id: 'b3000000-0000-0000-0000-000000000003',
         languages_code: 'fa-IR',
         title: 'همدلی‌های یک روان‌کاو',
-        subtitle: 'گفتارهایی در روان‌درمانی و ادراک انسانی',
+        subtitle: 'کوتاه نوشته‌ها',
         publisher_name: 'انتشارات نشانه',
         publication_city: 'تهران',
         synopsis:
-          'جستارهایی پیرامون همدلی بالینی، آسیب‌شناسی ازهم‌گسستگی و رانه مرگ، و چگونگی التیام تروماهای جمعی و فردی.',
+          'مجموعه «کوتاه نوشته‌ها»ی دکتر حسن مکارمی (منتشرشده در انتشارات نشانه با نقاشی روی جلد اثر نویسنده)؛ تأملات فشرده، شاعرانه و مدنی یک روان‌کاو دربارهٔ همدلی، مسئولیت انسانی، آموزش و تکیه بر توان پایان‌ناپذیر جامعهٔ مدنی و تجربهٔ بشریت.',
+        sample_chapter_markdown: `### برگرفته از پشت جلد کتاب
+
+از تو پرسیدم عبارت «اداره کنید» را چگونه می‌شنوید؟ اداره کنید یعنی خود را به آب و آتش بزنید، جهان را بلرزانید، دیوارها را جابه‌جا کنید، زمان را متوقف کنید، بخندید، گریه کنید، فریاد بزنید، بدوید، اختراع کنید، ابداع کنید، ولی کلاس‌ها را بی‌معلم نگذارید. گفتم این‌ها شما را به جامعهٔ مدنی حواله می‌دهند. بروید از جامعهٔ مدنی، منبع پایان‌ناپذیر توان و قدرت و دانش و تجربهٔ بشریت، یاری بخواهید.`,
         geo_acquisition_links: {
           iran: [
-            { platform: 'طاقچه', url: 'https://taaghche.com', label: 'نسخه دیجیتال' },
+            { platform: 'نشر نشانه', url: 'https://taaghche.com', label: 'انتشارات نشانه (تهران)' },
           ],
-          international: [
-            { platform: 'Amazon', url: 'https://www.amazon.fr/s?k=Hassan+Makaremi', label: 'جستجو در آمازون' },
-          ],
+          international: [],
         },
       },
     ],
@@ -544,19 +554,21 @@ function buildBooksCollection(): Book[] {
         ? null
         : withPack.cover_image_url;
 
-    const withRestored: Book = restoredOverlay
-      ? {
-          ...withPack,
-          ...restoredOverlay,
-          cover_image_url:
-            restoredOverlay.cover_image_url !== undefined
-              ? restoredOverlay.cover_image_url
-              : sanitizedVaultCover,
-        }
-      : {
-          ...withPack,
-          cover_image_url: sanitizedVaultCover,
-        };
+    const withRestored: Book = applyCuratorialBookOverlay(
+      restoredOverlay
+        ? {
+            ...withPack,
+            ...restoredOverlay,
+            cover_image_url:
+              restoredOverlay.cover_image_url !== undefined
+                ? restoredOverlay.cover_image_url
+                : sanitizedVaultCover,
+          }
+        : {
+            ...withPack,
+            cover_image_url: sanitizedVaultCover,
+          }
+    );
 
     const enrich = enrichments[`books:${b.slug}`];
     if (!enrich) return withRestored;

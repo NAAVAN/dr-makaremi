@@ -13,16 +13,25 @@ regenerates color-matched `spine-bg.webp` if the book has no real spine photo, a
 
 import os
 import re
+import sys
 import json
+import argparse
 import importlib.util
 from PIL import Image, ImageOps
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
-DROP_IN_DIR = os.path.join(
+DEFAULT_DROP_IN_DIR = os.path.join(
     ROOT,
     "تصاویر جلد کتابها",
     "_آماده_برای_Gemini_Image",
     "4_خروجی_های_نهایی_Gemini_اینجا_قرار_گیرند",
+)
+PACK2_DROP_IN_DIR = os.path.join(
+    ROOT,
+    "تصاویر جلد کتابها",
+    "_آماده_برای_Gemini_Image",
+    "بسته_2_پشت_جلدها",
+    "3_خروجی_های_نهایی_بسته_2_اینجا_قرار_گیرند",
 )
 PUBLIC_BOOKS_DIR = os.path.join(ROOT, "apps", "web", "public", "images", "books")
 MANIFEST_PATH = os.path.join(PUBLIC_BOOKS_DIR, "restored-covers-manifest.json")
@@ -55,12 +64,18 @@ LTR_SLUGS = {
 
 
 def main():
-    if not os.path.isdir(DROP_IN_DIR):
-        print(f"Drop-in folder not found: {DROP_IN_DIR}")
+    parser = argparse.ArgumentParser(description="Import Gemini-restored book covers into Digital Library.")
+    parser.add_argument("--dir", default=None, help="Custom drop-in folder containing Gemini outputs")
+    parser.add_argument("--pack2", action="store_true", help="Import from Phase 4 Pack #2 back-cover drop-in folder")
+    args = parser.parse_args()
+
+    drop_in_dir = args.dir or (PACK2_DROP_IN_DIR if args.pack2 else DEFAULT_DROP_IN_DIR)
+    if not os.path.isdir(drop_in_dir):
+        print(f"Drop-in folder not found: {drop_in_dir}")
         return
 
     manifest = json.load(open(MANIFEST_PATH, "r", encoding="utf-8")) if os.path.exists(MANIFEST_PATH) else {}
-    files = sorted(os.listdir(DROP_IN_DIR))
+    files = sorted(os.listdir(drop_in_dir))
     imported = 0
     qa_items = []
     os.makedirs(QA_DIR, exist_ok=True)
@@ -71,7 +86,7 @@ def main():
             print(f"SKIPPED (unmatched pattern): {fn}")
             continue
         slug, side, _ext = m.group(1).lower(), m.group(2).lower(), m.group(3)
-        src_path = os.path.join(DROP_IN_DIR, fn)
+        src_path = os.path.join(drop_in_dir, fn)
         bdir = os.path.join(PUBLIC_BOOKS_DIR, slug)
         os.makedirs(bdir, exist_ok=True)
 
