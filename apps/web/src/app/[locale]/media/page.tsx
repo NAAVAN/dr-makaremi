@@ -2,8 +2,9 @@ import React from 'react';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import type { Metadata } from 'next';
-import { Video, Film, ArrowLeft, ArrowRight } from 'lucide-react';
+import { Video, Film, ArrowLeft, ArrowRight, FileText } from 'lucide-react';
 import { getVideoSpeeches, VIDEO_SERIES_CATALOG } from '@/lib/cms';
+import { getVideoTranscriptionProgress } from '@/lib/video-transcription-stats';
 import { isValidLocale, SUPPORTED_LOCALES, type Locale } from '@/lib/i18n';
 import { PaginatedVideosGrid } from '@/components/archive/PaginatedVideosGrid';
 import { buildTrilingualMetadata } from '@/lib/seo-helpers';
@@ -21,19 +22,22 @@ export async function generateMetadata({
   if (!isValidLocale(locale)) return {};
   const isFa = locale === 'fa';
   const isFr = locale === 'fr';
+  const progress = await getVideoTranscriptionProgress();
+  const totalCount = progress.totalVideosInArchive;
+  const transcribedCount = progress.transcriptPackCount;
   return buildTrilingualMetadata({
     locale,
     path: '/media',
     title: isFa
-      ? 'آرشیو ۲۶۱ فیلم، سخنرانی و مجموعه تلویزیونی | دکتر حسن مکارمی'
+      ? `آرشیو ${totalCount} فیلم، سخنرانی و مجموعه تلویزیونی (${transcribedCount} متن پیاده‌سازی‌شده) | دکتر حسن مکارمی`
       : isFr
-        ? 'Archives Vidéos & Conférences (261 Émissions) | Dr Hassan Makaremi'
-        : '261 Video Lectures, Broadcast Series & Speeches Archive',
+        ? `Archives Vidéos & Conférences (${totalCount} Émissions · ${transcribedCount} Transcrites) | Dr Hassan Makaremi`
+        : `${totalCount} Video Lectures, Broadcast Series & Speeches (${transcribedCount} Transcribed)`,
     description: isFa
-      ? 'مجموعه‌های «در روان‌پژوهی» (۵۴ قسمت)، «نگاه روانکاو» (۵۷ قسمت)، «صدای سخن عشق حافظ» (۱۷ ویدیو)، جشنواره یونسکو ۲۰۰۹ و سخنرانی‌های دادخواهی.'
+      ? `آرشیو جامع ${totalCount} برنامه تلویزیونی، سخنرانی و گفت‌وگو (شامل ${transcribedCount} سخنرانی با متن کامل زمان‌دار و قابل جستجو) در روان‌کاوی لکانی، حافظ‌پژوهی و دادخواهی.`
       : isFr
-        ? '261 émissions éducatives, conférences universitaires, séries de psychanalyse et séminaires sur Hafez avec transcriptions.'
-        : 'Complete archive of 261 psychoanalytic broadcasts, Hafez seminars, UNESCO lectures, and human rights speeches.',
+        ? `${totalCount} émissions éducatives, conférences universitaires et séminaires sur Hafez, dont ${transcribedCount} avec transcriptions complètes horodatées.`
+        : `Complete archive of ${totalCount} psychoanalytic broadcasts, Hafez seminars, UNESCO lectures, and speeches, including ${transcribedCount} full timestamped transcripts.`,
     includeMarkdownTwin: false,
   });
 }
@@ -51,6 +55,7 @@ export default async function MediaCatalogPage({
   const tx = (fa: string, fr: string, en: string) => (isFa ? fa : isFr ? fr : en);
 
   const rawVideos = await getVideoSpeeches(locale);
+  const progress = await getVideoTranscriptionProgress(rawVideos);
   const isRealTranscript = (raw?: string | null) =>
     Boolean(raw && raw.replace(/https?:\/\/\S+/gi, '').replace(/\s+/g, ' ').trim().length >= 300);
 
@@ -92,11 +97,45 @@ export default async function MediaCatalogPage({
         </h1>
         <p className="text-sm text-[var(--foreground-muted)] max-w-3xl leading-relaxed">
           {tx(
-            `آرشیو کامل ${videos.length} برنامه تلویزیونی، سخنرانی و مستند شامل مجموعه‌های «در روان‌‌پژوهی»، «نگاه روانکاو»، «صدای سخن عشق (حافظ)»، جشنواره یونسکو ۲۰۰۹ و مستند ۶۰ سال زندگی با پخش‌کننده مقاوم در برابر فیلترینگ.`,
+            `آرشیو کامل ${videos.length.toLocaleString('fa-IR')} برنامه تلویزیونی، سخنرانی و مستند شامل مجموعه‌های «در روان‌‌پژوهی»، «نگاه روانکاو»، «صدای سخن عشق (حافظ)»، جشنواره یونسکو ۲۰۰۹ و کانال رسمی یوتیوب با پخش‌کننده مقاوم در برابر فیلترینگ.`,
             `Archive complète de ${videos.length} émissions éducatives, conférences académiques et documentaires résilients.`,
             `Complete resilient archive of ${videos.length} educational broadcasts, university conferences, Hafez seminars, UNESCO lectures, and biographical documentaries.`
           )}
         </p>
+
+        {/* Live Transcription Coverage Progress Banner (Auto-Synced) */}
+        <div className="rounded-2xl bg-[var(--surface-sunken)] border border-emerald-500/30 p-4 space-y-2.5 max-w-3xl">
+          <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
+            <span className="inline-flex items-center gap-1.5 font-extrabold text-emerald-700 dark:text-emerald-400">
+              <FileText size={14} />
+              <span>
+                {tx(
+                  `${progress.transcriptPackCount.toLocaleString('fa-IR')} سخنرانی دارای متن کامل زمان‌دار (${progress.totalTranscriptWords.toLocaleString('fa-IR')} کلمه قابل جستجو)`,
+                  `${progress.transcriptPackCount} conférences avec transcription complète horodatée (${progress.totalTranscriptWords.toLocaleString('fr-FR')} mots)`,
+                  `${progress.transcriptPackCount} lectures with full timestamped transcripts (${progress.totalTranscriptWords.toLocaleString('en-US')} searchable words)`
+                )}
+              </span>
+            </span>
+            <span className="font-mono font-bold text-emerald-700 dark:text-emerald-400 tabular-nums">
+              {isFa ? `${progress.completionPercent.toLocaleString('fa-IR')}٪ تکمیل‌شده` : `${progress.completionPercent}%`}
+            </span>
+          </div>
+          <div className="h-2 w-full rounded-full bg-[var(--surface-card)] border border-[var(--border-subtle)] overflow-hidden">
+            <div
+              className="h-full rounded-full bg-gradient-to-l from-emerald-500 to-teal-600"
+              style={{ width: `${Math.min(100, progress.completionPercent)}%` }}
+            />
+          </div>
+          {progress.asrPendingRemainingCount > 0 && (
+            <p className="text-[11px] text-[var(--foreground-muted)]">
+              {tx(
+                `استخراج هوشمند متن ${progress.asrPendingRemainingCount.toLocaleString('fa-IR')} ویدیوی باقی‌مانده به‌صورت مستمر ادامه دارد و تمام متون جدید بلافاصله در صفحهٔ هر سخنرانی و دستیار هوشمند پژوهشی اضافه می‌شوند.`,
+                `La transcription automatisée des ${progress.asrPendingRemainingCount} vidéos restantes se poursuit en continu et enrichit instantanément l’assistant de recherche.`,
+                `Automated transcription of the remaining ${progress.asrPendingRemainingCount} videos is continuously in progress and automatically indexed into the AI Research Assistant.`
+              )}
+            </p>
+          )}
+        </div>
       </header>
 
       {/* SECTION 1: MAJOR VIDEO & TV SERIES (Live Clickable Series Filters!) */}

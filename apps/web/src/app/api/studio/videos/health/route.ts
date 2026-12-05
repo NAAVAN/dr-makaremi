@@ -11,6 +11,7 @@ import {
   loadVideoTranscriptsPack,
   writeVideoTranscriptEntry,
 } from '@/lib/vault-loader';
+import { getVideoTranscriptionProgress } from '@/lib/video-transcription-stats';
 import { normalizePersianText, countWords } from '@/lib/etl/persian-normalizer';
 
 const SaveTranscriptSchema = z.object({
@@ -107,29 +108,29 @@ export async function GET(request: NextRequest) {
     getVideoSpeeches('fa'),
     Promise.resolve(getVideoHealthManifest()),
   ]);
-  const pack = loadVideoTranscriptsPack();
-
-  const withSubstantiveTranscript = videos.filter((v) =>
-    (v.translations || []).some(
-      (t) =>
-        t.transcript_markdown &&
-        t.transcript_markdown.replace(/https?:\/\/\S+/gi, '').trim().length >= 300
-    )
-  ).length;
+  const progress = await getVideoTranscriptionProgress(videos);
 
   return NextResponse.json(
     {
       ok: true,
       summary: {
-        totalRecords: videos.length,
-        withTranscriptCount: withSubstantiveTranscript,
-        transcriptPackKeys: Object.keys(pack).length,
-        healthyCount: manifest?.healthyCount ?? 0,
+        totalRecords: progress.totalVideosInArchive,
+        withTranscriptCount: progress.transcribedVideosCount,
+        transcriptPackKeys: progress.transcriptPackCount,
+        totalTranscriptWords: progress.totalTranscriptWords,
+        totalTranscriptSegments: progress.totalTranscriptSegments,
+        pendingQueueCount: progress.asrPendingRemainingCount,
+        pendingRemainingHours: progress.asrPendingRemainingHours,
+        skippedUnavailableCount: progress.asrSkippedUnavailableCount,
+        completionPercent: progress.completionPercent,
+        lastTranscriptUpdatedAt: progress.lastTranscriptUpdatedAt,
+        healthyCount: progress.healthyStreamsCount,
         privateOrUnavailableCount: manifest?.privateOrUnavailableCount ?? 0,
         noStreamCount: manifest?.noStreamCount ?? 0,
       },
+      transcriptionProgress: progress,
       flaggedForStudio: manifest?.flaggedForStudio || [],
-      generatedAt: manifest?.generatedAt || null,
+      generatedAt: progress.generatedAt,
     },
     { headers: { 'Cache-Control': 'no-store' } }
   );

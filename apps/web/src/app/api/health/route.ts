@@ -6,12 +6,14 @@ import {
   FALLBACK_GLOSSARY,
   FALLBACK_VIDEOS,
   FALLBACK_EXHIBITIONS,
+  getVideoSpeeches,
 } from '@/lib/cms';
 import { VERIFIED_IMMUTABLE_SNAPSHOTS } from '@/lib/snapshots';
 import { buildCorpusChunks } from '@/lib/rag/hybrid-search';
 import { getBackupStatus } from '@/lib/ops/backup-manager';
 import { runPreLaunchAudit } from '@/lib/ops/prelaunch-auditor';
 import { getNeonStorageStatus } from '@/lib/commerce/db';
+import { getVideoTranscriptionProgress } from '@/lib/video-transcription-stats';
 
 export const dynamic = 'force-dynamic';
 export const revalidate = 0;
@@ -25,8 +27,12 @@ export async function GET(request: NextRequest) {
 
   try {
     const uptimeSeconds = Math.floor((Date.now() - SERVER_START_TIME) / 1000);
-    const corpusChunks = buildCorpusChunks();
-    const backupReport = await getBackupStatus();
+    const [corpusChunks, backupReport, liveVideos] = await Promise.all([
+      Promise.resolve(buildCorpusChunks()),
+      getBackupStatus(),
+      getVideoSpeeches('fa'),
+    ]);
+    const videoProgress = await getVideoTranscriptionProgress(liveVideos);
     const qaReport = runPreLaunchAudit();
     const commerceStorage = getNeonStorageStatus();
 
@@ -46,8 +52,21 @@ export async function GET(request: NextRequest) {
           articlesCount: FALLBACK_ARTICLES.length,
           booksCount: FALLBACK_BOOKS.length,
           glossaryTermsCount: FALLBACK_GLOSSARY.length,
-          speechesCount: FALLBACK_VIDEOS.length,
+          speechesCount: videoProgress.totalVideosInArchive || FALLBACK_VIDEOS.length,
+          transcribedSpeechesCount: videoProgress.transcriptPackCount,
           exhibitionsCount: FALLBACK_EXHIBITIONS.length,
+        },
+        videoTranscriptionPipeline: {
+          status: 'healthy' as const,
+          totalVideosInArchive: videoProgress.totalVideosInArchive,
+          transcribedVideosCount: videoProgress.transcriptPackCount,
+          totalTranscriptWords: videoProgress.totalTranscriptWords,
+          totalTranscriptSegments: videoProgress.totalTranscriptSegments,
+          asrPendingRemainingCount: videoProgress.asrPendingRemainingCount,
+          asrPendingRemainingHours: videoProgress.asrPendingRemainingHours,
+          asrSkippedUnavailableCount: videoProgress.asrSkippedUnavailableCount,
+          completionPercent: videoProgress.completionPercent,
+          lastTranscriptUpdatedAt: videoProgress.lastTranscriptUpdatedAt,
         },
         immutableSnapshots: {
           status: 'healthy' as const,

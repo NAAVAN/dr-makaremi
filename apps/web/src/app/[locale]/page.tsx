@@ -22,6 +22,7 @@ import {
   GLOBAL_AUTHORITY_BADGES,
   resolveBadgeHref,
 } from '@/lib/cms';
+import { getVideoTranscriptionProgress } from '@/lib/video-transcription-stats';
 import { Book3DShowcase } from '@/components/books/Book3DShowcase';
 import { NewsletterSignup } from '@/components/newsletter/NewsletterSignup';
 import { MuseumHeroSection } from '@/components/home/MuseumHeroSection';
@@ -47,6 +48,7 @@ export default async function HomePage({
     getExhibitions(locale),
     getArtworks(locale),
   ]);
+  const videoProgress = await getVideoTranscriptionProgress(videos);
 
   const featuredBook = books[0];
   const featuredBookTrans =
@@ -83,11 +85,11 @@ export default async function HomePage({
       id: 'portal-films',
       title: isFa ? 'فیلم‌ها و سخنرانی‌ها' : isFr ? 'Vidéos & Conférences' : 'Films & Lectures',
       subtitle: isFa
-        ? 'در روان‌‌پژوهی، نگاه روانکاو، حافظ و نشست‌های یونسکو'
+        ? `شامل ${videoProgress.transcriptPackCount.toLocaleString('fa-IR')} سخنرانی با متن کامل زمان‌دار و قابل جستجو`
         : isFr
-          ? 'Séries télévisées, UNESCO et séminaires Hafez'
-          : 'TV lecture series, UNESCO & Hafez seminars',
-      count: videos.length,
+          ? `Dont ${videoProgress.transcriptPackCount} conférences avec transcription horodatée`
+          : `Including ${videoProgress.transcriptPackCount} lectures with full timestamped transcripts`,
+      count: videoProgress.totalVideosInArchive,
       unit: isFa ? 'ویدیو' : isFr ? 'vidéos' : 'videos',
       href: `/${locale}/media`,
       icon: Video,

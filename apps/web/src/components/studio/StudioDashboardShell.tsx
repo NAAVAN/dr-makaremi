@@ -16,6 +16,7 @@ import {
   ShoppingBag,
 } from 'lucide-react';
 import type { AiProviderRuntimeStatus, Locale } from '@makaremi/shared';
+import type { VideoTranscriptionProgressSnapshot } from '@/lib/video-transcription-stats';
 import { StudioOverview, type StudioTabId } from './StudioOverview';
 import { WorkCreatorWizard } from './WorkCreatorWizard';
 import { ArchiveEnricherPanel } from './ArchiveEnricherPanel';
@@ -48,17 +49,31 @@ export function StudioDashboardShell({
   const [manualQueueCount, setManualQueueCount] = useState(0);
   const [localDraftsCount, setLocalDraftsCount] = useState(0);
   const [aiStatus, setAiStatus] = useState<AiProviderRuntimeStatus | null>(initialAiStatus);
+  const [videoProgress, setVideoProgress] = useState<VideoTranscriptionProgressSnapshot | null>(null);
+  const [refreshingStats, setRefreshingStats] = useState(false);
 
   const refreshOverviewStats = useCallback(async () => {
+    setRefreshingStats(true);
     try {
-      const res = await fetch('/api/studio/works?page=1&pageSize=1');
-      const data = await res.json();
-      if (res.ok && data.ok) {
-        setStats(data.stats || null);
-        setManualQueueCount(data.manualQueueCount || 0);
+      const [worksRes, videosHealthRes] = await Promise.all([
+        fetch('/api/studio/works?page=1&pageSize=1', { cache: 'no-store' }),
+        fetch('/api/studio/videos/health', { cache: 'no-store' }),
+      ]);
+      const [worksData, videosData] = await Promise.all([
+        worksRes.json().catch(() => null),
+        videosHealthRes.json().catch(() => null),
+      ]);
+      if (worksRes.ok && worksData?.ok) {
+        setStats(worksData.stats || null);
+        setManualQueueCount(worksData.manualQueueCount || 0);
+      }
+      if (videosHealthRes.ok && videosData?.ok && videosData.transcriptionProgress) {
+        setVideoProgress(videosData.transcriptionProgress);
       }
     } catch {
       // ignore transient errors
+    } finally {
+      setRefreshingStats(false);
     }
   }, []);
 
@@ -145,8 +160,8 @@ export function StudioDashboardShell({
                   type="button"
                   onClick={() => setFontScale(f.id)}
                   className={`px-2.5 py-1 rounded-lg transition-colors ${fontScale === f.id
-                      ? 'bg-[var(--surface-card)] text-[var(--foreground)] shadow-sm'
-                      : 'text-[var(--foreground-muted)] hover:text-[var(--foreground)]'
+                    ? 'bg-[var(--surface-card)] text-[var(--foreground)] shadow-sm'
+                    : 'text-[var(--foreground-muted)] hover:text-[var(--foreground)]'
                     }`}
                 >
                   {f.label}
@@ -187,8 +202,8 @@ export function StudioDashboardShell({
                 type="button"
                 onClick={() => setActiveTab(item.id)}
                 className={`min-h-[42px] shrink-0 inline-flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-extrabold border transition-colors ${active
-                    ? 'bg-[var(--primary)] border-[var(--primary)] text-[var(--primary-foreground)]'
-                    : 'bg-[var(--surface-sunken)] border-[var(--border-subtle)] text-[var(--foreground)] hover:border-[var(--primary)]'
+                  ? 'bg-[var(--primary)] border-[var(--primary)] text-[var(--primary-foreground)]'
+                  : 'bg-[var(--surface-sunken)] border-[var(--border-subtle)] text-[var(--foreground)] hover:border-[var(--primary)]'
                   }`}
               >
                 <Icon size={16} />
@@ -205,6 +220,9 @@ export function StudioDashboardShell({
           <StudioOverview
             locale={locale}
             stats={stats}
+            videoProgress={videoProgress}
+            refreshingStats={refreshingStats}
+            onRefreshStats={refreshOverviewStats}
             localDraftsCount={localDraftsCount}
             manualQueueCount={manualQueueCount}
             aiStatus={aiStatus}

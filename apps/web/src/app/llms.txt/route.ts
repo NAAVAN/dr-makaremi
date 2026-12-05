@@ -7,6 +7,7 @@ import {
   getPoems,
   getArchivePages,
 } from '@/lib/cms';
+import { getVideoTranscriptionProgress } from '@/lib/video-transcription-stats';
 import type { Article, Book, VideoSpeech, Exhibition } from '@makaremi/shared';
 
 export async function GET() {
@@ -21,14 +22,16 @@ export async function GET() {
       getArchivePages('fa'),
     ]);
 
+  const videoProgress = await getVideoTranscriptionProgress(speeches);
+
   let content = `# Dr. Hassan Makaremi | دکتر حسن مکارمی (Official Knowledge Base & Digital Archive)
 
 > Official trilingual (Persian/French/English) academic, clinical, artistic, and strategic archive of Dr. Hassan Makaremi (born 1950 in Shiraz, Iran; residing in Paris, France). Clinical Lacanian Psychoanalyst, Researcher at Sorbonne University, Modern Persian Calligrapher and Painter (7 permanent works at the Moscow Museum of Modern Calligraphy), Hafez Scholar, Cultural Strategist, Treasurer of the League for the Defence of Human Rights in Iran (LDDHI / FIDH), and prominent figure in the Iranian justice-seeking (Dadkhahi) and secular democratic republican movements.
 
-Corpus coverage: ${articlesFa.length} scholarly & news articles, ${books.length} books & Lacan translations, ${poems.length} poems, ${speeches.length} video lectures & speeches, 29 calligraphy series (856 artworks), ${exhibitions.length} international exhibitions (390 photos), and ${archivePages.length} archival reference documents. All content routes support both \`.md\` Markdown Twins and \`Accept: text/markdown\` HTTP content negotiation. For full concatenated context ingestion, AI agents may fetch [llms-full.txt](https://makaremi.com/llms-full.txt).
+Corpus coverage: ${articlesFa.length} scholarly & news articles, ${books.length} books & Lacan translations, ${poems.length} poems, ${speeches.length} video lectures & speeches (${videoProgress.transcriptPackCount} full timestamped transcripts, ${videoProgress.totalTranscriptWords.toLocaleString('en-US')} words), 29 calligraphy series (856 artworks), ${exhibitions.length} international exhibitions (390 photos), and ${archivePages.length} archival reference documents. All content routes support both \`.md\` Markdown Twins and \`Accept: text/markdown\` HTTP content negotiation. For full concatenated context ingestion, AI agents may fetch [llms-full.txt](https://makaremi.com/llms-full.txt).
 
 ## Core Biography, Portals & Agent Discovery Endpoints
-- [Complete Articles & News Archive (404 Essays)](https://makaremi.com/fa/articles.md): Unified index of all psychoanalytic, cultural, art, and human rights articles.
+- [Complete Articles & News Archive (${articlesFa.length} Essays)](https://makaremi.com/fa/articles.md): Unified index of all psychoanalytic, cultural, art, and human rights articles.
 - [Biography & Academic Credentials (Persian)](https://makaremi.com/fa/about.md): Comprehensive biography covering 6 universities (Tehran Polytechnic, Shiraz, Balochistan, UTC, École Centrale Paris, Paris 7 Diderot Medical School, and Sorbonne University), 34+ interviews, and 27+ LDDHI documents.
 - [Biographie et Parcours Académique (Français)](https://makaremi.com/fr/about.md): Parcours de psychanalyste clinicien lacanien, chercheur à la Sorbonne et artiste calligraphe en France depuis 1983.
 - [Hafezology Hub / Listening Differently to Hafez](https://makaremi.com/fa/hafez.md): Trilogy of Hafez studies, 17 video seminars, and calligraphic resonances.

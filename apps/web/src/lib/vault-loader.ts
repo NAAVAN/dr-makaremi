@@ -347,36 +347,95 @@ export function writeCommerceJson<T>(filename: string, data: T): void {
 
 export function invalidateTranscriptsCache(): void {
   for (const k of Array.from(cache.keys())) {
-    if (k.startsWith('transcripts:')) cache.delete(k);
+    if (k.startsWith('transcripts:')) {
+      cache.delete(k);
+      overlayMtimes.delete(k);
+    }
   }
 }
 
-export function loadVideoTranscriptsPack(): Record<string, VideoTranscriptRecord> {
-  const cacheKey = 'transcripts:videos.json';
-  if (cache.has(cacheKey)) {
-    return cache.get(cacheKey) as Record<string, VideoTranscriptRecord>;
-  }
-  const repoData = readJsonFromDir<Record<string, VideoTranscriptRecord>>(
-    TRANSCRIPTS_DIR,
-    `${cacheKey}:repo`,
-    'videos.json',
-    {}
-  );
-  const tmpFile = path.join(SERVERLESS_TMP_ROOT, 'transcripts', 'videos.json');
-  let merged = repoData;
+export interface AsrPendingQueueItem {
+  youtubeVideoId: string;
+  slug: string;
+  allSlugs?: string[];
+  sourceLang?: 'fa' | 'fr' | 'en';
+  durationSec?: number;
+  titleFa?: string;
+  seriesSlug?: string;
+  pillar?: string;
+}
+
+export interface AsrPendingQueueFile {
+  generatedAt?: string;
+  pendingCount?: number;
+  totalDurationHours?: number;
+  items: AsrPendingQueueItem[];
+}
+
+export interface AsrSkippedUnavailableEntry {
+  youtubeVideoId: string;
+  slug?: string;
+  reason?: string;
+  checkedAt?: string;
+}
+
+function readTranscriptJsonFresh<T>(filename: string, fallback: T): T {
+  const cacheKey = `transcripts:${filename}`;
+  const repoFile = path.join(TRANSCRIPTS_DIR, filename);
+  const tmpFile = path.join(SERVERLESS_TMP_ROOT, 'transcripts', filename);
+
+  let currentMtime = 0;
   try {
-    if (fs.existsSync(tmpFile)) {
-      const tmpData = JSON.parse(fs.readFileSync(tmpFile, 'utf8')) as Record<
-        string,
-        VideoTranscriptRecord
-      >;
-      merged = { ...repoData, ...tmpData };
+    if (fs.existsSync(repoFile)) currentMtime += fs.statSync(repoFile).mtimeMs;
+    if (fs.existsSync(tmpFile)) currentMtime += fs.statSync(tmpFile).mtimeMs;
+  } catch {
+    // ignore stat error
+  }
+
+  if (cache.has(cacheKey) && overlayMtimes.get(cacheKey) === currentMtime) {
+    return cache.get(cacheKey) as T;
+  }
+
+  let data: T = fallback;
+  try {
+    if (fs.existsSync(repoFile)) {
+      data = JSON.parse(fs.readFileSync(repoFile, 'utf8')) as T;
     }
   } catch {
-    // ignore tmp read failure
+    data = fallback;
   }
-  cache.set(cacheKey, merged);
-  return merged;
+
+  if (filename === 'videos.json') {
+    try {
+      if (fs.existsSync(tmpFile)) {
+        const tmpData = JSON.parse(fs.readFileSync(tmpFile, 'utf8')) as Record<string, unknown>;
+        if (data && typeof data === 'object' && !Array.isArray(data)) {
+          data = { ...(data as Record<string, unknown>), ...tmpData } as T;
+        }
+      }
+    } catch {
+      // ignore tmp read failure
+    }
+  }
+
+  cache.set(cacheKey, data);
+  overlayMtimes.set(cacheKey, currentMtime);
+  return data;
+}
+
+export function loadVideoTranscriptsPack(): Record<string, VideoTranscriptRecord> {
+  return readTranscriptJsonFresh<Record<string, VideoTranscriptRecord>>('videos.json', {});
+}
+
+export function loadAsrPendingQueue(): AsrPendingQueueFile {
+  return readTranscriptJsonFresh<AsrPendingQueueFile>('asr-pending-queue.json', { items: [] });
+}
+
+export function loadAsrSkippedUnavailable(): Record<string, AsrSkippedUnavailableEntry> {
+  return readTranscriptJsonFresh<Record<string, AsrSkippedUnavailableEntry>>(
+    'asr-skipped-unavailable.json',
+    {}
+  );
 }
 
 export function writeVideoTranscriptEntry(

@@ -1,10 +1,9 @@
 'use client';
 
-import React from 'react';
+import React, { useEffect, useState } from 'react';
 import {
   ShieldCheck,
   CheckCircle2,
-  Server,
   KeyRound,
   Radio,
   FileCheck,
@@ -12,18 +11,72 @@ import {
   Lock,
   Activity,
   Layers,
-  Database,
+  Video,
 } from 'lucide-react';
 import type { Locale } from '@makaremi/shared';
+import type { VideoTranscriptionProgressSnapshot } from '@/lib/video-transcription-stats';
 
 interface SystemStatusDashboardProps {
   locale: Locale;
+  initialVideoProgress?: VideoTranscriptionProgressSnapshot | null;
+  catalogCounts?: {
+    articles: number;
+    books: number;
+    poems: number;
+    exhibitions: number;
+    videos: number;
+  };
 }
 
-export function SystemStatusDashboard({ locale }: SystemStatusDashboardProps) {
+export function SystemStatusDashboard({
+  locale,
+  initialVideoProgress = null,
+  catalogCounts,
+}: SystemStatusDashboardProps) {
   const isFa = locale === 'fa';
   const isFr = locale === 'fr';
   const tx = (fa: string, fr: string, en: string) => (isFa ? fa : isFr ? fr : en);
+  const [liveVideoStats, setLiveVideoStats] = useState<{
+    totalVideosInArchive: number;
+    transcribedVideosCount: number;
+    totalTranscriptWords: number;
+    asrPendingRemainingCount: number;
+    asrPendingRemainingHours: number;
+    completionPercent: number;
+    lastTranscriptUpdatedAt: string | null;
+  } | null>(
+    initialVideoProgress
+      ? {
+          totalVideosInArchive: initialVideoProgress.totalVideosInArchive,
+          transcribedVideosCount: initialVideoProgress.transcriptPackCount,
+          totalTranscriptWords: initialVideoProgress.totalTranscriptWords,
+          asrPendingRemainingCount: initialVideoProgress.asrPendingRemainingCount,
+          asrPendingRemainingHours: initialVideoProgress.asrPendingRemainingHours,
+          completionPercent: initialVideoProgress.completionPercent,
+          lastTranscriptUpdatedAt: initialVideoProgress.lastTranscriptUpdatedAt,
+        }
+      : null
+  );
+
+  useEffect(() => {
+    fetch('/api/health', { cache: 'no-store' })
+      .then((r) => r.json())
+      .then((data) => {
+        const vp = data?.subsystems?.videoTranscriptionPipeline;
+        if (vp && typeof vp.transcribedVideosCount === 'number') {
+          setLiveVideoStats({
+            totalVideosInArchive: vp.totalVideosInArchive,
+            transcribedVideosCount: vp.transcribedVideosCount,
+            totalTranscriptWords: vp.totalTranscriptWords,
+            asrPendingRemainingCount: vp.asrPendingRemainingCount,
+            asrPendingRemainingHours: vp.asrPendingRemainingHours,
+            completionPercent: vp.completionPercent,
+            lastTranscriptUpdatedAt: vp.lastTranscriptUpdatedAt,
+          });
+        }
+      })
+      .catch(() => {});
+  }, []);
 
   const phaseCards = [
     {
@@ -231,6 +284,84 @@ export function SystemStatusDashboard({ locale }: SystemStatusDashboardProps) {
           </div>
         </div>
       </div>
+
+      {/* Live Video Archive & AI Transcription Progress Telemetry */}
+      {liveVideoStats && (
+        <section
+          aria-label={tx('پیشرفت زنده استخراج متن ویدیوها', 'Progression des transcriptions vidéo', 'Live Video Transcription Progress')}
+          className="bg-[var(--surface-overlay)] border border-emerald-500/35 rounded-2xl p-6 space-y-4 shadow-sm"
+        >
+          <div className="flex flex-wrap items-center justify-between gap-3">
+            <h2 className="text-base sm:text-lg font-bold text-[var(--foreground)] flex items-center gap-2">
+              <Video className="text-emerald-500" size={19} />
+              <span>
+                {tx(
+                  'پایش زندهٔ آرشیو ویدیویی و پایپ‌لاین استخراج متن سخنرانی‌ها',
+                  'Suivi en direct de la transcription des conférences vidéo',
+                  'Live Video Archive & Speech Transcription Pipeline'
+                )}
+              </span>
+            </h2>
+            <span className="text-xs font-mono font-bold px-3 py-1 rounded-full bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border border-emerald-500/25 tabular-nums">
+              {liveVideoStats.completionPercent}%
+            </span>
+          </div>
+
+          <div className="h-2.5 w-full rounded-full bg-[var(--surface-sunken)] border border-[var(--border-subtle)] overflow-hidden">
+            <div
+              className="h-full rounded-full bg-gradient-to-r from-emerald-500 to-teal-500 transition-all duration-700"
+              style={{ width: `${Math.min(100, liveVideoStats.completionPercent)}%` }}
+            />
+          </div>
+
+          <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 text-xs">
+            <div className="p-3.5 rounded-xl bg-[var(--surface-sunken)] border border-[var(--border-subtle)]">
+              <div className="text-[var(--foreground-muted)] font-medium">
+                {tx('کل ویدیوهای ثبت‌شده در آرشیو', 'Vidéos archivées', 'Total Archived Videos')}
+              </div>
+              <div className="font-mono font-black text-lg text-[var(--foreground)] mt-1 tabular-nums">
+                {liveVideoStats.totalVideosInArchive.toLocaleString(isFa ? 'fa-IR' : 'en-US')}
+              </div>
+            </div>
+            <div className="p-3.5 rounded-xl bg-[var(--surface-sunken)] border border-[var(--border-subtle)]">
+              <div className="text-[var(--foreground-muted)] font-medium">
+                {tx('ویدیوهای دارای متن کامل زمان‌دار', 'Vidéos transcrites', 'Transcribed Videos')}
+              </div>
+              <div className="font-mono font-black text-lg text-emerald-600 dark:text-emerald-400 mt-1 tabular-nums">
+                {liveVideoStats.transcribedVideosCount.toLocaleString(isFa ? 'fa-IR' : 'en-US')}
+              </div>
+            </div>
+            <div className="p-3.5 rounded-xl bg-[var(--surface-sunken)] border border-[var(--border-subtle)]">
+              <div className="text-[var(--foreground-muted)] font-medium">
+                {tx('کلمات پیاده‌سازی‌شده در پایگاه دانش', 'Mots transcrits (RAG)', 'Transcribed Words Indexed')}
+              </div>
+              <div className="font-mono font-black text-lg text-[var(--foreground)] mt-1 tabular-nums">
+                {liveVideoStats.totalTranscriptWords.toLocaleString(isFa ? 'fa-IR' : 'en-US')}
+              </div>
+            </div>
+            <div className="p-3.5 rounded-xl bg-[var(--surface-sunken)] border border-[var(--border-subtle)]">
+              <div className="text-[var(--foreground-muted)] font-medium">
+                {tx('باقی‌مانده در صف استخراج خودکار', 'En file d’attente ASR', 'Pending in Auto-ASR Queue')}
+              </div>
+              <div className="font-mono font-black text-lg text-amber-600 dark:text-amber-400 mt-1 tabular-nums">
+                {liveVideoStats.asrPendingRemainingCount.toLocaleString(isFa ? 'fa-IR' : 'en-US')}
+              </div>
+            </div>
+          </div>
+
+          {catalogCounts && (
+            <div className="pt-2 border-t border-[var(--border-subtle)] flex flex-wrap items-center gap-3 text-[11px] font-mono text-[var(--foreground-muted)]">
+              <span>
+                {tx(
+                  `مجموعهٔ زنده سایت: ${catalogCounts.articles.toLocaleString('fa-IR')} مقاله · ${catalogCounts.books.toLocaleString('fa-IR')} کتاب · ${catalogCounts.poems.toLocaleString('fa-IR')} شعر · ${catalogCounts.videos.toLocaleString('fa-IR')} ویدیو · ${catalogCounts.exhibitions.toLocaleString('fa-IR')} نمایشگاه`,
+                  `Catalogue en direct : ${catalogCounts.articles} articles · ${catalogCounts.books} livres · ${catalogCounts.poems} poèmes · ${catalogCounts.videos} vidéos · ${catalogCounts.exhibitions} expos`,
+                  `Live Catalog: ${catalogCounts.articles} Articles · ${catalogCounts.books} Books · ${catalogCounts.poems} Poems · ${catalogCounts.videos} Videos · ${catalogCounts.exhibitions} Exhibitions`
+                )}
+              </span>
+            </div>
+          )}
+        </section>
+      )}
 
       {/* 7 Phases Card Grid */}
       <section aria-label={tx('کارنامه ۷ فاز معماری', 'Bilan des 7 phases', '7 Architectural Phases Scorecard')} className="space-y-4">

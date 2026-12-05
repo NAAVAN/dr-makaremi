@@ -1,6 +1,6 @@
 {
   "generatedAt": "2026-12-02T19:09:17.261Z",
-  "pendingCount": 316,
+  "pendingCount": 184,
   "totalDurationHours": 156.35,
   "items": [
     {
@@ -3795,5 +3795,10 @@
       "seriesSlug": "negah-be-jameeh",
       "pillar": "cultural_strategy"
     }
-  ]
+  ],
+  "updatedAt": "2026-12-05T08:47:16.571749Z",
+  "remainingDurationHours": 135.83,
+  "transcribedCount": 371,
+  "totalTranscriptWords": 749899,
+  "skippedCount": 6
 }

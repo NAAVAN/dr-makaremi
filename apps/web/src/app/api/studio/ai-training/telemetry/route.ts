@@ -7,6 +7,7 @@ import {
   getTrainingTelemetryOverview,
   updateFeedbackTriageStatus,
 } from '@/lib/rag/training-store';
+import { getVideoTranscriptionProgress } from '@/lib/video-transcription-stats';
 
 const HEADERS = {
   'Content-Type': 'application/json; charset=utf-8',
@@ -26,8 +27,11 @@ export async function GET(request: NextRequest) {
     return NextResponse.json({ ok: false, error: 'Unauthorized studio access' }, { status: 401, headers: HEADERS });
   }
 
-  const overview = await getTrainingTelemetryOverview();
-  return NextResponse.json({ ok: true, overview }, { status: 200, headers: HEADERS });
+  const [overview, videoProgress] = await Promise.all([
+    getTrainingTelemetryOverview(),
+    getVideoTranscriptionProgress(),
+  ]);
+  return NextResponse.json({ ok: true, overview, videoProgress }, { status: 200, headers: HEADERS });
 }
 
 export async function PATCH(request: NextRequest) {
@@ -55,6 +59,9 @@ export async function PATCH(request: NextRequest) {
   }
 
   await updateFeedbackTriageStatus(check.data.feedbackId, check.data.triagedStatus);
-  const overview = await getTrainingTelemetryOverview();
-  return NextResponse.json({ ok: true, overview }, { status: 200, headers: HEADERS });
+  const [overview, videoProgress] = await Promise.all([
+    getTrainingTelemetryOverview(),
+    getVideoTranscriptionProgress(),
+  ]);
+  return NextResponse.json({ ok: true, overview, videoProgress }, { status: 200, headers: HEADERS });
 }

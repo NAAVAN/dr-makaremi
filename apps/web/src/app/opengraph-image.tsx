@@ -1,4 +1,11 @@
 import { ImageResponse } from 'next/og';
+import {
+  FALLBACK_ARTICLES,
+  FALLBACK_BOOKS,
+  FALLBACK_EXHIBITIONS,
+  FALLBACK_POEMS,
+  FALLBACK_VIDEOS,
+} from '@/lib/cms';
 
 export const runtime = 'nodejs';
 export const alt = 'Dr. Hassan Makaremi — Official Trilingual Digital Museum & Scholarly Archive';
@@ -74,7 +81,9 @@ export default function OpenGraphImage() {
             color: '#C7D3D1',
           }}
         >
-          <span>404 Articles · 25 Books · 300 Poems · 261 Videos · 27 Exhibitions</span>
+          <span>
+            {`${FALLBACK_ARTICLES.length} Articles · ${FALLBACK_BOOKS.length} Books · ${FALLBACK_POEMS.length} Poems · ${FALLBACK_VIDEOS.length} Videos · ${FALLBACK_EXHIBITIONS.length} Exhibitions`}
+          </span>
           <span style={{ color: '#E2B857' }}>Paris — Shiraz</span>
         </div>
       </div>

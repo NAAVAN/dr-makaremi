@@ -78,6 +78,9 @@ export function ArchiveEnricherPanel({ onEnrichedSuccess }: ArchiveEnricherPanel
   const [videoHealthSummary, setVideoHealthSummary] = useState<{
     totalRecords: number;
     withTranscriptCount: number;
+    totalTranscriptWords?: number;
+    pendingQueueCount?: number;
+    completionPercent?: number;
     privateOrUnavailableCount: number;
     noStreamCount: number;
   } | null>(null);
@@ -576,9 +579,19 @@ export function ArchiveEnricherPanel({ onEnrichedSuccess }: ArchiveEnricherPanel
               <div className="flex items-center gap-2 text-xs font-extrabold text-amber-900 dark:text-amber-300">
                 <AlertTriangle size={15} className="shrink-0" />
                 <span>
-                  گزارش سلامت ویدیوهای آرشیو: {flaggedVideos.length} رکورد نیازمند بررسی لینک یوتیوب یا عمومی‌سازی
+                  گزارش سلامت و پیشرفت متن ویدیوهای آرشیو: {flaggedVideos.length} رکورد نیازمند بررسی لینک یوتیوب
                   {videoHealthSummary &&
-                    ` (${videoHealthSummary.withTranscriptCount} ویدیو دارای متن کامل)`}
+                    ` · ${videoHealthSummary.withTranscriptCount.toLocaleString('fa-IR')} ویدیو دارای متن کامل${
+                      videoHealthSummary.totalTranscriptWords
+                        ? ` (${videoHealthSummary.totalTranscriptWords.toLocaleString('fa-IR')} کلمه`
+                        : ''
+                    }${
+                      typeof videoHealthSummary.pendingQueueCount === 'number'
+                        ? ` · ${videoHealthSummary.pendingQueueCount.toLocaleString('fa-IR')} در صف خودکار · پیشرفت ${videoHealthSummary.completionPercent ?? 0}٪)`
+                        : videoHealthSummary.totalTranscriptWords
+                          ? ')'
+                          : ''
+                    }`}
                 </span>
               </div>
               <button

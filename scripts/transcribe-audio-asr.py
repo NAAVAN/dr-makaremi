@@ -985,6 +985,14 @@ def main():
                 failed += 1
                 print(f"  ERROR on {yt_id}: {exc}", file=sys.stderr, flush=True)
 
+    if completed_asr + completed_captions + unavailable_count > 0:
+        try:
+            sync_script = ROOT / "scripts" / "sync-video-progress-manifests.py"
+            if sync_script.exists():
+                subprocess.run([sys.executable, str(sync_script)], check=False)
+        except Exception as sync_err:
+            print(f"  WARN: manifest sync skipped: {sync_err}", file=sys.stderr, flush=True)
+
     print(
         f"\n=== ASR RUN SUMMARY: provider={args.provider}, captions={completed_captions}, asr={completed_asr}, "
         f"unavailable={unavailable_count}, failed={failed}, halted={halted_reason}, "

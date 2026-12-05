@@ -90,6 +90,12 @@ export function StudioAiTrainingStudio() {
   const [conceptEdges, setConceptEdges] = useState<AiConceptEdge[]>([]);
   const [trainingDocs, setTrainingDocs] = useState<AiTrainingDocument[]>([]);
   const [telemetry, setTelemetry] = useState<AiTrainingTelemetryOverview | null>(null);
+  const [videoCorpusStats, setVideoCorpusStats] = useState<{
+    transcriptPackCount: number;
+    totalTranscriptWords: number;
+    asrPendingRemainingCount: number;
+    completionPercent: number;
+  } | null>(null);
   const [evalSummary, setEvalSummary] = useState<AiEvalRunSummary | null>(null);
 
   // Form 1: Constitution
@@ -176,6 +182,14 @@ export function StudioAiTrainingStudio() {
       if (dData.ok) setTrainingDocs(dData.documents || []);
       if (tData.ok && tData.overview) {
         setTelemetry(tData.overview);
+        if (tData.videoProgress) {
+          setVideoCorpusStats({
+            transcriptPackCount: tData.videoProgress.transcriptPackCount,
+            totalTranscriptWords: tData.videoProgress.totalTranscriptWords,
+            asrPendingRemainingCount: tData.videoProgress.asrPendingRemainingCount,
+            completionPercent: tData.videoProgress.completionPercent,
+          });
+        }
         if (tData.overview.latestEvalRun) {
           setEvalSummary(tData.overview.latestEvalRun);
         }
@@ -535,6 +549,13 @@ export function StudioAiTrainingStudio() {
               pgvector: {telemetry?.pgvectorAvailable ? `${telemetry.embeddedChunkCount} بردار` : 'آمادهٔ همگام‌سازی'}
             </span>
           </span>
+          {videoCorpusStats && (
+            <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-emerald-500/10 border border-emerald-500/30 text-emerald-700 dark:text-emerald-300 font-bold tabular-nums">
+              <span>
+                متون سخنرانی: {videoCorpusStats.transcriptPackCount.toLocaleString('fa-IR')} ویدیو ({videoCorpusStats.totalTranscriptWords.toLocaleString('fa-IR')} کلمه · {videoCorpusStats.completionPercent}٪)
+              </span>
+            </span>
+          )}
         </div>
       </div>
 

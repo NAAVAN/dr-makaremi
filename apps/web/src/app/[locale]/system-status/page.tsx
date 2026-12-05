@@ -9,6 +9,14 @@ import { SystemStatusDashboard } from '@/components/ops/SystemStatusDashboard';
 import { RoadmapScheduleTable } from '@/components/ops/RoadmapScheduleTable';
 import { CostBreakdownTable } from '@/components/ops/CostBreakdownTable';
 import { buildTrilingualMetadata } from '@/lib/seo-helpers';
+import { getVideoTranscriptionProgress } from '@/lib/video-transcription-stats';
+import {
+  getArticles,
+  getBooks,
+  getExhibitions,
+  getPoems,
+  getVideoSpeeches,
+} from '@/lib/cms';
 
 interface PageProps {
   params: Promise<{
@@ -58,6 +66,15 @@ export default async function SystemStatusPage({ params }: PageProps) {
   const isFa = locale === 'fa';
   const isFr = locale === 'fr';
   const tx = (fa: string, fr: string, en: string) => (isFa ? fa : isFr ? fr : en);
+
+  const [articles, books, poems, exhibitions, videos] = await Promise.all([
+    getArticles('fa'),
+    getBooks('fa'),
+    getPoems('fa'),
+    getExhibitions('fa'),
+    getVideoSpeeches('fa'),
+  ]);
+  const videoProgress = await getVideoTranscriptionProgress(videos);
 
   const jsonLdPayload = {
     '@context': 'https://schema.org',
@@ -164,8 +181,18 @@ export default async function SystemStatusPage({ params }: PageProps) {
             </p>
           </header>
 
-          {/* Section 1: Dashboard with live metrics, 7 phases scorecard, and QA gates */}
-          <SystemStatusDashboard locale={locale} />
+          {/* Section 1: Dashboard with live metrics, video transcription progress, 7 phases scorecard, and QA gates */}
+          <SystemStatusDashboard
+            locale={locale}
+            initialVideoProgress={videoProgress}
+            catalogCounts={{
+              articles: articles.length,
+              books: books.length,
+              poems: poems.length,
+              exhibitions: exhibitions.length,
+              videos: videoProgress.totalVideosInArchive,
+            }}
+          />
 
           {/* Section 2: 12-Week Implementation Roadmap Schedule */}
           <RoadmapScheduleTable locale={locale} />
