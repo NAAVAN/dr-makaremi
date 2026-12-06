@@ -208,19 +208,16 @@ check(
   missingOverlays.join(', ')
 );
 
-// 5D. Verify EAN-13 checksum on all verified ISBN-13 numbers (excluding legacy Alian pre-ISBN placeholder 978-2954890000)
-const LEGACY_ISBN_ALLOWLIST = new Set(['9782954890000']);
+// 5D. Verify EAN-13 checksum on ALL verified ISBN-13 numbers (ZERO exceptions!)
 const invalidIsbns = [];
 for (const src of [dataTs, curatorialTs, cmsTs]) {
   for (const m of src.matchAll(/isbn_13:\s*'([^']+)'/g)) {
     const raw = m[1];
-    const clean = raw.replace(/[^0-9]/g, '');
-    if (LEGACY_ISBN_ALLOWLIST.has(clean)) continue;
     if (!isValidIsbn13(raw)) invalidIsbns.push(raw);
   }
 }
 check(
-  'All verified ISBN-13 values pass EAN-13 mathematical checksum validation',
+  'All verified ISBN-13 values pass strict EAN-13 mathematical checksum validation (0 exceptions)',
   invalidIsbns.length === 0,
   invalidIsbns.join(', ')
 );
@@ -243,6 +240,21 @@ check(
 check(
   "Listening Differently to Hafez colophon uses verified Pardis Danesh ISBN 978-600-300-138-1 (no fake 978-2954890017)",
   heritageTs.includes('978-600-300-138-1') && !heritageTs.includes('978-2954890017')
+);
+check(
+  "Lacan Seminar III credits Neshaneh Publishing & Paris Tanzifi (no placeholder 978-2954890000 / Alian)",
+  cmsTs.includes('پریس تنظیفی') && !cmsTs.includes('978-2954890000') && !heritageTs.includes('978-2954890000')
+);
+check(
+  "Sexology & Psychoanalytic Listening has authentic Persian cover & updated Persian title",
+  Boolean(manifest['sexologie-et-ecoute-psychanalytique']?.frontUrl) &&
+    curatorialTs.includes('سکسولوژی و گوش‌سپاری روان‌کاوانه')
+);
+check(
+  "Inevitable Escape has 4-edition bilingual switcher (FA Vol 1/2 + EN Book 1/2) wired in manifest & data",
+  (manifest['inevitable-escape-thirty-narratives']?.editions?.length || 0) >= 4 &&
+    dataTs.includes("'inevitable-escape-thirty-narratives':") &&
+    dataTs.includes("id: 'en-vol2'")
 );
 
 // 6. Verify Book3DShowcase, BookSampleReader, BookMetadataCard & Catalog Architectural Fixes

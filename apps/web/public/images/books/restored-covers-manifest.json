@@ -223,5 +223,44 @@
     "spineUrl": "/images/books/lacan-seminar-3-psychoses/spine-bg.webp",
     "hasRealSpine": false,
     "editions": []
+  },
+  "sexologie-et-ecoute-psychanalytique": {
+    "frontUrl": "/images/books/sexologie-et-ecoute-psychanalytique/front.webp",
+    "backUrl": null,
+    "spineUrl": "/images/books/sexologie-et-ecoute-psychanalytique/spine-bg.webp",
+    "hasRealSpine": false,
+    "editions": []
+  },
+  "inevitable-escape-thirty-narratives": {
+    "frontUrl": "/images/books/inevitable-escape-thirty-narratives/front.webp",
+    "backUrl": null,
+    "spineUrl": "/images/books/inevitable-escape-thirty-narratives/spine-bg.webp",
+    "hasRealSpine": false,
+    "editions": [
+      {
+        "id": "fa-vol1",
+        "frontUrl": "/images/books/inevitable-escape-thirty-narratives/front-fa-vol1.webp",
+        "backUrl": null,
+        "spineUrl": null
+      },
+      {
+        "id": "fa-vol2",
+        "frontUrl": "/images/books/inevitable-escape-thirty-narratives/front-fa-vol2.webp",
+        "backUrl": null,
+        "spineUrl": null
+      },
+      {
+        "id": "en-vol1",
+        "frontUrl": "/images/books/inevitable-escape-thirty-narratives/front-en-vol1.webp",
+        "backUrl": null,
+        "spineUrl": null
+      },
+      {
+        "id": "en-vol2",
+        "frontUrl": "/images/books/inevitable-escape-thirty-narratives/front-en-vol2.webp",
+        "backUrl": null,
+        "spineUrl": null
+      }
+    ]
   }
 }

@@ -157,17 +157,17 @@ const SUPPLEMENTAL_BOOKS: Book[] = [
   {
     id: 'b1000000-0000-0000-0000-000000000001',
     slug: 'lacan-seminar-3-psychoses',
-    isbn_13: '978-2954890000',
+    isbn_13: null,
     publication_year: 2018,
     page_count: 420,
     pillar: 'psychoanalysis',
     genre_key: 'psychoanalysis',
-    editorial_role: 'translator',
-    original_author_name: 'Jacques Lacan',
+    editorial_role: 'series_director',
+    original_author_name: 'ژاک لکان • ترجمه: پریس تنظیفی',
     editorial_role_label: {
-      fa: 'نویسنده: ژاک لکان • نخستین ترجمه مستقیم از فرانسه: دکتر حسن مکارمی',
-      fr: 'Jacques Lacan • Première traduction directe en persan : Dr Hassan Makaremi',
-      en: 'Jacques Lacan • First Direct Persian Translation: Dr. Hassan Makaremi',
+      fa: 'نویسنده: ژاک لکان • مترجم: پریس تنظیفی • زیر نظر و نقاشی جلد: دکتر حسن مکارمی',
+      fr: 'Jacques Lacan • Trad. Paris Tanzifi • Sous la direction & peinture de couverture : Dr Hassan Makaremi',
+      en: 'Jacques Lacan • Trans. Paris Tanzifi • Supervised & Cover Painting: Dr. Hassan Makaremi',
     },
     order_index: 1,
     status: 'published',
@@ -177,13 +177,13 @@ const SUPPLEMENTAL_BOOKS: Book[] = [
         id: 'bt100000-0000-0000-0000-000000000001',
         books_id: 'b1000000-0000-0000-0000-000000000001',
         languages_code: 'fa-IR',
-        title: 'سمینار سوم ژاک لکان: روان‌پریشی‌ها',
-        subtitle: 'نخستین ترجمه مستقیم از فرانسه به فارسی',
-        publisher_name: 'انتشارات آلیان (Alian Publications)',
-        publication_city: 'پاریس',
+        title: 'روان‌پریشی‌ها: سمینار سوم ژاک لکان (جلد اول)',
+        subtitle: 'مترجم: پریس تنظیفی • زیر نظر: دکتر حسن مکارمی • مطابق متن فرانسه',
+        publisher_name: 'انتشارات نشانه',
+        publication_city: 'تهران',
         synopsis:
-          'نخستین برگردان مستقیم و معتبر سمینار کلاسیک ۱۹۵۵-۱۹۵۶ ژاک لکان پیرامون ساختار روان‌پریشی‌ها، تحلیل خاطرات شربر و مفهوم بنیادین فورکلوژن (Forclusion) از فرانسه به زبان فارسی توسط دکتر حسن مکارمی.',
-        table_of_contents_markdown: `1. مقدمه مترجم: درباره واژه‌گزینی لکانی
+          'برگردان مستقیم و مطابق متن فرانسهٔ سمینار سوم ژاک لکان (۱۹۵۵–۱۹۵۶، جلد اول) دربارهٔ ساختار روان‌پریشی‌ها، پروندهٔ قاضی شربر و مفهوم فورکلوژن (Forclusion)؛ ترجمهٔ پریس تنظیفی زیر نظر علمی و با نقاشی روی جلد اثر دکتر حسن مکارمی در انتشارات نشانه.',
+        table_of_contents_markdown: `1. مقدمه و یادداشت دربارهٔ واژه‌گزینی لکانی مطابق متن فرانسه
 2. گفتار یکم: درباب روان‌پریشی‌ها
 3. گفتار دوم: توهم و دال
 4. گفتار سوم: واقعه شربر
@@ -193,11 +193,9 @@ const SUPPLEMENTAL_BOOKS: Book[] = [
 ژاک لکان در سمینار سوم خود با بازگشت به پرونده قاضی دانیل پل شربر، نشان می‌دهد که روان‌پریشی صرفاً یک ناهنجاری رفتاری یا بیولوژیک نیست، بلکه گسستی بنیادین در زنجیره دلالت است.`,
         geo_acquisition_links: {
           iran: [
-            { platform: 'طاقچه', url: 'https://taaghche.com', label: 'نسخه الکترونیک در طاقچه' },
+            { platform: 'نشر نشانه', url: 'https://taaghche.com', label: 'انتشارات نشانه (تهران)' },
           ],
-          international: [
-            { platform: 'Amazon', url: 'https://www.amazon.fr/s?k=Hassan+Makaremi', label: 'جستجو در آمازون فرانسه' },
-          ],
+          international: [],
         },
       },
     ],

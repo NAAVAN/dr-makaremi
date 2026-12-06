@@ -593,28 +593,28 @@ export const CURATORIAL_BOOK_OVERLAYS: Record<string, CuratorialBookOverlay> = {
     },
     translations: {
       fa: {
-        title: 'گریز ناگزیر: سی روایت از سی سال پیش',
-        subtitle: 'یکی از این سی راوی من هستم (روایت خروج باقر مؤمنی و حسن مکارمی از ایران)',
-        publisher_name: 'انتشارات نقطه (۲ جلد، ۱۱۲۶ صفحه)',
+        title: 'گریز ناگزیر: سی روایت گریز از جمهوری اسلامی ایران',
+        subtitle: 'دوجلدی فارسی و انگلیسی (The Inescapable Escape) • یکی از سی راوی: حسن مکارمی (خروج با باقر مؤمنی)',
+        publisher_name: 'انتشارات نقطه (۲ جلد فارسی + ۲ جلد انگلیسی)',
         publication_city: 'پاریس / کلن',
         synopsis:
-          'مجموعهٔ مستند دو جلدی (۱۱۲۶ صفحه، به کوشش میهن روستا، مهناز متین، سیروس جاویدی و ناصر مهاجر) شامل سی روایت دست‌اول از خروج ناگزیر از ایران پس از انقلاب؛ روایت دکتر حسن مکارمی در این کتاب شرح مستند سفر خروج او و زنده‌یاد باقر مؤمنی به خارج از کشور است.',
+          'مجموعهٔ مستند دوجلدی (۱۱۲۶ صفحه، به کوشش میهن روستا، مهناز متین، سیروس جاویدی و ناصر مهاجر در انتشارات نقطه، منتشرشده به دو زبان فارسی و انگلیسی با عنوان The Inescapable Escape) شامل سی روایت دست‌اول از خروج ناگزیر از ایران پس از انقلاب؛ روایت دکتر حسن مکارمی در این کتاب شرح مستند سفر خروج او و زنده‌یاد باقر مؤمنی از ایران است.',
       },
       fr: {
-        title: 'La Fuite inévitable : Trente récits d’il y a trente ans',
-        subtitle: 'Témoignage de Hassan Makaremi sur son départ d’Iran avec Bagher Momeni',
-        publisher_name: 'Éditions Noghteh (2 volumes, 1126 pages)',
+        title: 'La Fuite inévitable : Trente récits d’exil hors d’Iran',
+        subtitle: 'Éditions persane et anglaise (The Inescapable Escape, 2 vol.) • Témoignage de Hassan Makaremi',
+        publisher_name: 'Éditions Noghteh (2 volumes persan & anglais)',
         publication_city: 'Paris / Cologne',
         synopsis:
-          'Anthologie documentaire en deux volumes (1126 pages, dirigée par Mihan Rousta, Mahnaz Matin, Sirous Javidi et Nasser Mohajer) rassemblant trente témoignages d’exil politique hors d’Iran, dont le récit détaillé du départ de Bagher Momeni et du Dr Hassan Makaremi.',
+          'Anthologie documentaire en deux volumes (1126 pages, dirigée par Mihan Rousta, Mahnaz Matin, Sirous Javidi et Nasser Mohajer aux Éditions Noghteh, publiée en persan et en anglais sous le titre The Inescapable Escape) rassemblant trente témoignages d’exil hors d’Iran, dont le récit du départ de Bagher Momeni et du Dr Hassan Makaremi.',
       },
       en: {
-        title: 'Inevitable Escape: Thirty Narratives from Thirty Years Ago',
-        subtitle: 'Featuring Dr. Hassan Makaremi’s Firsthand Narrative with Bagher Momeni',
-        publisher_name: 'Nashr-e Noghteh (2 Volumes, 1,126 Pages)',
+        title: 'The Inescapable Escape: Thirty Narratives of Escape from Iran',
+        subtitle: 'Persian & English 2-Volume Editions (Books 1 & 2) • Featuring Dr. Hassan Makaremi’s Memoir',
+        publisher_name: 'Nashr-e Noghteh (Books 1 & 2 — Persian & English)',
         publication_city: 'Paris / Cologne',
         synopsis:
-          'A landmark two-volume oral-history anthology (1,126 pages, edited by Mihan Rousta, Mahnaz Matin, Sirous Javidi, and Nasser Mohajer) collecting thirty firsthand narratives of forced departure from Iran, including Dr. Hassan Makaremi’s chronicle of leaving the country alongside Bagher Momeni.',
+          'A landmark two-volume oral-history anthology (1,126 pages, edited by Cyrus Javidi, Mahnaz Matine, Nasser Mohajer, and Mihan Rusta, published in both Persian and English as Books 1 & 2 by Nashr-e Noghteh) collecting thirty firsthand narratives of forced departure from Iran, including Dr. Hassan Makaremi’s chronicle of leaving alongside Bagher Momeni.',
       },
     },
   },
@@ -786,12 +786,12 @@ After the revolution, Mamdali’s young daughter put on a headscarf. The crystal
           'Mémoire universitaire soutenu en 2003 à la Faculté de Médecine de l’Université Paris VII (Denis Diderot) explorant l’apport spécifique de l’écoute psychanalytique — transfert, signifiants, fantasme et triade Réel-Symbolique-Imaginaire — à la pratique clinique de la sexologie.',
       },
       fa: {
-        title: 'سکسولوژی و شنود روان‌کاوانه',
-        subtitle: 'رسالهٔ دیپلم دانشگاهی «سکسولوژی و سلامت عمومی» — دانشکده پزشکی پاریس ۷ (۲۰۰۳)',
-        publisher_name: 'دانشگاه پاریس ۷ (دنی دیدرو — دانشکده پزشکی)',
-        publication_city: 'پاریس',
+        title: 'سکسولوژی و گوش‌سپاری روان‌کاوانه',
+        subtitle: 'برپایهٔ رسالهٔ دیپلم دانشگاهی «سکسولوژی و سلامت عمومی» — دانشکده پزشکی پاریس ۷ (۲۰۰۳)',
+        publisher_name: 'نشر تا / دانشکده پزشکی دانشگاه پاریس ۷ (دنی دیدرو)',
+        publication_city: 'پاریس / تهران',
         synopsis:
-          'پایان‌نامهٔ دانشگاهی دکتر حسن مکارمی در دانشکده پزشکی دانشگاه پاریس ۷ (۲۰۰۳) در پاسخ به این پرسش بنیادین که ویژگی خاص «شنود روان‌کاوانه» (انتقال، تداعی آزاد، دال‌ها، فانتسم و سه ساحت واقعی-خیالی-نمادین) چگونه می‌تواند کارورزی بالینی سکسولوژی را غنا بخشد.',
+          'اثر دکتر حسن مکارمی (منتشرشده به فارسی با عنوان «سکسولوژی وَ گوش‌سپاریِ روان‌کاوانه» برپایهٔ پایان‌نامهٔ ۲۰۰۳ در دانشکده پزشکی دانشگاه پاریس ۷) در پاسخ به این پرسش بنیادین که ویژگی خاص «گوش‌سپاری روان‌کاوانه» (انتقال، تداعی آزاد، دال‌ها، فانتسم و سه ساحت واقعی-خیالی-نمادین) چگونه می‌تواند کارورزی بالینی سکسولوژی را غنا بخشد.',
       },
       en: {
         title: 'Sexology and Psychoanalytic Listening',

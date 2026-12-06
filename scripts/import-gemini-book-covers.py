@@ -33,6 +33,13 @@ PACK2_DROP_IN_DIR = os.path.join(
     "بسته_2_پشت_جلدها",
     "3_خروجی_های_نهایی_بسته_2_اینجا_قرار_گیرند",
 )
+PACK3_DROP_IN_DIR = os.path.join(
+    ROOT,
+    "تصاویر جلد کتابها",
+    "_آماده_برای_Gemini_Image",
+    "بسته_3_واتساپ",
+    "2_خروجی_های_نهایی_بسته_3_اینجا_قرار_گیرند",
+)
 PUBLIC_BOOKS_DIR = os.path.join(ROOT, "apps", "web", "public", "images", "books")
 MANIFEST_PATH = os.path.join(PUBLIC_BOOKS_DIR, "restored-covers-manifest.json")
 
@@ -101,9 +108,12 @@ def main():
     parser = argparse.ArgumentParser(description="Import Gemini-restored book covers into Digital Library.")
     parser.add_argument("--dir", default=None, help="Custom drop-in folder containing Gemini outputs")
     parser.add_argument("--pack2", action="store_true", help="Import from Phase 4 Pack #2 back-cover drop-in folder")
+    parser.add_argument("--pack3", action="store_true", help="Import from Pack #3 WhatsApp drop-in folder")
     args = parser.parse_args()
 
-    drop_in_dir = args.dir or (PACK2_DROP_IN_DIR if args.pack2 else DEFAULT_DROP_IN_DIR)
+    drop_in_dir = args.dir or (
+        PACK3_DROP_IN_DIR if args.pack3 else PACK2_DROP_IN_DIR if args.pack2 else DEFAULT_DROP_IN_DIR
+    )
     if not os.path.isdir(drop_in_dir):
         print(f"Drop-in folder not found: {drop_in_dir}")
         return
@@ -153,7 +163,7 @@ def main():
         rel_url = f"/images/books/{slug}/{side}.webp"
         qa_items.append((f"{slug[:24]} [{side}]", im.copy()))
 
-        # Keep multi-edition Berlin Gardoon front/back in sync with default piano-with-four-hands cover
+        # Keep multi-edition covers synced with default book front/back covers
         if slug == "piano-with-four-hands" and side == "front":
             im.save(os.path.join(bdir, "front-gardoon-berlin.webp"), "WEBP", quality=90, method=6)
         elif slug == "piano-with-four-hands" and side == "back-gardoon-berlin":
@@ -163,6 +173,13 @@ def main():
                 {"frontUrl": None, "backUrl": None, "spineUrl": None, "hasRealSpine": False, "editions": []},
             )
             entry_sync["backUrl"] = "/images/books/piano-with-four-hands/back.webp"
+        elif slug == "inevitable-escape-thirty-narratives" and side == "front-fa-vol1":
+            im.save(os.path.join(bdir, "front.webp"), "WEBP", quality=90, method=6)
+            entry_sync = manifest.setdefault(
+                slug,
+                {"frontUrl": None, "backUrl": None, "spineUrl": None, "hasRealSpine": False, "editions": []},
+            )
+            entry_sync["frontUrl"] = "/images/books/inevitable-escape-thirty-narratives/front.webp"
 
         entry = manifest.setdefault(
             slug,
@@ -177,11 +194,17 @@ def main():
             entry["hasRealSpine"] = True
         else:
             ed_kind, ed_id = side.split("-", 1)
+            matched_ed = None
             for ed in entry.get("editions", []):
                 if ed.get("id") == ed_id:
-                    ed[f"{ed_kind}Url"] = rel_url
+                    matched_ed = ed
+                    break
+            if matched_ed is None:
+                matched_ed = {"id": ed_id, "frontUrl": None, "backUrl": None, "spineUrl": None}
+                entry.setdefault("editions", []).append(matched_ed)
+            matched_ed[f"{ed_kind}Url"] = rel_url
 
-        if not entry.get("hasRealSpine") and side in ("front", "back", "back-gardoon-berlin"):
+        if not entry.get("hasRealSpine") and side in ("front", "back", "back-gardoon-berlin", "front-fa-vol1"):
             fp = os.path.join(bdir, "front.webp")
             bp = os.path.join(bdir, "back.webp")
             f_im = Image.open(fp).convert("RGB") if os.path.exists(fp) else None
