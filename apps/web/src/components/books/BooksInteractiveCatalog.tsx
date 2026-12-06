@@ -5,6 +5,7 @@ import Link from 'next/link';
 import { useSearchParams } from 'next/navigation';
 import { BookOpen, Sparkles, Sliders, Eye, Search, Layers, Landmark } from 'lucide-react';
 import { getBookStudioProfile, BOOK_GENRE_LABELS, type BookGenreKey } from '@/lib/legacy-heritage';
+import { getBookPhysicalSpec } from '@/lib/books/book-spine-specs';
 import { Book3DShowcase } from './Book3DShowcase';
 import { BookSampleReader } from './BookSampleReader';
 import type { Book, Locale } from '@makaremi/shared';
@@ -520,11 +521,13 @@ export function BooksInteractiveCatalog({ books, locale }: BooksInteractiveCatal
               : getLanguageDir(resolved.originalLang);
 
             const prof = getBookStudioProfile(b.slug, b.page_count || 240, b.pillar, b.genre_key);
+            const physSpec = getBookPhysicalSpec(b);
             const isSpotlight = b.slug === spotlightBook?.slug;
             // Never render a back cover in place of a missing front cover on catalog cards
             const coverSrc = b.cover_image_url || null;
             const hasBackOnly = !b.cover_image_url && Boolean(b.back_cover_url);
             const isWideArtBook = b.slug === 'regards-croises-calligraphie';
+            const cardFrontTitle = physSpec.syntheticCover?.title || displayTitle;
 
             return (
               <article
@@ -582,33 +585,47 @@ export function BooksInteractiveCatalog({ books, locale }: BooksInteractiveCatal
                           loading="lazy"
                           className="w-full h-full object-fill"
                         />
-                        {/* Realistic Binding Spine Shadow */}
+                        {/* Delicate Paperback Binding Hinge Crease */}
                         <div
                           className="absolute inset-0 pointer-events-none"
                           style={{
                             background:
-                              prof.direction === 'rtl'
-                                ? 'linear-gradient(to left, rgba(0,0,0,0.34) 0%, rgba(255,255,255,0.14) 4%, transparent 12%, rgba(0,0,0,0.12) 100%)'
-                                : 'linear-gradient(to right, rgba(0,0,0,0.34) 0%, rgba(255,255,255,0.14) 4%, transparent 12%, rgba(0,0,0,0.12) 100%)',
+                              physSpec.direction === 'rtl'
+                                ? 'linear-gradient(to left, rgba(0,0,0,0.24) 0%, rgba(255,255,255,0.16) 2.5%, rgba(0,0,0,0.10) 3.8%, transparent 8%, rgba(0,0,0,0.08) 100%)'
+                                : 'linear-gradient(to right, rgba(0,0,0,0.24) 0%, rgba(255,255,255,0.16) 2.5%, rgba(0,0,0,0.10) 3.8%, transparent 8%, rgba(0,0,0,0.08) 100%)',
                           }}
                         />
                       </div>
                     ) : (
                       <div
-                        className="w-32 sm:w-36 aspect-[2/3] rounded-[4px] p-3.5 flex flex-col justify-between text-center shadow-[0_18px_36px_rgba(0,0,0,0.75)] transition-transform duration-300 ease-out group-hover:-translate-y-1.5 group-hover:scale-[1.03]"
+                        className="relative w-32 sm:w-36 aspect-[2/3] rounded-[2px] p-3.5 flex flex-col justify-between text-center shadow-[0_18px_36px_rgba(0,0,0,0.75)] transition-transform duration-300 ease-out group-hover:-translate-y-1.5 group-hover:scale-[1.03] overflow-hidden"
+                        dir={physSpec.direction}
                         style={{
                           background: `linear-gradient(145deg, ${prof.coverPalette.frontBg}, ${prof.coverPalette.frontSecondary})`,
-                          border: `1px solid ${prof.coverPalette.borderFrame}`,
+                          border: `0.5px solid ${prof.coverPalette.borderFrame}`,
                         }}
                       >
-                        <span className="text-[9px] font-mono text-amber-300/90">{b.publication_year}</span>
-                        <span className="text-xs font-black text-white leading-snug line-clamp-4">
-                          {displayTitle}
+                        <div
+                          className="absolute inset-0 pointer-events-none"
+                          style={{
+                            background:
+                              physSpec.direction === 'rtl'
+                                ? 'linear-gradient(to left, rgba(0,0,0,0.22) 0%, rgba(255,255,255,0.14) 3%, transparent 8%)'
+                                : 'linear-gradient(to right, rgba(0,0,0,0.22) 0%, rgba(255,255,255,0.14) 3%, transparent 8%)',
+                          }}
+                        />
+                        <span className="relative z-10 text-[9px] font-mono text-amber-300/90">
+                          {b.publication_year}
                         </span>
-                        <span className="text-[9px] text-amber-200/85">
+                        <span className="relative z-10 text-xs font-black text-white leading-snug line-clamp-4">
+                          {cardFrontTitle}
+                        </span>
+                        <span className="relative z-10 text-[9px] text-amber-200/85">
                           {hasBackOnly
                             ? tx('پشت جلد واقعی در نمای 3D', '4e de couv. en 3D', 'Real Back in 3D')
-                            : '✦'}
+                            : physSpec.physicalLang === 'fr'
+                              ? 'Édition française'
+                              : '✦'}
                         </span>
                       </div>
                     )}

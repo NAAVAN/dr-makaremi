@@ -18,6 +18,12 @@ import {
 } from 'lucide-react';
 import { getBookStudioProfile } from '@/lib/legacy-heritage';
 import { resolveBookAttribution } from '@/lib/books/book-attribution';
+import {
+  getBookPhysicalSpec,
+  computePaperbackSpineMm,
+  computePaperbackSpinePx,
+  computeSpineFontSizePx,
+} from '@/lib/books/book-spine-specs';
 import type { Book, BookTranslation, Locale } from '@makaremi/shared';
 
 interface Book3DShowcaseProps {
@@ -63,9 +69,8 @@ export function Book3DShowcase({ book, translation, locale }: Book3DShowcaseProp
   }, [lightboxOpen]);
 
   const activeEdition = editions?.find((e) => e.id === activeEditionId) || editions?.[0] || null;
-  const isRtlBook = activeEdition?.direction
-    ? activeEdition.direction === 'rtl'
-    : profile.direction === 'rtl';
+  const physicalSpec = getBookPhysicalSpec(book, activeEdition);
+  const isRtlBook = physicalSpec.direction === 'rtl';
 
   const activeFrontUrl = activeEdition
     ? activeEdition.front_cover_url ?? null
@@ -85,24 +90,76 @@ export function Book3DShowcase({ book, translation, locale }: Book3DShowcaseProp
   const publisher =
     activeEdition?.publisher_name ||
     translation?.publisher_name ||
-    tx('انتشارات آلیان، پاریس', 'Éditions Alian, Paris', 'Éditions Alian, Paris');
+    tx('انتشارات رسمی', 'Édition originale', 'Original Edition');
   const pubYear = activeEdition?.publication_year || book.publication_year;
   const isbn13 =
     activeEdition?.isbn_13 !== undefined ? activeEdition.isbn_13 : book.isbn_13;
   const pageCount = book.page_count || 240;
+  const perVolumePages = physicalSpec.perVolumePages || pageCount;
 
   const displayCreatorName = resolveBookAttribution(book, locale).displayName;
 
-  // Authentic physical spine width & true cover aspect ratio
-  const spinePx = Math.max(26, Math.min(54, Math.round(profile.spineWidthMm * 1.65)));
+  // Flush thin paperback (شومیز) physics: 0.6mm laminated cover stock, 0px overhang (flush with trimmed pages)
+  const effectiveSpineMm = computePaperbackSpineMm(
+    perVolumePages,
+    profile.paperGsm,
+    profile.bulkFactor
+  );
+  const spinePx = computePaperbackSpinePx(effectiveSpineMm);
   const halfSpine = spinePx / 2;
-  const paperBlockDepth = spinePx - 4;
+  // Razor-thin paperback cover skin (~0.6px per side -> pages sit flush right behind the thin card cover)
+  const paperBlockDepth = Math.max(9.5, spinePx - 1.2);
   const halfPaperDepth = paperBlockDepth / 2;
 
   const aspectRatio = profile.widthMm / Math.max(1, profile.heightMm);
   const isLandscape = aspectRatio > 1.05;
   const bookW = isLandscape ? 296 : Math.round(Math.max(222, Math.min(256, 368 * aspectRatio)));
   const bookH = isLandscape ? Math.round(bookW / aspectRatio) : 368;
+
+  // Authoritative physical spine typography (native publication language, zero overflow, adaptive font size)
+  const spineDisplayText = physicalSpec.spineAuthor
+    ? `${physicalSpec.spineTitle} • ${physicalSpec.spineAuthor}`
+    : physicalSpec.spineTitle;
+  const spineFontPx = computeSpineFontSizePx(
+    spinePx,
+    bookH,
+    spineDisplayText,
+    physicalSpec.physicalLang
+  );
+  const isLightSpine = physicalSpec.spineTone === 'light';
+  const spineTextColor = isLightSpine ? '#191816' : '#FAF5E8';
+  const spineTextShadow = isLightSpine
+    ? '0 0.5px 0 rgba(255,255,255,0.45)'
+    : '0 1px 2px rgba(0,0,0,0.55)';
+  // Reading direction: Persian (Iran) & English read top-to-bottom; French reads bottom-to-top (rotate 180deg)
+  const spineRotate180 = physicalSpec.physicalLang === 'fr';
+  const spineLetterSpacing = physicalSpec.physicalLang === 'fa' ? '0px' : '0.025em';
+
+  // Authentic physical synthetic cover content (prevents Persian text inside French LTR books)
+  const synthetic = physicalSpec.syntheticCover;
+  const coverTitleText = synthetic?.title || title;
+  const coverSubtitleText = synthetic?.subtitle ?? subtitle;
+  const coverAuthorText = synthetic?.author || displayCreatorName;
+  const coverPublisherText = synthetic?.publisher || publisher;
+  const coverGenreText = synthetic?.genreTag || profile.genreLabel[locale];
+  const coverBackHeading =
+    synthetic?.backHeading ||
+    (physicalSpec.physicalLang === 'fa'
+      ? 'دربارهٔ کتاب و چکیدهٔ اثر'
+      : physicalSpec.physicalLang === 'fr'
+        ? 'Quatrième de couverture'
+        : 'Back Cover Synopsis');
+  const coverBackSynopsis =
+    synthetic?.backSynopsis ||
+    translation?.synopsis ||
+    (physicalSpec.physicalLang === 'fa'
+      ? 'توضیحات اثر در دست تکمیل است.'
+      : physicalSpec.physicalLang === 'fr'
+        ? 'Présentation de l’ouvrage en cours de préparation.'
+        : 'Synopsis currently in preparation.');
+  const coverTrimLabel = synthetic?.trimLabel || profile.trimSizeLabel[locale];
+  const coverPageUnit =
+    physicalSpec.physicalLang === 'fa' ? 'ص' : physicalSpec.physicalLang === 'fr' ? 'p.' : 'pp.';
 
   const getBasePoseRotation = (): { rx: number; ry: number } => {
     switch (pose) {
@@ -183,10 +240,12 @@ export function Book3DShowcase({ book, translation, locale }: Book3DShowcaseProp
         <span className="px-2.5 py-1 rounded-full bg-white/10 text-stone-200 border border-white/15 font-bold">
           {isRtlBook
             ? tx('صحافی فارسی (RTL)', 'Reliure Persane (RTL)', 'Persian Binding (RTL)')
-            : tx('صحافی لاتین (LTR)', 'Reliure Française (LTR)', 'European Binding (LTR)')}
+            : physicalSpec.physicalLang === 'en'
+              ? tx('چاپ انگلیسی (LTR)', 'Édition Anglaise (LTR)', 'English Edition (LTR)')
+              : tx('نسخهٔ اصلی فرانسوی (LTR)', 'Édition Française (LTR)', 'French Original (LTR)')}
         </span>
         <span className="px-2.5 py-1 rounded-full bg-white/10 text-stone-300 border border-white/10 font-mono font-bold tabular-nums">
-          {tx(`عطف ${profile.spineWidthMm}mm`, `Dos ${profile.spineWidthMm}mm`, `${profile.spineWidthMm}mm`)}
+          {tx(`شومیز ${effectiveSpineMm}mm`, `Broché ${effectiveSpineMm}mm`, `Paperback ${effectiveSpineMm}mm`)}
         </span>
       </div>
 
@@ -287,27 +346,27 @@ export function Book3DShowcase({ book, translation, locale }: Book3DShowcaseProp
               transform: `rotateX(${finalRx}deg) rotateY(${finalRy}deg)`,
             }}
           >
-            {/* 0. DENSE 22-LAYER SOLID PAPER BLOCK CORE */}
+            {/* 0. FLUSH 22-LAYER SOLID PAPER BLOCK CORE (0px hardcover overhang — guillotine-trimmed paperback) */}
             {solidPaperSlices.map((slice, idx) => (
               <div
                 key={idx}
-                className="absolute inset-[3px] pointer-events-none"
+                className="absolute inset-0 pointer-events-none"
                 style={{
-                  backgroundColor: slice.isEven ? '#FAF7F0' : '#F0EAD8',
-                  border: '1px solid #E2DAC4',
-                  transform: `translateZ(${slice.zPos.toFixed(1)}px)`,
+                  backgroundColor: slice.isEven ? '#FAF7F0' : '#EFE9D8',
+                  border: '0.5px solid #E5DEC9',
+                  transform: `translateZ(${slice.zPos.toFixed(2)}px)`,
                 }}
               />
             ))}
 
-            {/* 1. INTERIOR PAGE 1: FORMAL TITLE PAGE */}
+            {/* 1. INTERIOR PAGE 1: FORMAL TITLE PAGE (flush with cover) */}
             <div
-              className="absolute inset-[3px] p-5 flex flex-col justify-between text-center border border-stone-300 shadow-inner"
+              className="absolute inset-0 p-5 flex flex-col justify-between text-center border border-stone-300/70 shadow-inner"
               dir={isRtlBook ? 'rtl' : 'ltr'}
               style={{
                 backgroundColor: '#FCFBF7',
                 color: '#1C1917',
-                transform: `translateZ(${halfPaperDepth + 0.5}px)`,
+                transform: `translateZ(${(halfPaperDepth + 0.15).toFixed(2)}px)`,
               }}
             >
               <div className="border-b border-stone-300/80 pb-2 flex items-center justify-between text-[9px] text-stone-500 font-bold">
@@ -344,13 +403,13 @@ export function Book3DShowcase({ book, translation, locale }: Book3DShowcaseProp
               </div>
             </div>
 
-            {/* 2. HINGED FRONT COVER */}
+            {/* 2. HINGED THIN PAPERBACK FRONT COVER (flush 0px overhang, softcover score crease) */}
             <div
-              className="absolute inset-0 rounded-sm shadow-2xl transition-transform duration-1000 ease-in-out"
+              className="absolute inset-0 shadow-2xl transition-transform duration-1000 ease-in-out"
               style={{
                 transformStyle: 'preserve-3d',
                 transformOrigin: isRtlBook ? 'right center' : 'left center',
-                transform: `translateZ(${halfSpine}px) rotateY(${
+                transform: `translateZ(${halfSpine.toFixed(2)}px) rotateY(${
                   coverOpen ? (isRtlBook ? 142 : -142) : 0
                 }deg)`,
               }}
@@ -358,12 +417,12 @@ export function Book3DShowcase({ book, translation, locale }: Book3DShowcaseProp
               {/* Front Cover Outer Face */}
               {activeFrontUrl ? (
                 <div
-                  className="absolute inset-0 rounded-sm overflow-hidden bg-stone-900"
+                  className={`absolute inset-0 ${isRtlBook ? 'rounded-s-[1px]' : 'rounded-e-[1px]'} overflow-hidden bg-stone-900`}
                   style={{
                     backfaceVisibility: 'hidden',
                     WebkitBackfaceVisibility: 'hidden',
-                    transform: 'translateZ(0.5px)',
-                    boxShadow: 'inset 0 0 0 1px rgba(255,255,255,0.22)',
+                    transform: 'translateZ(0.25px)',
+                    boxShadow: 'inset 0 0 0 0.5px rgba(255,255,255,0.16)',
                   }}
                 >
                   <img
@@ -372,47 +431,56 @@ export function Book3DShowcase({ book, translation, locale }: Book3DShowcaseProp
                     className="w-full h-full object-fill select-none pointer-events-none"
                     draggable={false}
                   />
-                  {/* Physical Bookbinding Hinge Crease & Gallery Paper Sheen */}
+                  {/* Delicate Softcover Hinge Score Groove & Satin Paper Sheen */}
                   <div
                     className="absolute inset-0 pointer-events-none"
                     style={{
                       background: isRtlBook
-                        ? 'linear-gradient(to left, rgba(0,0,0,0.26) 0%, rgba(255,255,255,0.12) 3.2%, rgba(0,0,0,0.10) 5.2%, transparent 11%, rgba(255,255,255,0.04) 55%, rgba(0,0,0,0.12) 100%)'
-                        : 'linear-gradient(to right, rgba(0,0,0,0.26) 0%, rgba(255,255,255,0.12) 3.2%, rgba(0,0,0,0.10) 5.2%, transparent 11%, rgba(255,255,255,0.04) 55%, rgba(0,0,0,0.12) 100%)',
+                        ? 'linear-gradient(to left, rgba(0,0,0,0.22) 0%, rgba(0,0,0,0.06) 1.6%, rgba(255,255,255,0.18) 2.2%, rgba(0,0,0,0.14) 2.9%, transparent 5.5%, rgba(255,255,255,0.03) 55%, rgba(0,0,0,0.08) 100%)'
+                        : 'linear-gradient(to right, rgba(0,0,0,0.22) 0%, rgba(0,0,0,0.06) 1.6%, rgba(255,255,255,0.18) 2.2%, rgba(0,0,0,0.14) 2.9%, transparent 5.5%, rgba(255,255,255,0.03) 55%, rgba(0,0,0,0.08) 100%)',
                     }}
                   />
                 </div>
               ) : (
                 <div
-                  className="absolute inset-0 rounded-sm p-6 flex flex-col justify-between text-white"
+                  className={`absolute inset-0 ${isRtlBook ? 'rounded-s-[1px]' : 'rounded-e-[1px]'} p-6 flex flex-col justify-between text-white`}
                   style={{
                     backfaceVisibility: 'hidden',
                     WebkitBackfaceVisibility: 'hidden',
-                    transform: 'translateZ(0.5px)',
+                    transform: 'translateZ(0.25px)',
                     background: `linear-gradient(145deg, ${profile.coverPalette.frontBg} 0%, ${profile.coverPalette.frontSecondary} 100%)`,
-                    border: `1px solid ${profile.coverPalette.borderFrame}`,
+                    border: `0.5px solid ${profile.coverPalette.borderFrame}`,
                   }}
                 >
                   <div
-                    className="absolute inset-3 pointer-events-none rounded-sm"
+                    className="absolute inset-3 pointer-events-none rounded-[1px]"
                     style={{ border: `1px solid ${profile.coverPalette.borderFrame}` }}
                   />
+                  {/* Subtle softcover hinge groove */}
+                  <div
+                    className="absolute inset-0 pointer-events-none"
+                    style={{
+                      background: isRtlBook
+                        ? 'linear-gradient(to left, rgba(0,0,0,0.20) 0%, rgba(255,255,255,0.14) 2.2%, rgba(0,0,0,0.12) 3%, transparent 6%)'
+                        : 'linear-gradient(to right, rgba(0,0,0,0.20) 0%, rgba(255,255,255,0.14) 2.2%, rgba(0,0,0,0.12) 3%, transparent 6%)',
+                    }}
+                  />
 
-                  <div className="relative z-10 space-y-2.5" dir={isRtlBook ? 'rtl' : 'ltr'}>
+                  <div className="relative z-10 space-y-2.5" dir={physicalSpec.direction}>
                     <div className="flex items-center justify-between text-[9px] font-bold uppercase tracking-wider opacity-85">
                       <span style={{ color: profile.coverPalette.accentGold }}>
-                        {profile.genreLabel[locale]}
+                        {coverGenreText}
                       </span>
                       <span>{pubYear}</span>
                     </div>
 
                     <h2 className="text-lg sm:text-xl font-black leading-snug line-clamp-3 pt-1">
-                      {title}
+                      {coverTitleText}
                     </h2>
 
-                    {subtitle && (
+                    {coverSubtitleText && (
                       <p className="text-[11px] opacity-85 leading-relaxed line-clamp-2">
-                        {subtitle}
+                        {coverSubtitleText}
                       </p>
                     )}
                   </div>
@@ -433,54 +501,52 @@ export function Book3DShowcase({ book, translation, locale }: Book3DShowcaseProp
                   <div
                     className="relative z-10 border-t pt-3 space-y-1"
                     style={{ borderColor: profile.coverPalette.borderFrame }}
-                    dir={isRtlBook ? 'rtl' : 'ltr'}
+                    dir={physicalSpec.direction}
                   >
                     <p
                       className="text-xs font-bold truncate"
                       style={{ color: profile.coverPalette.accentGold }}
                     >
-                      {displayCreatorName}
+                      {coverAuthorText}
                     </p>
-                    <p className="text-[10px] opacity-85 truncate">{publisher}</p>
-                    <p className="text-[9px] opacity-65">{isbn13}</p>
+                    <p className="text-[10px] opacity-85 truncate">{coverPublisherText}</p>
+                    {isbn13 && <p className="text-[9px] opacity-65">{isbn13}</p>}
                   </div>
                 </div>
               )}
 
-              {/* Front Cover Inner Surface */}
+              {/* Thin Laminated Paperback Inner Front Surface */}
               <div
-                className="absolute inset-0 rounded-sm"
+                className="absolute inset-0"
                 style={{
                   backfaceVisibility: 'hidden',
                   WebkitBackfaceVisibility: 'hidden',
-                  transform: 'rotateY(180deg) translateZ(0.5px)',
-                  backgroundColor: '#FFFFFF',
-                  border: '2px solid #E7E2D5',
+                  transform: 'rotateY(180deg) translateZ(0.25px)',
+                  backgroundColor: '#FCFBF8',
+                  border: '0.5px solid rgba(0,0,0,0.10)',
                   boxShadow: isRtlBook
-                    ? 'inset 12px 0 18px -10px rgba(0,0,0,0.12)'
-                    : 'inset -12px 0 18px -10px rgba(0,0,0,0.12)',
+                    ? 'inset 10px 0 14px -8px rgba(0,0,0,0.10)'
+                    : 'inset -10px 0 14px -8px rgba(0,0,0,0.10)',
                 }}
               />
             </div>
 
-            {/* 3. SPINE */}
+            {/* 3. FLUSH PAPERBACK SPINE (native book language, adaptive font size, 0px overflow) */}
             <div
-              className="absolute top-0 bottom-0 flex items-center justify-center text-white shadow-inner overflow-hidden"
+              className="absolute top-0 bottom-0 flex items-center justify-center overflow-hidden"
               style={{
                 width: `${spinePx}px`,
                 transformOrigin: 'center center',
                 ...(isRtlBook
                   ? {
-                      right: `-${halfSpine}px`,
+                      right: `-${halfSpine.toFixed(2)}px`,
                       transform: 'rotateY(90deg)',
                     }
                   : {
-                      left: `-${halfSpine}px`,
+                      left: `-${halfSpine.toFixed(2)}px`,
                       transform: 'rotateY(-90deg)',
                     }),
-                backgroundColor: profile.coverPalette.spineBg,
-                borderTop: activeHasRealSpine ? 'none' : `2px solid ${profile.coverPalette.accentGold}`,
-                borderBottom: activeHasRealSpine ? 'none' : `2px solid ${profile.coverPalette.accentGold}`,
+                backgroundColor: physicalSpec.spineBgHex || profile.coverPalette.spineBg,
               }}
             >
               {activeHasRealSpine && activeSpineUrl ? (
@@ -488,14 +554,14 @@ export function Book3DShowcase({ book, translation, locale }: Book3DShowcaseProp
                   <img
                     src={activeSpineUrl}
                     alt=""
-                    className="w-full h-full object-cover select-none pointer-events-none"
+                    className="w-full h-full object-fill select-none pointer-events-none"
                     draggable={false}
                   />
                   <div
                     className="absolute inset-0 pointer-events-none"
                     style={{
                       background:
-                        'linear-gradient(to right, rgba(0,0,0,0.22) 0%, rgba(255,255,255,0.08) 45%, rgba(0,0,0,0.22) 100%)',
+                        'linear-gradient(to right, rgba(0,0,0,0.16) 0%, rgba(255,255,255,0.06) 45%, rgba(0,0,0,0.16) 100%)',
                     }}
                   />
                 </>
@@ -505,103 +571,122 @@ export function Book3DShowcase({ book, translation, locale }: Book3DShowcaseProp
                     <img
                       src={activeSpineUrl}
                       alt=""
-                      className="absolute inset-0 w-full h-full object-cover select-none pointer-events-none"
+                      className="absolute inset-0 w-full h-full object-fill select-none pointer-events-none"
                       draggable={false}
                     />
                   )}
-                  {activeSpineUrl && (
-                    <div className="absolute inset-0 bg-black/45 pointer-events-none" />
-                  )}
-                  <span
-                    className="relative z-10 text-[10px] font-bold tracking-wider truncate px-1.5 whitespace-nowrap drop-shadow"
+                  {/* Subtle cylindrical paperback paper sheen (NO dark muddying overlay!) */}
+                  <div
+                    className="absolute inset-0 pointer-events-none"
                     style={{
-                      writingMode: 'vertical-rl',
-                      transform: 'rotate(180deg)',
-                      color: activeSpineUrl ? '#FFF8E7' : profile.coverPalette.accentGold,
+                      background:
+                        'linear-gradient(to right, rgba(0,0,0,0.14) 0%, rgba(255,255,255,0.09) 38%, rgba(255,255,255,0.04) 62%, rgba(0,0,0,0.16) 100%)',
                     }}
+                  />
+                  <div
+                    className="relative z-10 w-full h-full flex items-center justify-center py-2.5 overflow-hidden"
+                    dir={physicalSpec.direction}
                   >
-                    {title} • {displayCreatorName}
-                  </span>
+                    <span
+                      className="font-bold whitespace-nowrap overflow-hidden text-ellipsis select-none"
+                      style={{
+                        writingMode: 'vertical-rl',
+                        transform: spineRotate180 ? 'rotate(180deg)' : 'none',
+                        fontSize: `${spineFontPx}px`,
+                        lineHeight: 1.05,
+                        letterSpacing: spineLetterSpacing,
+                        maxHeight: `${bookH - 18}px`,
+                        color: spineTextColor,
+                        textShadow: spineTextShadow,
+                      }}
+                    >
+                      {spineDisplayText}
+                    </span>
+                  </div>
                 </>
               )}
             </div>
 
-            {/* 4. FORE-EDGE PAPER STACK */}
+            {/* 4. FLUSH FORE-EDGE PAPER STACK (0px overhang — exact match to paperback cover height) */}
             <div
-              className="absolute top-[3px] bottom-[3px]"
+              className="absolute top-0 bottom-0"
               style={{
-                width: `${paperBlockDepth}px`,
+                width: `${paperBlockDepth.toFixed(2)}px`,
                 transformOrigin: 'center center',
                 ...(isRtlBook
                   ? {
-                      left: `${3 - halfPaperDepth}px`,
+                      left: `-${halfPaperDepth.toFixed(2)}px`,
                       transform: 'rotateY(-90deg)',
                     }
                   : {
-                      right: `${3 - halfPaperDepth}px`,
+                      right: `-${halfPaperDepth.toFixed(2)}px`,
                       transform: 'rotateY(90deg)',
                     }),
                 background:
-                  'repeating-linear-gradient(90deg, #FBF9F4 0px, #FBF9F4 1.5px, #DFD6C0 1.5px, #DFD6C0 3px)',
-                boxShadow: 'inset 0 0 8px rgba(0,0,0,0.15)',
-                border: '1px solid #DCD3BD',
+                  'repeating-linear-gradient(90deg, #FBF9F4 0px, #FBF9F4 1.2px, #E3DAC6 1.2px, #E3DAC6 2.4px)',
+                boxShadow: 'inset 0 0 6px rgba(0,0,0,0.12)',
+                border: '0.5px solid #DED5BF',
               }}
             />
 
-            {/* 5A. TOP PAPER BLOCK EDGE */}
+            {/* 5A. FLUSH TOP PAPER BLOCK EDGE (0px overhang) */}
             <div
-              className="absolute left-[3px] right-[3px]"
+              className="absolute left-0 right-0"
               style={{
-                height: `${paperBlockDepth}px`,
-                top: `${3 - halfPaperDepth}px`,
+                height: `${paperBlockDepth.toFixed(2)}px`,
+                top: `-${halfPaperDepth.toFixed(2)}px`,
                 transformOrigin: 'center center',
                 transform: 'rotateX(90deg)',
                 background:
-                  'repeating-linear-gradient(0deg, #FBF9F4 0px, #FBF9F4 1.5px, #DFD6C0 1.5px, #DFD6C0 3px)',
+                  'repeating-linear-gradient(0deg, #FBF9F4 0px, #FBF9F4 1.2px, #E3DAC6 1.2px, #E3DAC6 2.4px)',
+                boxShadow: 'inset 0 0 6px rgba(0,0,0,0.11)',
+                border: '0.5px solid #DED5BF',
+              }}
+            />
+
+            {/* 5B. FLUSH BOTTOM PAPER BLOCK EDGE (0px overhang) */}
+            <div
+              className="absolute left-0 right-0"
+              style={{
+                height: `${paperBlockDepth.toFixed(2)}px`,
+                bottom: `-${halfPaperDepth.toFixed(2)}px`,
+                transformOrigin: 'center center',
+                transform: 'rotateX(90deg)',
+                background:
+                  'repeating-linear-gradient(0deg, #F6F2E7 0px, #F6F2E7 1.2px, #DDD3BC 1.2px, #DDD3BC 2.4px)',
                 boxShadow: 'inset 0 0 8px rgba(0,0,0,0.14)',
-                border: '1px solid #DCD3BD',
+                border: '0.5px solid #D7CDB5',
               }}
             />
 
-            {/* 5B. BOTTOM PAPER BLOCK EDGE */}
+            {/* 6. THIN FLUSH PAPERBACK BACK COVER */}
             <div
-              className="absolute left-[3px] right-[3px]"
-              style={{
-                height: `${paperBlockDepth}px`,
-                bottom: `${3 - halfPaperDepth}px`,
-                transformOrigin: 'center center',
-                transform: 'rotateX(90deg)',
-                background:
-                  'repeating-linear-gradient(0deg, #F7F3E8 0px, #F7F3E8 1.5px, #D8CEB6 1.5px, #D8CEB6 3px)',
-                boxShadow: 'inset 0 0 10px rgba(0,0,0,0.18)',
-                border: '1px solid #D5CBB2',
-              }}
-            />
-
-            {/* 6. BACK COVER */}
-            <div
-              className="absolute inset-0 rounded-sm"
+              className="absolute inset-0"
               style={{
                 transformStyle: 'preserve-3d',
-                transform: `translateZ(-${halfSpine}px)`,
+                transform: `translateZ(-${halfSpine.toFixed(2)}px)`,
               }}
             >
+              {/* Inner white surface of back cover (backface-hidden to eliminate any Z-fighting) */}
               <div
-                className="absolute inset-0 rounded-sm"
+                className="absolute inset-0"
                 style={{
-                  backgroundColor: '#FFFFFF',
-                  border: '2px solid #E7E2D5',
+                  backfaceVisibility: 'hidden',
+                  WebkitBackfaceVisibility: 'hidden',
+                  transform: 'translateZ(0.1px)',
+                  backgroundColor: '#FCFBF8',
+                  border: '0.5px solid rgba(0,0,0,0.10)',
                 }}
               />
 
               {activeBackUrl ? (
                 <div
-                  className="absolute inset-0 rounded-sm overflow-hidden shadow-2xl bg-stone-900"
+                  className={`absolute inset-0 ${isRtlBook ? 'rounded-e-[1px]' : 'rounded-s-[1px]'} overflow-hidden shadow-2xl bg-stone-900`}
                   style={{
                     backfaceVisibility: 'hidden',
                     WebkitBackfaceVisibility: 'hidden',
-                    transform: 'rotateY(180deg) translateZ(0.5px)',
-                    boxShadow: 'inset 0 0 0 1px rgba(255,255,255,0.2)',
+                    transform: 'rotateY(180deg) translateZ(0.25px)',
+                    boxShadow: 'inset 0 0 0 0.5px rgba(255,255,255,0.16)',
                   }}
                 >
                   <img
@@ -614,41 +699,32 @@ export function Book3DShowcase({ book, translation, locale }: Book3DShowcaseProp
                     className="absolute inset-0 pointer-events-none"
                     style={{
                       background: isRtlBook
-                        ? 'linear-gradient(to right, rgba(0,0,0,0.24) 0%, rgba(255,255,255,0.10) 3%, transparent 10%, rgba(0,0,0,0.10) 100%)'
-                        : 'linear-gradient(to left, rgba(0,0,0,0.24) 0%, rgba(255,255,255,0.10) 3%, transparent 10%, rgba(0,0,0,0.10) 100%)',
+                        ? 'linear-gradient(to right, rgba(0,0,0,0.20) 0%, rgba(255,255,255,0.14) 2.2%, rgba(0,0,0,0.10) 3%, transparent 6%, rgba(0,0,0,0.08) 100%)'
+                        : 'linear-gradient(to left, rgba(0,0,0,0.20) 0%, rgba(255,255,255,0.14) 2.2%, rgba(0,0,0,0.10) 3%, transparent 6%, rgba(0,0,0,0.08) 100%)',
                     }}
                   />
                 </div>
               ) : (
                 <div
-                  className="absolute inset-0 rounded-sm p-6 shadow-2xl flex flex-col justify-between text-white"
+                  className={`absolute inset-0 ${isRtlBook ? 'rounded-e-[1px]' : 'rounded-s-[1px]'} p-6 shadow-2xl flex flex-col justify-between text-white`}
                   style={{
                     backfaceVisibility: 'hidden',
                     WebkitBackfaceVisibility: 'hidden',
-                    transform: 'rotateY(180deg) translateZ(0.5px)',
+                    transform: 'rotateY(180deg) translateZ(0.25px)',
                     backgroundColor: profile.coverPalette.backBg,
-                    border: `1px solid ${profile.coverPalette.borderFrame}`,
+                    border: `0.5px solid ${profile.coverPalette.borderFrame}`,
                   }}
-                  dir={isRtlBook ? 'rtl' : 'ltr'}
+                  dir={physicalSpec.direction}
                 >
                   <div className="space-y-3">
                     <span
                       className="text-[10px] tracking-wider uppercase font-bold block"
                       style={{ color: profile.coverPalette.accentGold }}
                     >
-                      {isFa
-                        ? 'درباره کتاب و چکیده اثر'
-                        : isFr
-                          ? 'Quatrième de couverture'
-                          : 'Back Cover Synopsis'}
+                      {coverBackHeading}
                     </span>
                     <p className="text-xs leading-relaxed opacity-90 line-clamp-8">
-                      {translation?.synopsis ||
-                        tx(
-                          'توضیحات اثر در دست تکمیل است.',
-                          'Présentation de l’ouvrage en cours de préparation.',
-                          'Synopsis currently in preparation.'
-                        )}
+                      {coverBackSynopsis}
                     </p>
                   </div>
 
@@ -657,9 +733,9 @@ export function Book3DShowcase({ book, translation, locale }: Book3DShowcaseProp
                     style={{ borderColor: profile.coverPalette.borderFrame }}
                   >
                     <div className="flex items-center justify-between">
-                      <span>{profile.trimSizeLabel[locale]}</span>
+                      <span>{coverTrimLabel}</span>
                       <span>
-                        {pageCount} {tx('ص', 'p.', 'pp.')}
+                        {pageCount} {coverPageUnit}
                       </span>
                     </div>
                     <div className="flex items-center justify-between text-[9px]">

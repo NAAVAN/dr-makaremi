@@ -370,9 +370,9 @@ export const BOOK_STUDIO_PROFILES: Record<string, BookStudioProfile> = {
       en: 'Warm Cream Bulky 70gsm (Bulk 1.8)',
     },
     paperGsm: 70,
-    bulkFactor: 1.8,
-    spineWidthMm: 26.8,
-    weightGrams: 640,
+    bulkFactor: 1.45,
+    spineWidthMm: 21.9,
+    weightGrams: 520,
     coverPalette: {
       frontBg: '#0F4C5C',
       frontSecondary: '#155E75',
@@ -454,9 +454,9 @@ export const BOOK_STUDIO_PROFILES: Record<string, BookStudioProfile> = {
       en: 'Cream Book Paper 70gsm',
     },
     paperGsm: 70,
-    bulkFactor: 1.75,
-    spineWidthMm: 18.4,
-    weightGrams: 390,
+    bulkFactor: 1.45,
+    spineWidthMm: 11.6,
+    weightGrams: 310,
     coverPalette: {
       frontBg: '#16283E',
       frontSecondary: '#203A58',
@@ -517,9 +517,9 @@ export const BOOK_STUDIO_PROFILES: Record<string, BookStudioProfile> = {
       en: 'White Offset 80gsm',
     },
     paperGsm: 80,
-    bulkFactor: 1.6,
-    spineWidthMm: 20.5,
-    weightGrams: 460,
+    bulkFactor: 1.4,
+    spineWidthMm: 13.8,
+    weightGrams: 340,
     coverPalette: {
       frontBg: '#1F2430',
       frontSecondary: '#2C3344',
@@ -578,9 +578,9 @@ export const BOOK_STUDIO_PROFILES: Record<string, BookStudioProfile> = {
       en: 'French Edition Paper 80gsm',
     },
     paperGsm: 80,
-    bulkFactor: 1.65,
-    spineWidthMm: 17.5,
-    weightGrams: 350,
+    bulkFactor: 1.4,
+    spineWidthMm: 11.6,
+    weightGrams: 270,
     coverPalette: {
       frontBg: '#2C1810',
       frontSecondary: '#46271B',
@@ -678,7 +678,6 @@ export function getBookStudioProfile(
     slug.includes('ce-jardin-tu-es-en-lair') ||
     slug.includes('document-de-reference') ||
     slug.includes('le-langage-des-oiseaux') ||
-    slug.includes('sexologie-et-ecoute') ||
     slug.includes('nouvel-entendement') ||
     slug.includes('experience-de-mise-en-place') ||
     slug.includes('le-cahier-d-aziz');
@@ -696,12 +695,16 @@ export function getBookStudioProfile(
     EXPLICIT_BOOK_GENRES[slug] ||
     genreMap[pillar] ||
     'psychoanalysis';
-  const spineMm = Number(((pageCount / 2) * 0.07 * 1.8 + 3).toFixed(1));
+  // Single-volume flush paperback thickness (0.6mm laminated softcover stock, NOT 3mm hardcover boards)
+  const effectiveVolPages =
+    slug === 'inevitable-escape-thirty-narratives' ? Math.round(pageCount / 2) : pageCount;
+  const spineMm = Number(((effectiveVolPages / 2) * 0.07 * 1.45 + 0.6).toFixed(1));
   const startP = Math.min(40, Math.max(12, Math.floor(pageCount * 0.25)));
   const endP = Math.min(pageCount - 10, startP + 32);
 
   const isLandscapeArtBook = slug === 'regards-croises-calligraphie';
   const isFolioPocket = slug === 'le-cahier-d-aziz-chowra-makaremi';
+  const isRedHarasVol2 = slug === 'mutation-culturelle-livre-de-reference2-les-haras-nation';
 
   return {
     slug,
@@ -728,16 +731,24 @@ export function getBookStudioProfile(
     widthMm: isLandscapeArtBook ? 240 : isFolioPocket ? 112 : 170,
     heightMm: isLandscapeArtBook ? 172 : isFolioPocket ? 178 : 240,
     paperLabel: {
-      fa: 'بالکی نخودی ۷۰ گرم (ضریب ۱.۸)',
-      fr: 'Papier Ivoire 70g',
-      en: 'Warm Cream 70gsm',
+      fa: 'شومیز گلاسه ۳۰۰ گرم • کاغذ بالکی ۷۰ گرم',
+      fr: 'Broché 300g • Papier Ivoire 70g',
+      en: 'Softcover 300gsm • Ivory 70gsm',
     },
     paperGsm: 70,
-    bulkFactor: 1.8,
+    bulkFactor: 1.45,
     spineWidthMm: spineMm,
-    weightGrams: Math.round(pageCount * 2.1 + 95),
-    coverPalette:
-      genreKey === 'psychoanalysis'
+    weightGrams: Math.round(effectiveVolPages * 1.65 + 45),
+    coverPalette: isRedHarasVol2
+      ? {
+          frontBg: '#A81014',
+          frontSecondary: '#C81418',
+          spineBg: '#950E11',
+          backBg: '#A81014',
+          accentGold: '#F8FAFC',
+          borderFrame: 'rgba(248, 250, 252, 0.38)',
+        }
+      : genreKey === 'psychoanalysis'
         ? {
           frontBg: '#122922',
           frontSecondary: '#1B3B32',

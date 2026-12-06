@@ -105,6 +105,31 @@ export default async function BookDetailPage({
     items: [bookNode, breadcrumbNode],
   });
 
+  const pillarLabel =
+    book.pillar === 'psychoanalysis'
+      ? isFa
+        ? 'روان‌کاوی'
+        : isFr
+          ? 'Psychanalyse'
+          : 'Psychoanalysis'
+      : book.pillar === 'art_calligraphy'
+        ? isFa
+          ? 'هنر و خوشنویسی'
+          : isFr
+            ? 'Art & Calligraphie'
+            : 'Art & Calligraphy'
+        : book.pillar === 'human_rights_dadkhahi'
+          ? isFa
+            ? 'حقوق بشر و دادخواهی'
+            : isFr
+              ? 'Droits humains & Mémoire'
+              : 'Human Rights & Memory'
+          : isFa
+            ? 'استراتژی فرهنگی'
+            : isFr
+              ? 'Stratégie culturelle'
+              : 'Cultural Strategy';
+
   return (
     <div className="space-y-12">
       <JsonLdGraph data={jsonLdGraph} />
@@ -145,8 +170,8 @@ export default async function BookDetailPage({
         <div className="lg:col-span-7 space-y-6">
           <div className="space-y-2.5">
             <div className="flex flex-wrap items-center gap-2">
-              <span className="text-xs font-mono uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-[var(--surface-sunken)] border border-[var(--border-subtle)] font-bold text-[var(--primary)]">
-                {book.pillar.replace('_', ' ')}
+              <span className="text-xs px-2.5 py-0.5 rounded-full bg-[var(--surface-sunken)] border border-[var(--border-subtle)] font-bold text-[var(--primary)]">
+                {pillarLabel}
               </span>
               {book.editorial_role_label?.[locale] && (
                 <span

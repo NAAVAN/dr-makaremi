@@ -86,14 +86,14 @@ function BookStudioAdminWorkbenchInner({ books, locale }: BookStudioAdminWorkben
   const paper = PAPER_TYPES[paperIdx];
   const trim = TRIM_SIZES[trimIdx];
 
-  // Volumetric & Spine Calculation Engine
+  // Volumetric & Flush Paperback Spine Calculation Engine
   const paperBlockMm = Number(((pageCount / 2) * (paper.gsm / 1000) * paper.bulk).toFixed(1));
-  const boardThicknessMm = 3.2; // Hardcover boards
-  const totalSpineMm = Number((paperBlockMm + boardThicknessMm).toFixed(1));
+  const coverThicknessMm = 0.6; // Thin flush paperback cover stock (300gsm laminated)
+  const totalSpineMm = Number((paperBlockMm + coverThicknessMm).toFixed(1));
   const printingForms = Number((pageCount / 16).toFixed(1));
   const totalSpreadWidthMm = Number((trim.w * 2 + totalSpineMm).toFixed(1));
   const estimatedWeightGrams = Math.round(
-    (trim.w * trim.h * pageCount * paper.gsm) / 2_000_000 + 110
+    (trim.w * trim.h * pageCount * paper.gsm) / 2_000_000 + 45
   );
 
   // Stack thickness before & after previewStart

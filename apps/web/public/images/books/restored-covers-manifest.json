@@ -37,7 +37,7 @@
         "id": "harmattan-paris",
         "frontUrl": "/images/books/piano-with-four-hands/front-harmattan-paris.webp",
         "backUrl": "/images/books/piano-with-four-hands/back-harmattan-paris.webp",
-        "spineUrl": "/images/books/piano-with-four-hands/spine-bg.webp",
+        "spineUrl": "/images/books/piano-with-four-hands/spine-harmattan-paris.webp",
         "hasRealSpine": false
       }
     ]
@@ -185,8 +185,8 @@
   "intro-to-reading-lacan-vol2-dor": {
     "frontUrl": "/images/books/intro-to-reading-lacan-vol2-dor/front.webp",
     "backUrl": "/images/books/intro-to-reading-lacan-vol2-dor/back.webp",
-    "spineUrl": "/images/books/intro-to-reading-lacan-vol2-dor/spine.webp",
-    "hasRealSpine": true,
+    "spineUrl": "/images/books/intro-to-reading-lacan-vol2-dor/spine-bg.webp",
+    "hasRealSpine": false,
     "editions": []
   },
   "structure-and-psychoanalytic-diagnosis-dor": {

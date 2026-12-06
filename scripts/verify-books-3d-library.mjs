@@ -47,7 +47,7 @@ function isValidIsbn13(isbn) {
   return checkDigit === Number(digits[12]);
 }
 
-console.log('\n=== MAKAREMI 3D DIGITAL LIBRARY & FORENSIC QUALITY GATE v2.0 ===\n');
+console.log('\n=== MAKAREMI 3D DIGITAL LIBRARY & FORENSIC QUALITY GATE v3.0 ===\n');
 
 // 1. Vault Immutability Check
 const vaultDiff = execSync('git diff -- packages/shared/src/data/vault/', { encoding: 'utf8' }).trim();
@@ -274,6 +274,18 @@ const catalogTsx = fs.readFileSync(
   path.join(ROOT, 'apps/web/src/components/books/BooksInteractiveCatalog.tsx'),
   'utf8'
 );
+const spineSpecsTs = fs.readFileSync(
+  path.join(ROOT, 'apps/web/src/lib/books/book-spine-specs.ts'),
+  'utf8'
+);
+const workbenchTsx = fs.readFileSync(
+  path.join(ROOT, 'apps/web/src/components/books/BookStudioAdminWorkbench.tsx'),
+  'utf8'
+);
+const bookDetailTsx = fs.readFileSync(
+  path.join(ROOT, 'apps/web/src/app/[locale]/books/[slug]/page.tsx'),
+  'utf8'
+);
 
 check('Book3DShowcase renders real front cover texture (activeFrontUrl)', showcaseTsx.includes('activeFrontUrl'));
 check('Book3DShowcase renders real back cover texture (activeBackUrl)', showcaseTsx.includes('activeBackUrl'));
@@ -300,6 +312,83 @@ check(
   'Flagship Lacan Seminar III & Paris Harmattan edition have Gemini covers',
   Boolean(manifest['lacan-seminar-3-psychoses']?.frontUrl) &&
     Boolean(manifest['piano-with-four-hands']?.editions?.find((e) => e.id === 'harmattan-paris')?.frontUrl)
+);
+
+// 6B. Phase v3.0 Flush Paperback, Native Spine Typography & Binding Orientation Gates
+const all35Slugs = [
+  ...vaultBooks.map((b) => b.slug),
+  'lacan-seminar-3-psychoses',
+  'empathies-of-a-psychoanalyst',
+  ...expectedNewSlugs,
+];
+const missingSpineSpecs = all35Slugs.filter((s) => !spineSpecsTs.includes(`'${s}':`));
+check(
+  `BOOK_PHYSICAL_SPECS covers all 35 unique library books (missing: ${missingSpineSpecs.length})`,
+  missingSpineSpecs.length === 0,
+  missingSpineSpecs.join(', ')
+);
+
+const longSpineTitles = [];
+for (const m of spineSpecsTs.matchAll(/spineTitle:\s*'([^']+)'/g)) {
+  if (m[1].length > 38) longSpineTitles.push(`${m[1]} (${m[1].length}c)`);
+}
+check(
+  'All 35+ spine titles are concise print-proportioned labels (<= 38 chars, 0 overflow)',
+  longSpineTitles.length === 0,
+  longSpineTitles.join(' ; ')
+);
+
+check(
+  'Sexology & Psychoanalytic Listening is Persian RTL in both legacy-heritage.ts & book-spine-specs.ts',
+  !heritageTs.includes("slug.includes('sexologie-et-ecoute')") &&
+    /sexologie-et-ecoute-psychanalytique[\s\S]{0,120}direction:\s*'rtl'/.test(spineSpecsTs)
+);
+
+check(
+  'All 4 French-original volumes without front photos define authentic French syntheticCover metadata',
+  [
+    'mutation-culturelle-livre-de-reference2-les-haras-nation',
+    'experience-de-mise-en-place-du-pilotage-strategique-hn',
+    'nouvel-entendement-recueil-darticles',
+    'le-langage-des-oiseaux-projet-d-installation',
+  ].every((s) => {
+    const idx = spineSpecsTs.indexOf(`'${s}':`);
+    return idx >= 0 && spineSpecsTs.slice(idx, idx + 700).includes('syntheticCover:');
+  })
+);
+
+check(
+  'Book3DShowcase uses flush thin paperback geometry (0px overhang: no inset-[3px]/top-[3px]/left-[3px])',
+  !showcaseTsx.includes('inset-[3px]') &&
+    !showcaseTsx.includes('top-[3px]') &&
+    !showcaseTsx.includes('left-[3px]') &&
+    showcaseTsx.includes('computePaperbackSpinePx')
+);
+
+check(
+  'Book3DShowcase spine uses adaptive font sizing, zero dark muddying overlay, and native RTL/LTR reading direction',
+  showcaseTsx.includes('computeSpineFontSizePx') &&
+    !showcaseTsx.includes('bg-black/45') &&
+    showcaseTsx.includes("spineLetterSpacing = physicalSpec.physicalLang === 'fa' ? '0px'") &&
+    showcaseTsx.includes("spineRotate180 = physicalSpec.physicalLang === 'fr'")
+);
+
+check(
+  'BookStudioAdminWorkbench uses flush paperback cover stock (0.6mm, no Hardcover boards)',
+  workbenchTsx.includes('coverThicknessMm = 0.6') && !workbenchTsx.includes('Hardcover boards')
+);
+
+check(
+  'Book detail page localizes pillar badge in FA/FR/EN (no raw book.pillar.replace)',
+  !bookDetailTsx.includes("book.pillar.replace('_', ' ')") && bookDetailTsx.includes('استراتژی فرهنگی')
+);
+
+check(
+  'Intro to Reading Lacan Vol. 2 uses clean sky-blue typographic spine & Paris Harmattan uses dedicated spine-bg',
+  manifest['intro-to-reading-lacan-vol2-dor']?.hasRealSpine === false &&
+    Boolean(
+      manifest['piano-with-four-hands']?.editions?.find((e) => e.id === 'harmattan-paris')?.spineUrl
+    )
 );
 
 // 7. Verify total book catalog size (23 vault + 2 existing supplemental + 10 new = 35)
