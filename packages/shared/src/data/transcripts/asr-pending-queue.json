@@ -1,6 +1,6 @@
 {
   "generatedAt": "2026-12-02T19:09:17.261Z",
-  "pendingCount": 42,
+  "pendingCount": 30,
   "totalDurationHours": 156.35,
   "items": [
     {
@@ -3796,9 +3796,9 @@
       "pillar": "cultural_strategy"
     }
   ],
-  "updatedAt": "2026-12-08T11:29:21.920301Z",
-  "remainingDurationHours": 58.09,
-  "transcribedCount": 513,
-  "totalTranscriptWords": 1238281,
+  "updatedAt": "2026-12-08T16:32:45.925125Z",
+  "remainingDurationHours": 46.79,
+  "transcribedCount": 525,
+  "totalTranscriptWords": 1313852,
   "skippedCount": 6
 }
