@@ -3,13 +3,17 @@ import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import type { Metadata } from 'next';
 import { Calendar, MapPin, Tag, ArrowRight, ArrowLeft, Download, ChevronLeft, ChevronRight } from 'lucide-react';
-import { getVideoSpeechBySlug, getVideoSpeeches } from '@/lib/cms';
+import { getActiveGlossary, getVideoSpeechBySlug, getVideoSpeeches } from '@/lib/cms';
 import { isValidLocale, SUPPORTED_LOCALES, type Locale } from '@/lib/i18n';
 import { VideoExperienceClient } from '@/components/media/VideoExperienceClient';
 import { JsonLdGraph } from '@/components/seo/JsonLdGraph';
 import { buildVideoObjectNode, buildBreadcrumbNode, buildFullGraph } from '@/lib/schema-org';
 import { buildTrilingualMetadata } from '@/lib/seo-helpers';
 import { localizeTaxonomyTag, resolveWorkTranslation } from '@/lib/work-language';
+import {
+  compactSegmentsForClient,
+  filterGlossaryForTranscript,
+} from '@/lib/media/transcript-engine';
 
 export const dynamicParams = true;
 
@@ -76,7 +80,6 @@ export async function generateMetadata({
   const title = resolved.translatedRecord?.title || trans?.title || vid.slug;
   const description = (resolved.translatedRecord?.summary || trans?.description || title).slice(0, 160);
 
-  // BUG-V09 Fix: Single authoritative canonical path per pillar
   const canonicalPath =
     vid.pillar === 'human_rights_dadkhahi'
       ? `/human-rights/speeches/${vid.canonical_video_slug || slug}`
@@ -120,7 +123,21 @@ export default async function VideoDetailPage({
   const trans = resolved.originalRecord || vid.translations?.[0];
   const title = resolved.translatedRecord?.title || trans?.title || vid.slug;
 
-  // Compute Prev / Next within same series (BUG-V08 #5)
+  // Deduplicate & compact timed segments once on the server (~70% smaller RSC payload)
+  const { compactCues, untimedMarkdown } = compactSegmentsForClient(
+    vid.transcript_segments,
+    trans?.transcript_markdown,
+    vid.duration_seconds
+  );
+
+  // Pre-filter locked Lacanian/Cultural glossary terms appearing in this specific lecture
+  const haystackText =
+    compactCues.length > 0
+      ? compactCues.map((c) => c[2]).join(' ')
+      : `${untimedMarkdown || ''} ${resolved.translatedRecord?.body_markdown || ''}`;
+  const matchedGlossary = filterGlossaryForTranscript(getActiveGlossary(), haystackText);
+
+  // Compute Prev / Next within same series
   const seriesEpisodes = vid.series_slug
     ? allVideos.filter((v) => v.series_slug === vid.series_slug && v.slug !== '5668')
     : [];
@@ -169,8 +186,48 @@ export default async function VideoDetailPage({
 
   const locIsTag = isCategoryLabel(vid.event_location);
 
+  const seriesNavNode =
+    prevEpisode || nextEpisode ? (
+      <nav
+        aria-label={tx('قسمت‌های قبلی و بعدی مجموعه', 'Épisodes précédent et suivant', 'Series Episode Navigation')}
+        className="grid grid-cols-1 sm:grid-cols-2 gap-3.5 pt-2"
+      >
+        {prevEpisode ? (
+          <Link
+            href={getEpisodeHref(prevEpisode)}
+            className="p-4 rounded-2xl bg-[var(--surface-card)] border border-[var(--border-subtle)] hover:border-[var(--primary)] transition-colors space-y-1 shadow-[var(--shadow-sm)]"
+          >
+            <span className="inline-flex items-center gap-1 text-[11px] font-bold text-[var(--primary)]">
+              {isFa ? <ChevronRight size={14} /> : <ChevronLeft size={14} />}
+              <span>{tx('قسمت قبلی در این مجموعه', 'Épisode précédent', 'Previous Episode')}</span>
+            </span>
+            <p className="text-xs sm:text-sm font-bold text-[var(--foreground)] line-clamp-2">
+              {getEpisodeTitle(prevEpisode)}
+            </p>
+          </Link>
+        ) : (
+          <div />
+        )}
+
+        {nextEpisode ? (
+          <Link
+            href={getEpisodeHref(nextEpisode)}
+            className="p-4 rounded-2xl bg-[var(--surface-card)] border border-[var(--border-subtle)] hover:border-[var(--primary)] transition-colors space-y-1 text-end shadow-[var(--shadow-sm)]"
+          >
+            <span className="inline-flex items-center justify-end gap-1 text-[11px] font-bold text-[var(--primary)] w-full">
+              <span>{tx('قسمت بعدی در این مجموعه', 'Épisode suivant', 'Next Episode')}</span>
+              {isFa ? <ChevronLeft size={14} /> : <ChevronRight size={14} />}
+            </span>
+            <p className="text-xs sm:text-sm font-bold text-[var(--foreground)] line-clamp-2">
+              {getEpisodeTitle(nextEpisode)}
+            </p>
+          </Link>
+        ) : null}
+      </nav>
+    ) : null;
+
   return (
-    <div className="space-y-10 max-w-4xl mx-auto">
+    <div className="space-y-7 w-full max-w-7xl mx-auto">
       <JsonLdGraph data={jsonLdGraph} />
       <link
         rel="alternate"
@@ -178,7 +235,10 @@ export default async function VideoDetailPage({
         href={`/${locale}/media/videos/${slug}.md`}
         title="Markdown Twin"
       />
-      <nav aria-label={tx('راهنمای مسیر', 'Fil d’Ariane', 'Breadcrumb')} className="flex items-center justify-between text-xs text-[var(--foreground-muted)]">
+      <nav
+        aria-label={tx('راهنمای مسیر', 'Fil d’Ariane', 'Breadcrumb')}
+        className="no-print flex items-center justify-between text-xs text-[var(--foreground-muted)]"
+      >
         <Link
           href={`/${locale}/media`}
           className="flex items-center gap-1 hover:text-[var(--primary)] transition-colors font-medium"
@@ -198,8 +258,8 @@ export default async function VideoDetailPage({
         </Link>
       </nav>
 
-      {/* Single H1 Tag */}
-      <header className="space-y-4 border-b border-[var(--border-subtle)] pb-6">
+      {/* Strict Single H1 Tag */}
+      <header className="space-y-3 border-b border-[var(--border-subtle)] pb-5">
         <div className="flex flex-wrap items-center gap-3 text-xs text-[var(--foreground-muted)] font-medium">
           <span className="px-2.5 py-0.5 rounded-full bg-[var(--surface-sunken)] border border-[var(--border-subtle)] font-bold text-[var(--primary)]">
             {pillarLabel}
@@ -216,15 +276,16 @@ export default async function VideoDetailPage({
           )}
         </div>
 
-        <h1 className="text-2xl sm:text-4xl font-black text-[var(--foreground)] tracking-tight leading-tight">
+        <h1 className="text-xl sm:text-3xl lg:text-4xl font-black text-[var(--foreground)] tracking-tight leading-snug">
           {title}
         </h1>
       </header>
 
-      {/* Coordinated Player + Interactive Timestamped Transcript */}
+      {/* Synchronized Split Screening & TED+ Interactive Transcript Studio */}
       <VideoExperienceClient
         title={title}
         slug={vid.slug}
+        pillar={vid.pillar}
         locale={locale}
         youtubeId={vid.youtube_video_id}
         vimeoUrl={vid.vimeo_url}
@@ -234,53 +295,16 @@ export default async function VideoDetailPage({
         videoHealthStatus={vid.video_health_status}
         videoHealthReason={vid.video_health_reason}
         chapters={vid.transcript_chapters}
+        compactCues={compactCues}
         transcriptMethod={vid.transcript_method}
         originalLang={resolved.originalLang}
         originalTitle={trans?.title}
         originalDescription={trans?.description}
-        originalTranscriptMarkdown={trans?.transcript_markdown}
+        originalTranscriptMarkdown={untimedMarkdown}
         translated={resolved.translatedRecord}
+        glossaryTerms={matchedGlossary}
+        seriesNavSlot={seriesNavNode}
       />
-
-      {/* Series Prev / Next Episode Navigation */}
-      {(prevEpisode || nextEpisode) && (
-        <nav
-          aria-label={tx('قسمت‌های قبلی و بعدی مجموعه', 'Épisodes précédent et suivant', 'Series Episode Navigation')}
-          className="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-4 border-t border-[var(--border-subtle)]"
-        >
-          {prevEpisode ? (
-            <Link
-              href={getEpisodeHref(prevEpisode)}
-              className="p-4 rounded-2xl bg-[var(--surface-card)] border border-[var(--border-subtle)] hover:border-[var(--primary)] transition-colors space-y-1"
-            >
-              <span className="inline-flex items-center gap-1 text-[11px] font-bold text-[var(--primary)]">
-                {isFa ? <ChevronRight size={14} /> : <ChevronLeft size={14} />}
-                <span>{tx('قسمت قبلی در این مجموعه', 'Épisode précédent', 'Previous Episode')}</span>
-              </span>
-              <p className="text-xs sm:text-sm font-bold text-[var(--foreground)] line-clamp-2">
-                {getEpisodeTitle(prevEpisode)}
-              </p>
-            </Link>
-          ) : (
-            <div />
-          )}
-
-          {nextEpisode ? (
-            <Link
-              href={getEpisodeHref(nextEpisode)}
-              className="p-4 rounded-2xl bg-[var(--surface-card)] border border-[var(--border-subtle)] hover:border-[var(--primary)] transition-colors space-y-1 text-end"
-            >
-              <span className="inline-flex items-center justify-end gap-1 text-[11px] font-bold text-[var(--primary)] w-full">
-                <span>{tx('قسمت بعدی در این مجموعه', 'Épisode suivant', 'Next Episode')}</span>
-                {isFa ? <ChevronLeft size={14} /> : <ChevronRight size={14} />}
-              </span>
-              <p className="text-xs sm:text-sm font-bold text-[var(--foreground)] line-clamp-2">
-                {getEpisodeTitle(nextEpisode)}
-              </p>
-            </Link>
-          ) : null}
-        </nav>
-      )}
     </div>
   );
 }

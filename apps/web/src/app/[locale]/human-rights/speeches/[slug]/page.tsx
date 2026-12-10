@@ -3,13 +3,17 @@ import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import type { Metadata } from 'next';
 import { ArrowRight, ArrowLeft, Download, Calendar, MapPin, Tag, ChevronLeft, ChevronRight } from 'lucide-react';
-import { getVideoSpeechBySlug, getVideoSpeeches } from '@/lib/cms';
+import { getActiveGlossary, getVideoSpeechBySlug, getVideoSpeeches } from '@/lib/cms';
 import { isValidLocale, SUPPORTED_LOCALES, type Locale } from '@/lib/i18n';
 import { VideoExperienceClient } from '@/components/media/VideoExperienceClient';
 import { JsonLdGraph } from '@/components/seo/JsonLdGraph';
 import { buildVideoObjectNode, buildBreadcrumbNode, buildFullGraph } from '@/lib/schema-org';
 import { buildTrilingualMetadata } from '@/lib/seo-helpers';
 import { localizeTaxonomyTag, resolveWorkTranslation } from '@/lib/work-language';
+import {
+  compactSegmentsForClient,
+  filterGlossaryForTranscript,
+} from '@/lib/media/transcript-engine';
 
 export const dynamicParams = true;
 
@@ -114,6 +118,19 @@ export default async function SpeechDetailPage({
   const trans = resolved.originalRecord || speech.translations?.[0];
   const title = resolved.translatedRecord?.title || trans?.title || speech.slug;
 
+  // Deduplicate & compact timed segments once on the server
+  const { compactCues, untimedMarkdown } = compactSegmentsForClient(
+    speech.transcript_segments,
+    trans?.transcript_markdown,
+    speech.duration_seconds
+  );
+
+  const haystackText =
+    compactCues.length > 0
+      ? compactCues.map((c) => c[2]).join(' ')
+      : `${untimedMarkdown || ''} ${resolved.translatedRecord?.body_markdown || ''}`;
+  const matchedGlossary = filterGlossaryForTranscript(getActiveGlossary(), haystackText);
+
   const currentIdx = allSpeeches.findIndex((s) => s.slug === speech.slug);
   const prevSpeech = currentIdx > 0 ? allSpeeches[currentIdx - 1] : null;
   const nextSpeech =
@@ -143,8 +160,48 @@ export default async function SpeechDetailPage({
 
   const locIsTag = isCategoryLabel(speech.event_location);
 
+  const speechNavNode =
+    prevSpeech || nextSpeech ? (
+      <nav
+        aria-label={tx('سخنرانی‌های قبلی و بعدی', 'Interventions précédente et suivante', 'Speech Navigation')}
+        className="grid grid-cols-1 sm:grid-cols-2 gap-3.5 pt-2"
+      >
+        {prevSpeech ? (
+          <Link
+            href={`/${locale}/human-rights/speeches/${prevSpeech.slug}`}
+            className="p-4 rounded-2xl bg-[var(--surface-card)] border border-[var(--border-subtle)] hover:border-[var(--primary)] transition-colors space-y-1 shadow-[var(--shadow-sm)]"
+          >
+            <span className="inline-flex items-center gap-1 text-[11px] font-bold text-[var(--primary)]">
+              {isFa ? <ChevronRight size={14} /> : <ChevronLeft size={14} />}
+              <span>{tx('سخنرانی قبلی', 'Intervention précédente', 'Previous Speech')}</span>
+            </span>
+            <p className="text-xs sm:text-sm font-bold text-[var(--foreground)] line-clamp-2">
+              {getSpeechTitle(prevSpeech)}
+            </p>
+          </Link>
+        ) : (
+          <div />
+        )}
+
+        {nextSpeech ? (
+          <Link
+            href={`/${locale}/human-rights/speeches/${nextSpeech.slug}`}
+            className="p-4 rounded-2xl bg-[var(--surface-card)] border border-[var(--border-subtle)] hover:border-[var(--primary)] transition-colors space-y-1 text-end shadow-[var(--shadow-sm)]"
+          >
+            <span className="inline-flex items-center justify-end gap-1 text-[11px] font-bold text-[var(--primary)] w-full">
+              <span>{tx('سخنرانی بعدی', 'Intervention suivante', 'Next Speech')}</span>
+              {isFa ? <ChevronLeft size={14} /> : <ChevronRight size={14} />}
+            </span>
+            <p className="text-xs sm:text-sm font-bold text-[var(--foreground)] line-clamp-2">
+              {getSpeechTitle(nextSpeech)}
+            </p>
+          </Link>
+        ) : null}
+      </nav>
+    ) : null;
+
   return (
-    <div className="space-y-10 max-w-4xl mx-auto">
+    <div className="space-y-7 w-full max-w-7xl mx-auto">
       <JsonLdGraph data={jsonLdGraph} />
       <link
         rel="alternate"
@@ -152,7 +209,10 @@ export default async function SpeechDetailPage({
         href={`/${locale}/human-rights/speeches/${slug}.md`}
         title="Markdown Twin"
       />
-      <nav aria-label={tx('راهنمای مسیر', 'Fil d’Ariane', 'Breadcrumb')} className="flex items-center justify-between text-xs text-[var(--foreground-muted)]">
+      <nav
+        aria-label={tx('راهنمای مسیر', 'Fil d’Ariane', 'Breadcrumb')}
+        className="no-print flex items-center justify-between text-xs text-[var(--foreground-muted)]"
+      >
         <Link
           href={`/${locale}/human-rights`}
           className="flex items-center gap-1 hover:text-[var(--primary)] transition-colors font-medium"
@@ -175,7 +235,7 @@ export default async function SpeechDetailPage({
       </nav>
 
       {/* Header with Strict Single H1 */}
-      <header className="space-y-4 border-b border-[var(--border-subtle)] pb-6">
+      <header className="space-y-3 border-b border-[var(--border-subtle)] pb-5">
         <div className="flex flex-wrap items-center gap-3 text-xs text-[var(--foreground-muted)] font-medium">
           <span className="px-2.5 py-0.5 rounded-full bg-[var(--surface-sunken)] border border-[var(--border-subtle)] font-bold text-[var(--color-dadkhahi)]">
             {tx('دادخواهی و عدالت انتقالی', 'Droits humains & Justice', 'Human Rights & Justice')}
@@ -192,15 +252,16 @@ export default async function SpeechDetailPage({
           )}
         </div>
 
-        <h1 className="text-2xl sm:text-4xl font-black text-[var(--foreground)] tracking-tight leading-tight">
+        <h1 className="text-xl sm:text-3xl lg:text-4xl font-black text-[var(--foreground)] tracking-tight leading-snug">
           {title}
         </h1>
       </header>
 
-      {/* Coordinated Player + Interactive Timestamped Transcript */}
+      {/* Synchronized Split Screening & TED+ Interactive Transcript Studio */}
       <VideoExperienceClient
         title={title}
         slug={speech.slug}
+        pillar={speech.pillar}
         locale={locale}
         youtubeId={speech.youtube_video_id}
         vimeoUrl={speech.vimeo_url}
@@ -210,53 +271,16 @@ export default async function SpeechDetailPage({
         videoHealthStatus={speech.video_health_status}
         videoHealthReason={speech.video_health_reason}
         chapters={speech.transcript_chapters}
+        compactCues={compactCues}
         transcriptMethod={speech.transcript_method}
         originalLang={resolved.originalLang}
         originalTitle={trans?.title}
         originalDescription={trans?.description}
-        originalTranscriptMarkdown={trans?.transcript_markdown}
+        originalTranscriptMarkdown={untimedMarkdown}
         translated={resolved.translatedRecord}
+        glossaryTerms={matchedGlossary}
+        seriesNavSlot={speechNavNode}
       />
-
-      {/* Prev / Next Speech Navigation */}
-      {(prevSpeech || nextSpeech) && (
-        <nav
-          aria-label={tx('سخنرانی‌های قبلی و بعدی', 'Interventions précédente et suivante', 'Speech Navigation')}
-          className="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-4 border-t border-[var(--border-subtle)]"
-        >
-          {prevSpeech ? (
-            <Link
-              href={`/${locale}/human-rights/speeches/${prevSpeech.slug}`}
-              className="p-4 rounded-2xl bg-[var(--surface-card)] border border-[var(--border-subtle)] hover:border-[var(--primary)] transition-colors space-y-1"
-            >
-              <span className="inline-flex items-center gap-1 text-[11px] font-bold text-[var(--primary)]">
-                {isFa ? <ChevronRight size={14} /> : <ChevronLeft size={14} />}
-                <span>{tx('سخنرانی قبلی', 'Intervention précédente', 'Previous Speech')}</span>
-              </span>
-              <p className="text-xs sm:text-sm font-bold text-[var(--foreground)] line-clamp-2">
-                {getSpeechTitle(prevSpeech)}
-              </p>
-            </Link>
-          ) : (
-            <div />
-          )}
-
-          {nextSpeech ? (
-            <Link
-              href={`/${locale}/human-rights/speeches/${nextSpeech.slug}`}
-              className="p-4 rounded-2xl bg-[var(--surface-card)] border border-[var(--border-subtle)] hover:border-[var(--primary)] transition-colors space-y-1 text-end"
-            >
-              <span className="inline-flex items-center justify-end gap-1 text-[11px] font-bold text-[var(--primary)] w-full">
-                <span>{tx('سخنرانی بعدی', 'Intervention suivante', 'Next Speech')}</span>
-                {isFa ? <ChevronLeft size={14} /> : <ChevronRight size={14} />}
-              </span>
-              <p className="text-xs sm:text-sm font-bold text-[var(--foreground)] line-clamp-2">
-                {getSpeechTitle(nextSpeech)}
-              </p>
-            </Link>
-          ) : null}
-        </nav>
-      )}
     </div>
   );
 }

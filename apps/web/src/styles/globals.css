@@ -334,4 +334,67 @@ button:active:not(:disabled),
     font-size: 8.5pt;
     color: #444;
   }
+
+  #makaremi-video-studio #resilient-video-stage {
+    display: none !important;
+  }
+
+  #makaremi-video-studio #video-transcript {
+    height: auto !important;
+    max-height: none !important;
+    overflow: visible !important;
+    border: none !important;
+    box-shadow: none !important;
+    background: transparent !important;
+  }
+}
+
+/* ============================================================================
+   SYNCHRONIZED VIDEO & TED+ INTERACTIVE TRANSCRIPT STUDIO (2026 BASELINE)
+   Zero-DOM-Mutation CSS.highlights + content-visibility 60fps Long-Form Layout
+   ============================================================================ */
+::highlight(makaremi-transcript-match) {
+  background-color: rgba(245, 158, 11, 0.34);
+  color: inherit;
+}
+
+.transcript-cv-block {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 124px;
+}
+
+.transcript-cv-cue {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 54px;
+}
+
+#video-transcript[data-font-scale="lg"] .transcript-reading-text {
+  font-size: 1.12rem;
+  line-height: 2.18;
+}
+
+#video-transcript[data-font-scale="xl"] .transcript-reading-text {
+  font-size: 1.26rem;
+  line-height: 2.3;
+}
+
+#video-transcript[data-surface-tone="sepia"] {
+  --surface-card: #F8F2E4;
+  --surface-sunken: #EFE6D1;
+  --surface-artifact: #F4ECDA;
+  --foreground: #2A2218;
+  --foreground-muted: #5C4F3D;
+  --border-subtle: #DFD2B7;
+  --border-artifact: #CFC09F;
+}
+
+#video-transcript[data-surface-tone="night"] {
+  --surface-card: #141820;
+  --surface-sunken: #0E1218;
+  --surface-artifact: #1A202B;
+  --foreground: #E8ECF4;
+  --foreground-muted: #9BA5B7;
+  --border-subtle: #252E3D;
+  --border-artifact: #323E52;
+  --primary-light: rgba(20, 184, 166, 0.2);
 }

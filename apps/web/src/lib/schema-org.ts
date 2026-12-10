@@ -290,8 +290,21 @@ export function buildVisualArtworkNode(artwork: Artwork, locale: Locale = 'fa') 
 }
 
 // -----------------------------------------------------------------------------
-// VideoObject Node (Lectures, TV Series & Human Rights Speeches)
+// VideoObject Node (Lectures, TV Series & Human Rights Speeches + Key Moments)
 // -----------------------------------------------------------------------------
+function formatIsoDurationSeconds(sec?: number | null): string | undefined {
+  if (!sec || sec <= 0) return undefined;
+  const total = Math.floor(sec);
+  const h = Math.floor(total / 3600);
+  const m = Math.floor((total % 3600) / 60);
+  const s = total % 60;
+  let iso = 'PT';
+  if (h > 0) iso += `${h}H`;
+  if (m > 0) iso += `${m}M`;
+  if (s > 0 || (h === 0 && m === 0)) iso += `${s}S`;
+  return iso;
+}
+
 export function buildVideoObjectNode(video: VideoSpeech, locale: Locale = 'fa') {
   const trans =
     video.translations?.find((t) => t.languages_code.startsWith(locale)) ||
@@ -302,6 +315,27 @@ export function buildVideoObjectNode(video: VideoSpeech, locale: Locale = 'fa') 
       ? `human-rights/speeches/${video.slug}`
       : `media/videos/${video.slug}`;
   const videoUrl = `https://makaremi.com/${locale}/${subPath}`;
+  const isoDuration = formatIsoDurationSeconds(video.duration_seconds);
+
+  const chapters = (video.transcript_chapters || []).filter((c) => Boolean(c?.title));
+  const hasPart =
+    chapters.length > 1
+      ? chapters.map((ch, idx) => {
+          const next = chapters[idx + 1];
+          const endOffset = next
+            ? next.startSec
+            : video.duration_seconds && video.duration_seconds > ch.startSec
+              ? Math.floor(video.duration_seconds)
+              : undefined;
+          return {
+            '@type': 'Clip',
+            name: ch.title,
+            startOffset: Math.max(0, Math.floor(ch.startSec)),
+            ...(endOffset ? { endOffset } : {}),
+            url: `${videoUrl}?t=${Math.max(0, Math.floor(ch.startSec))}`,
+          };
+        })
+      : undefined;
 
   return {
     '@type': 'VideoObject',
@@ -311,9 +345,16 @@ export function buildVideoObjectNode(video: VideoSpeech, locale: Locale = 'fa') 
     description: (trans?.description || trans?.title || video.slug).slice(0, 300),
     thumbnailUrl: video.thumbnail_url || 'https://makaremi.com/opengraph-image',
     uploadDate: video.event_date || video.created_at,
+    ...(isoDuration ? { duration: isoDuration } : {}),
     embedUrl: video.youtube_video_id
       ? `https://www.youtube-nocookie.com/embed/${video.youtube_video_id}`
       : video.vimeo_url || undefined,
+    ...(hasPart ? { hasPart } : {}),
+    potentialAction: {
+      '@type': 'SeekToAction',
+      target: `${videoUrl}?t={seek_to_second_number}`,
+      'startOffset-input': 'required name=seek_to_second_number',
+    },
     author: { '@id': 'https://makaremi.com/#hassan-makaremi' },
     inLanguage: locale,
     isPartOf: { '@id': 'https://makaremi.com/#website' },
