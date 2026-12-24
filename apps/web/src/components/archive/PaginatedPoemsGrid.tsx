@@ -7,6 +7,7 @@ import type { Poem, Locale } from '@makaremi/shared';
 import { getLanguageDir, resolveWorkTranslation } from '@/lib/work-language';
 import { resolveProxiedMediaUrl } from '@/lib/media-url';
 import { WorkLanguageBar } from '@/components/i18n/WorkLanguageBar';
+import { unpackLegacyVersesToLines } from '@/lib/poetry/stanzas';
 
 interface PaginatedPoemsGridProps {
   poems: Poem[];
@@ -37,11 +38,12 @@ export function PaginatedPoemsGrid({ poems, locale }: PaginatedPoemsGridProps) {
       if (!q) return true;
       const searchable = (p.translations || [])
         .map((t) => {
-          const lines = (t.verses || [])
+          const stanzaLines = (t.stanzas || []).flat().slice(0, 6).join(' ');
+          const verseLines = (t.verses || [])
             .slice(0, 3)
             .map((v) => `${v.hemistich_a} ${v.hemistich_b || ''}`)
             .join(' ');
-          return `${t.title || ''} ${lines}`;
+          return `${t.title || ''} ${stanzaLines} ${verseLines} ${t.signature || ''}`;
         })
         .join(' ')
         .toLowerCase();
@@ -153,10 +155,22 @@ export function PaginatedPoemsGrid({ poems, locale }: PaginatedPoemsGridProps) {
               isShowingTranslated && resolved.translatedRecord?.title
                 ? resolved.translatedRecord.title
                 : resolved.originalRecord?.title || p.slug;
+            const activeStanzas =
+              isShowingTranslated && resolved.translatedRecord?.stanzas?.length
+                ? resolved.translatedRecord.stanzas
+                : resolved.originalRecord?.stanzas;
             const activeVerses =
               isShowingTranslated && resolved.translatedRecord?.verses?.length
                 ? resolved.translatedRecord.verses
                 : resolved.originalRecord?.verses;
+            const previewLines =
+              activeStanzas && activeStanzas[0]?.length
+                ? activeStanzas[0].slice(0, 4)
+                : unpackLegacyVersesToLines(activeVerses).slice(0, 3);
+            const displayDate =
+              p.published_date_display ||
+              resolved.originalRecord?.published_date_display ||
+              String(p.creation_year || 2015);
             const activeDir = isShowingTranslated && resolved.hasTranslation
               ? getLanguageDir(locale)
               : getLanguageDir(resolved.originalLang);
@@ -200,14 +214,14 @@ export function PaginatedPoemsGrid({ poems, locale }: PaginatedPoemsGridProps) {
                     )}
 
                     <div className="flex items-center justify-between text-[11px] text-[var(--foreground-muted)] font-mono tabular-nums">
-                      <span>{p.creation_year || 2015}</span>
+                      <span dir="ltr">{displayDate}</span>
                       <span className="inline-flex items-center gap-1 shrink-0">
                         <Feather size={11} className="shrink-0" />
                         {resolved.originalLang.toUpperCase()}
                       </span>
                     </div>
 
-                    <div dir={activeDir} className="space-y-2.5">
+                    <div dir={activeDir} className="space-y-2.5 text-start">
                       <h3 className="text-base font-bold text-[var(--foreground)] break-words">
                         <Link
                           href={`/${locale}/poetry/poems/${p.slug}`}
@@ -217,12 +231,13 @@ export function PaginatedPoemsGrid({ poems, locale }: PaginatedPoemsGridProps) {
                         </Link>
                       </h3>
 
-                      {activeVerses && activeVerses[0] && (
-                        <blockquote className="p-3 rounded-xl bg-[var(--surface-sunken)] text-xs font-serif leading-relaxed space-y-1 text-[var(--foreground)] break-words">
-                          <p className="line-clamp-2">{activeVerses[0].hemistich_a}</p>
-                          {activeVerses[0].hemistich_b && (
-                            <p className="opacity-80 line-clamp-2">{activeVerses[0].hemistich_b}</p>
-                          )}
+                      {previewLines.length > 0 && (
+                        <blockquote className="p-3.5 rounded-xl bg-[var(--surface-artifact)] border border-[var(--border-subtle)] text-xs font-serif leading-[1.95] space-y-1 text-[var(--foreground)] break-words">
+                          {previewLines.map((line, lIdx) => (
+                            <p key={lIdx} className="m-0 line-clamp-1">
+                              {line}
+                            </p>
+                          ))}
                         </blockquote>
                       )}
                     </div>

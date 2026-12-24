@@ -11,7 +11,6 @@ import {
   Mail,
   ExternalLink,
   Award,
-  Sparkles,
   Download,
   BookOpen,
   ArrowLeft,
@@ -617,60 +616,33 @@ export default async function AboutProfessorPage({
         </section>
       )}
 
-      {/* SECTION 6: CONTACT & ACADEMIC / ARTISTIC INVITATIONS */}
+      {/* Clean Pointer to Dedicated Standalone Contact Page */}
       <section
-        id="contact-section"
-        aria-label={tx('تماس با استاد', 'Contact et mentions légales', 'Contact & Legal Notices')}
-        className="rounded-3xl bg-[var(--surface-card)] border border-[var(--border-subtle)] p-6 sm:p-10 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center scroll-mt-28"
+        aria-label={tx('درگاه مستقل تماس با استاد', 'Page dédiée de contact', 'Dedicated Contact Page')}
+        className="rounded-3xl bg-[var(--surface-card)] border border-[var(--border-subtle)] p-6 sm:p-8 flex flex-col md:flex-row md:items-center justify-between gap-5"
       >
-        <div className="lg:col-span-7 space-y-4">
+        <div className="space-y-2 max-w-2xl">
           <div className="inline-flex items-center gap-2 text-xs font-mono uppercase text-emerald-600 font-bold">
-            <Mail size={16} />
-            <span>{tx('ارتباط مستقیم و دعوت‌های علمی و هنری', 'Contact & Mentions Légales', 'Direct Contact & Academic Invitations')}</span>
+            <Mail size={15} />
+            <span>{tx('صفحه مستقل تماس با استاد', 'Page Contact Dédiée', 'Dedicated Contact Page')}</span>
           </div>
-          <h2 className="text-2xl font-black text-[var(--foreground)]">
+          <h2 className="text-xl font-black text-[var(--foreground)]">
             {tx(
-              'تماس با دکتر حسن مکارمی (پاریس)',
-              'Contacter le Dr Hassan Makaremi (Paris)',
-              'Contact Dr Hassan Makaremi (Paris)'
+              'برای مکاتبه، دعوت به سخنرانی یا هماهنگی نمایشگاه به صفحهٔ مستقل تماس مراجعه کنید',
+              'Pour écrire au Dr Hassan Makaremi, consultez la page Contact dédiée',
+              'Visit the dedicated Contact page for lectures, exhibitions, or correspondence'
             )}
           </h2>
-          <p className="text-xs sm:text-sm text-[var(--foreground-muted)] leading-relaxed">
-            {tx(
-              'جهت هماهنگی سخنرانی‌های دانشگاهی، سمینارهای روانکاوی، نمایشگاه‌های بین‌المللی خوشنویسی، سفارش کتاب‌ها یا ارتباط با دفتر مشاوره در پاریس می‌توانید از درگاه‌های رسمی زیر یا دستیار هوشمند سایت استفاده فرمایید.',
-              'Pour toute invitation académique, exposition calligraphique, commande d’ouvrages ou consultation à Paris.',
-              'For academic lectures, psychoanalytic seminars, international calligraphy exhibitions, book orders, or Paris consultations, please use the official contact channels below or our AI research assistant.'
-            )}
-          </p>
         </div>
 
-        <div className="lg:col-span-5 space-y-3 bg-[var(--surface-sunken)] p-6 rounded-2xl border border-[var(--border-subtle)] text-xs">
-          <div className="flex items-center justify-between py-2 border-b border-[var(--border-subtle)]">
-            <span className="text-[var(--foreground-muted)]">{tx('مکان فعالیت:', 'Lieu :', 'Location:')}</span>
-            <span className="font-bold text-[var(--foreground)]">Paris, France</span>
-          </div>
-          <div className="flex items-center justify-between py-2 border-b border-[var(--border-subtle)]">
-            <span className="text-[var(--foreground-muted)]">{tx('پست الکترونیک رسمی:', 'Email :', 'Official Email:')}</span>
-            <a href="mailto:contact@makaremi.com" className="font-mono font-bold text-[var(--primary)] hover:underline">
-              contact@makaremi.com
-            </a>
-          </div>
-          <div className="pt-2 flex flex-wrap gap-2">
-            <Link
-              href={`/${locale}/assistant`}
-              className="flex-1 inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-xl font-bold bg-[var(--primary)] text-[var(--primary-foreground)]"
-            >
-              <Sparkles size={14} />
-              <span>{tx('گفتگو با دستیار هوشمند آثار', 'Assistant IA', 'Ask the Archive AI Assistant')}</span>
-            </Link>
-            <Link
-              href={`/${locale}/about/contact-mention-fa`}
-              className="inline-flex items-center justify-center gap-1.5 px-3.5 py-2.5 rounded-xl font-bold bg-[var(--surface-card)] border border-[var(--border-subtle)] text-[var(--foreground)] hover:text-[var(--primary)]"
-            >
-              <span>{tx('اطلاعات حقوقی', 'Mentions légales', 'Legal Notices')}</span>
-            </Link>
-          </div>
-        </div>
+        <Link
+          href={`/${locale}/contact`}
+          className="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl font-extrabold text-xs bg-[var(--primary)] hover:bg-[var(--primary-hover)] text-[var(--primary-foreground)] shrink-0"
+        >
+          <Mail size={15} />
+          <span>{tx('رفتن به صفحه تماس با استاد', 'Ouvrir la page Contact', 'Open Contact Page')}</span>
+          {isFa ? <ArrowLeft size={14} /> : <ArrowRight size={14} />}
+        </Link>
       </section>
     </div>
   );

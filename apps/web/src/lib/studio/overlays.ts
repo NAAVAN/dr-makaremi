@@ -31,6 +31,7 @@ import {
   persistTranslationOverrideToNeon,
 } from './neon-cms-store';
 import { recordStudioWorkRevision } from './revisions-store';
+import { parsePoemMarkdownToStanzas } from '../poetry/stanzas';
 
 export function loadWorkEnrichmentsMap(): Record<string, WorkEnrichmentOverlay> {
   const diskMap = readOverlayJson<Record<string, WorkEnrichmentOverlay>>('work-enrichments.json', {});
@@ -52,6 +53,13 @@ export function saveWorkEnrichmentEntry(
       links: overlay.links,
       notes: overlay.notes,
       documents: overlay.documents.map((d) => ({ id: d.id, title: d.title, fileName: d.fileName })),
+      artworkVoiceMessages: (overlay.artworkVoiceMessages || []).map((v) => ({
+        id: v.id,
+        plateId: v.plateId ?? null,
+        locale: v.locale,
+        audioUrl: v.audioUrl,
+        durationSeconds: v.durationSeconds,
+      })),
     }),
     published_at: updatedAt,
   });
@@ -511,16 +519,14 @@ export function buildCustomBookFromDraft(d: StudioWorkDraft, index: number): Boo
 
 export function buildCustomPoemFromDraft(d: StudioWorkDraft): Poem {
   const slug = d.id.startsWith('slug:') ? d.id.slice(5) : d.id;
-  const fallbackVerses = (d.primary.body_markdown || '')
-    .split('\n')
-    .map((l) => l.trim())
-    .filter(Boolean)
-    .map((line, i) => ({ line_index: i + 1, hemistich_a: line }));
+  const parsed = parsePoemMarkdownToStanzas(d.primary.body_markdown || '');
+  const fallbackVerses = parsed.verses;
 
   return {
     id: `custom-poem-${slug}`,
     slug,
     creation_year: Number.parseInt(d.publicationYear, 10) || new Date().getFullYear(),
+    published_date_display: d.createdAt ? d.createdAt.slice(0, 10).replace(/-/g, '/') : null,
     artwork_image_url: d.primaryAsset?.url || d.primaryAsset?.dataUrl || null,
     status: 'published',
     created_at: d.createdAt,
@@ -531,6 +537,8 @@ export function buildCustomPoemFromDraft(d: StudioWorkDraft): Poem {
         languages_code: d.primary.languages_code,
         title: d.primary.title,
         verses: d.primary.verses && d.primary.verses.length > 0 ? d.primary.verses : fallbackVerses,
+        stanzas: parsed.stanzas.length > 0 ? parsed.stanzas : undefined,
+        published_date_display: d.createdAt ? d.createdAt.slice(0, 10).replace(/-/g, '/') : null,
         commentary_markdown: d.primary.commentary_markdown || d.primary.summary || null,
       },
     ],
@@ -546,6 +554,7 @@ export function buildCustomVideoFromDraft(d: StudioWorkDraft): VideoSpeech {
     event_date: resolveDraftPublishedAt(d.publicationYear, d.createdAt),
     event_location: d.publisherOrVenue || null,
     pillar: d.pillar,
+    spoken_language: d.spokenLanguage || d.originalLocale,
     youtube_video_id: parsedVid.youtubeId || null,
     vimeo_url: parsedVid.provider === 'vimeo' ? parsedVid.cleanUrl : null,
     thumbnail_url: d.primaryAsset?.url || d.primaryAsset?.dataUrl || null,

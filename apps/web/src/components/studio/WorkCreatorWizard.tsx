@@ -40,7 +40,7 @@ const IDB_DRAFTS_INDEX_KEY = 'makaremi_studio_drafts_v2';
 const WORK_TYPE_OPTIONS: ListboxOption<StudioWorkType>[] = [
   { value: 'article', label: 'مقاله علمی، جستار یا کنفرانس مکتوب', badge: 'Article' },
   { value: 'book', label: 'کتاب یا رساله (همراه با ویترین ۳بعدی)', badge: 'Book' },
-  { value: 'poem', label: 'شعر یا کوتاه‌واره (با ساختار دو مصراعی)', badge: 'Poem' },
+  { value: 'poem', label: 'شعر یا کوتاه‌واره (بندهای شعر آزاد / کلاسیک)', badge: 'Poem' },
   { value: 'video', label: 'ویدئو، سخنرانی یا مصاحبه تصویری', badge: 'Video' },
   { value: 'artwork', label: 'تابلوی خوشنویسی یا نقاشی (گالری IIIF)', badge: 'Artwork' },
   { value: 'exhibition', label: 'نمایشگاه انفرادی یا بین‌المللی', badge: 'Exhibition' },
@@ -872,25 +872,63 @@ export function WorkCreatorWizard({
               )}
 
               {activeDraft.workType === 'video' && (
-                <div>
-                  <label className="block text-xs font-bold text-[var(--foreground)] mb-1">
-                    نشانی ویدئو در یوتیوب یا ویمیو (استخراج خودکار شناسه)
-                  </label>
-                  <input
-                    type="url"
-                    dir="ltr"
-                    value={activeDraft.youtubeOrVideoUrl || ''}
-                    onChange={(e) => {
-                      const norm = normaliseExternalVideoUrl(e.target.value);
-                      patchActive((prev) => ({
-                        ...prev,
-                        youtubeOrVideoUrl: e.target.value,
-                        externalUrl: norm.cleanUrl,
-                      }));
-                    }}
-                    placeholder="https://www.youtube.com/watch?v=..."
-                    className="w-full min-h-[42px] rounded-xl bg-[var(--surface-sunken)] border border-[var(--border-medium)] px-3 text-sm text-[var(--foreground)] focus:border-[var(--primary)] focus:outline-none"
-                  />
+                <div className="space-y-3">
+                  <div>
+                    <span className="block text-xs font-bold text-[var(--foreground)] mb-1.5">
+                      زبان گفتار این ویدیو (برای دسته‌بندی به تفکیک زبان در سایت)
+                    </span>
+                    <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
+                      {(
+                        [
+                          { code: 'fa', label: 'فارسی' },
+                          { code: 'fr', label: 'فرانسوی' },
+                          { code: 'en', label: 'انگلیسی' },
+                          { code: 'bilingual', label: 'دوزبانه' },
+                        ] as const
+                      ).map((item) => {
+                        const isSelected = (activeDraft.spokenLanguage || activeDraft.originalLocale) === item.code;
+                        return (
+                          <button
+                            key={item.code}
+                            type="button"
+                            onClick={() =>
+                              patchActive((prev) => ({
+                                ...prev,
+                                spokenLanguage: item.code,
+                              }))
+                            }
+                            className={`min-h-[40px] rounded-xl border px-3 py-1.5 text-xs font-bold transition-colors ${
+                              isSelected
+                                ? 'bg-[var(--primary)] border-[var(--primary)] text-[var(--primary-foreground)]'
+                                : 'bg-[var(--surface-sunken)] border-[var(--border-medium)] text-[var(--foreground)] hover:border-[var(--primary)]'
+                            }`}
+                          >
+                            {item.label}
+                          </button>
+                        );
+                      })}
+                    </div>
+                  </div>
+                  <div>
+                    <label className="block text-xs font-bold text-[var(--foreground)] mb-1">
+                      نشانی ویدئو در یوتیوب یا ویمیو (استخراج خودکار شناسه)
+                    </label>
+                    <input
+                      type="url"
+                      dir="ltr"
+                      value={activeDraft.youtubeOrVideoUrl || ''}
+                      onChange={(e) => {
+                        const norm = normaliseExternalVideoUrl(e.target.value);
+                        patchActive((prev) => ({
+                          ...prev,
+                          youtubeOrVideoUrl: e.target.value,
+                          externalUrl: norm.cleanUrl,
+                        }));
+                      }}
+                      placeholder="https://www.youtube.com/watch?v=..."
+                      className="w-full min-h-[42px] rounded-xl bg-[var(--surface-sunken)] border border-[var(--border-medium)] px-3 text-sm text-[var(--foreground)] focus:border-[var(--primary)] focus:outline-none"
+                    />
+                  </div>
                 </div>
               )}
             </div>

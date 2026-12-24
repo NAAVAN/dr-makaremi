@@ -23,7 +23,7 @@ import {
 import { isValidLocale, SUPPORTED_LOCALES, type Locale } from '@/lib/i18n';
 import { Book3DShowcase } from '@/components/books/Book3DShowcase';
 import { buildTrilingualMetadata } from '@/lib/seo-helpers';
-import { resolveVideoCoverUrl } from '@/lib/media-url';
+import { LanguageGroupedVideosShelf } from '@/components/archive/LanguageGroupedVideosShelf';
 
 export async function generateStaticParams() {
   return SUPPORTED_LOCALES.map((locale) => ({ locale }));
@@ -441,43 +441,13 @@ export default async function HafezologyHubPage({
           {hafezVideoSeries?.description[locale]}
         </p>
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
-          {hafezVideos.slice(0, 9).map((vid) => {
-            const vTrans =
-              vid.translations?.find((t) => t.languages_code.startsWith(locale)) ||
-              vid.translations?.[0];
-            return (
-              <Link
-                key={vid.id}
-                href={`/${locale}/media/videos/${vid.slug}`}
-                className="group rounded-2xl bg-[var(--surface-card)] border border-[var(--border-subtle)] hover:border-[var(--primary)] hover:shadow-md transition-all overflow-hidden flex flex-col justify-between"
-              >
-                <div className="aspect-video w-full overflow-hidden bg-neutral-900">
-                  <img
-                    src={resolveVideoCoverUrl(vid, vTrans?.title || vid.slug)}
-                    alt={vTrans?.title || vid.slug}
-                    loading="lazy"
-                    decoding="async"
-                    className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
-                  />
-                </div>
-                <div className="p-4 space-y-2 flex-1 flex flex-col justify-between">
-                  <div className="space-y-1">
-                    <span className="text-[10px] font-mono font-bold text-amber-700 dark:text-amber-400">
-                      {vid.event_date}
-                    </span>
-                    <h3 className="text-sm font-bold text-[var(--foreground)] group-hover:text-[var(--primary)] leading-snug line-clamp-2">
-                      {vTrans?.title || vid.slug}
-                    </h3>
-                  </div>
-                  <span className="text-xs font-bold text-[var(--primary)] pt-2">
-                    {tx('مشاهده ویدیو ←', 'Regarder →', 'Watch video →')}
-                  </span>
-                </div>
-              </Link>
-            );
-          })}
-        </div>
+        <LanguageGroupedVideosShelf
+          videos={hafezVideos}
+          locale={locale}
+          maxPerLanguage={6}
+          maxFlat={9}
+          mediaArchiveBaseHref={`/${locale}/media?series=sedaye-sokhan-eshgh-hafez`}
+        />
       </section>
 
       {/* SECTION 4: CALLIGRAPHIC GALLERY */}

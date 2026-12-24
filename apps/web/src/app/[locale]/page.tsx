@@ -4,6 +4,9 @@ import {
   ArrowLeft,
   ArrowRight,
   BookOpen,
+  BookMarked,
+  Feather,
+  Mail,
   Palette,
   Compass,
   ShieldAlert,
@@ -68,14 +71,14 @@ export default async function HomePage({
     {
       index: '01',
       id: 'portal-publications',
-      title: isFa ? 'انتشارات، خبر و مقالات' : isFr ? 'Articles & Actualités' : 'Publications & Essays',
+      title: isFa ? 'خبر و بلاگ (مقالات)' : isFr ? 'Actualités & Blog' : 'News, Blog & Essays',
       subtitle: isFa
-        ? 'جستارهای روانکاوی، فرهنگ، هنر و جامعه'
+        ? 'اخبار، یادداشت‌ها و جستارهای روانکاوی، فرهنگ، هنر و جامعه'
         : isFr
-          ? 'Essais cliniques, culturels, artistiques et sociétaux'
-          : 'Psychoanalytic, cultural, art & social essays',
+          ? 'Actualités, blog et essais cliniques, culturels et sociétaux'
+          : 'News, blog notes, and scholarly essays across all disciplines',
       count: articles.length,
-      unit: isFa ? 'مقاله' : isFr ? 'articles' : 'essays',
+      unit: isFa ? 'مقاله و خبر' : isFr ? 'articles' : 'essays & news',
       href: `/${locale}/articles`,
       icon: FileText,
       accent: 'var(--color-psychoanalysis)',
@@ -406,18 +409,18 @@ export default async function HomePage({
                     <Palette size={15} />
                     <span>
                       {isFa
-                        ? 'ستون دوم · نقاشی‌خط و شعر'
+                        ? 'ستون دوم · هنر و خط‌نقاشی'
                         : isFr
-                          ? 'Pilier II · Calligraphie & Poésie'
-                          : 'Pillar II · Art & Poetry'}
+                          ? 'Pilier II · Art & Calligraphie-Peinture'
+                          : 'Pillar II · Art & Calligraphy-Painting'}
                     </span>
                   </div>
                   <h3 className="font-display text-xl font-black text-[var(--foreground)] group-hover:text-[var(--primary)] transition-colors">
                     {isFa
-                      ? 'هنر، خوشنویسی مدرن و شعر'
+                      ? 'هنر و خط‌نقاشی مدرن'
                       : isFr
-                        ? 'Art, Calligraphie Moderne & Poésie'
-                        : 'Modern Art, Calligraphy & Poetry'}
+                        ? 'Art & Calligraphie-Peinture Moderne'
+                        : 'Modern Art & Calligraphy-Painting'}
                   </h3>
                   <p className="text-xs sm:text-sm text-[var(--foreground-muted)] leading-relaxed">
                     {isFa
@@ -511,6 +514,69 @@ export default async function HomePage({
               </div>
             </Link>
           </div>
+
+          {/* Dedicated Separated Literary Portals: Poems vs. Hafezology */}
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-6 pt-2">
+            <Link
+              href={`/${locale}/poetry`}
+              className="group rounded-2xl bg-[var(--surface-card)] border border-[var(--border-subtle)] hover:border-rose-500/50 p-6 sm:p-7 flex flex-col justify-between gap-4 shadow-[var(--shadow-sm)] archival-lift"
+            >
+              <div className="space-y-2.5">
+                <div className="inline-flex items-center gap-2 text-xs font-semibold text-rose-700 dark:text-rose-400">
+                  <Feather size={16} />
+                  <span>{isFa ? 'بخش مستقل اشعار · ۳۰۰ شعر' : isFr ? 'Recueil Indépendant · 300 Poèmes' : 'Independent Poems Archive · 300 Poems'}</span>
+                </div>
+                <h3 className="font-display text-xl font-black text-[var(--foreground)] group-hover:text-[var(--primary)] transition-colors">
+                  {isFa
+                    ? 'دفتر اشعار و سروده‌های دکتر حسن مکارمی'
+                    : isFr
+                      ? 'Poèmes & Recueils (Persan & Français)'
+                      : 'Complete Poems & Verse Archive'}
+                </h3>
+                <p className="text-xs sm:text-sm text-[var(--foreground-muted)] leading-relaxed">
+                  {isFa
+                    ? 'آرشیو ۳۰۰ شعر فارسی و فرانسوی با ساختار اصیل بندها، تاریخ سرودن و امضای شاعر در همراهی با خط‌نقاشی‌ها.'
+                    : isFr
+                      ? '300 poèmes originaux en persan et en français présentés avec leurs strophes authentiques et calligraphies.'
+                      : '300 original Persian and French poems rendered in their authentic stanza cadence paired with calligraphic art.'}
+                </p>
+              </div>
+              <div className="pt-3 border-t border-[var(--border-subtle)] flex items-center justify-between text-xs font-bold text-rose-700 dark:text-rose-400">
+                <span>{isFa ? 'گشودن دفتر ۳۰۰ شعر' : isFr ? 'Lire les 300 poèmes' : 'Open 300 Poems Archive'}</span>
+                <DirArrow size={14} />
+              </div>
+            </Link>
+
+            <Link
+              href={`/${locale}/hafez`}
+              className="group rounded-2xl bg-[var(--surface-card)] border border-[var(--border-subtle)] hover:border-amber-500/50 p-6 sm:p-7 flex flex-col justify-between gap-4 shadow-[var(--shadow-sm)] archival-lift"
+            >
+              <div className="space-y-2.5">
+                <div className="inline-flex items-center gap-2 text-xs font-semibold text-amber-700 dark:text-amber-400">
+                  <BookMarked size={16} />
+                  <span>{isFa ? 'بخش مستقل حافظ‌پژوهی' : isFr ? 'Pôle Indépendant Hafez' : 'Independent Hafezology Hub'}</span>
+                </div>
+                <h3 className="font-display text-xl font-black text-[var(--foreground)] group-hover:text-[var(--primary)] transition-colors">
+                  {isFa
+                    ? 'حافظ‌پژوهی و «دیگرشنیدن حافظ»'
+                    : isFr
+                      ? 'Études Haféziennes : Hafez par Hafez'
+                      : 'Hafezology & Listening Differently to Hafez'}
+                </h3>
+                <p className="text-xs sm:text-sm text-[var(--foreground-muted)] leading-relaxed">
+                  {isFa
+                    ? 'سه‌گانه کتاب‌های حافظ‌پژوهی به فارسی و فرانسه (L’Harmattan)، مجموعه ویدیویی «صدای سخن عشق» و کنفرانس‌های پاریس.'
+                    : isFr
+                      ? 'Trilogie d’ouvrages sur Hafez (L’Harmattan), série vidéo « La Voix de l’Amour » et conférences de Paris.'
+                      : 'Trilogy of Hafez monographs in Persian and French (L’Harmattan), “The Voice of Love” video seminars, and Paris conferences.'}
+                </p>
+              </div>
+              <div className="pt-3 border-t border-[var(--border-subtle)] flex items-center justify-between text-xs font-bold text-amber-700 dark:text-amber-400">
+                <span>{isFa ? 'ورود به قطب حافظ‌پژوهی' : isFr ? 'Explorer le Pôle Hafez' : 'Enter Hafezology Hub'}</span>
+                <DirArrow size={14} />
+              </div>
+            </Link>
+          </div>
         </section>
       </EditorialReveal>
 
@@ -562,19 +628,28 @@ export default async function HomePage({
                 </p>
               )}
 
-              <Link
-                href={`/${locale}/about`}
-                className="inline-flex items-center gap-1.5 text-xs sm:text-sm font-bold text-[var(--primary)] hover:underline pt-1"
-              >
-                <span>
-                  {isFa
-                    ? 'مطالعه کامل شرح حال، ۳۴+ مصاحبه و مستند زندگی'
-                    : isFr
-                      ? 'Lire la biographie complète et les entretiens'
-                      : 'Read full biography & interviews'}
-                </span>
-                <DirArrow size={14} />
-              </Link>
+              <div className="flex flex-wrap items-center gap-4 pt-1">
+                <Link
+                  href={`/${locale}/about`}
+                  className="inline-flex items-center gap-1.5 text-xs sm:text-sm font-bold text-[var(--primary)] hover:underline"
+                >
+                  <span>
+                    {isFa
+                      ? 'مطالعه کامل شرح حال، ۳۴+ مصاحبه و مستند زندگی'
+                      : isFr
+                        ? 'Lire la biographie complète et les entretiens'
+                        : 'Read full biography & interviews'}
+                  </span>
+                  <DirArrow size={14} />
+                </Link>
+                <Link
+                  href={`/${locale}/contact`}
+                  className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl bg-[var(--surface-card)] border border-[var(--border-medium)] hover:border-[var(--primary)] text-xs font-bold text-[var(--foreground)] transition-colors"
+                >
+                  <Mail size={13} className="text-emerald-600" />
+                  <span>{isFa ? 'تماس مستقیم با استاد (پاریس)' : isFr ? 'Contact direct (Paris)' : 'Direct Contact (Paris)'}</span>
+                </Link>
+              </div>
             </div>
 
             {/* Companion Portrait: Iconic Parisian Glass Reflection ("Hassan Reflet") */}

@@ -21,6 +21,8 @@ import {
   loadVaultVideos,
   loadChannelOverlayVideos,
   loadYoutubePlaylistSeriesMap,
+  loadPoemsStanzasOverlay,
+  loadVideoLanguagesOverlay,
   loadVaultArtworks,
   loadVaultExhibitions,
   loadVaultPages,
@@ -50,6 +52,7 @@ import {
   RESTORED_BOOK_COVER_OVERLAYS,
 } from './books/restored-books-data';
 import { applyCuratorialBookOverlay } from './books/curatorial-book-overlays';
+import { alignTranslatedVersesToStanzas } from './poetry/stanzas';
 import { getSyncTrainingSnapshot } from './rag/training-store';
 import {
   getDynamicTranslationOverridesSync,
@@ -635,13 +638,24 @@ function buildExhibitionsCollection(): Exhibition[] {
 
 function buildArtworksCollection(): Artwork[] {
   const packArtworks = loadPackTranslations('artworks');
+  const enrichments = loadWorkEnrichmentsMap();
   const customArtworks = loadCustomStudioWorks()
     .filter((d) => d.workType === 'artwork' && (d.status === 'published' || d.status === 'queued_manual_translation'))
     .map(buildCustomArtworkFromDraft);
+
+  const attachVoiceMessages = (art: Artwork): Artwork => {
+    const enrich = enrichments[`artworks:${art.slug}`];
+    if (!enrich?.artworkVoiceMessages?.length) return art;
+    return {
+      ...art,
+      voice_messages: enrich.artworkVoiceMessages,
+    };
+  };
+
   return [
-    ...customArtworks,
+    ...customArtworks.map(attachVoiceMessages),
     ...loadVaultArtworks().map((art) =>
-      mergePackTranslationsForItem(art, 'artworks', 'artworks_id', packArtworks)
+      attachVoiceMessages(mergePackTranslationsForItem(art, 'artworks', 'artworks_id', packArtworks))
     ),
   ];
 }
@@ -661,12 +675,42 @@ function buildArchivePagesCollection(): ArchivePage[] {
 
 function buildPoemsCollection(): Poem[] {
   const packPoems = loadPackTranslations('poems');
+  const stanzasOverlay = loadPoemsStanzasOverlay();
   const customPoems = loadCustomStudioWorks()
     .filter((d) => d.workType === 'poem' && (d.status === 'published' || d.status === 'queued_manual_translation'))
     .map(buildCustomPoemFromDraft);
-  const vaultPoems = loadVaultPoems().map((p) =>
-    mergePackTranslationsForItem(p, 'poems', 'poems_id', packPoems)
-  );
+  const vaultPoems = loadVaultPoems().map((p) => {
+    const merged = mergePackTranslationsForItem(p, 'poems', 'poems_id', packPoems);
+    const ov = stanzasOverlay[p.slug];
+    if (!ov) return merged;
+
+    const enrichedTranslations = (merged.translations || []).map((tr, idx) => {
+      if (idx === 0) {
+        return {
+          ...tr,
+          stanzas: ov.stanzas,
+          signature: ov.signature || tr.signature || p.signature || null,
+          epigraph: ov.epigraph || null,
+          summary: ov.summary || null,
+          published_date_display: ov.publishedDate || null,
+        };
+      }
+      const aligned = alignTranslatedVersesToStanzas(tr.verses, ov.stanzas, ov.signature);
+      return {
+        ...tr,
+        stanzas: aligned.stanzas.length > 0 ? aligned.stanzas : tr.stanzas,
+        signature: tr.signature || aligned.extractedSignature || ov.signature || null,
+        published_date_display: ov.publishedDate || null,
+      };
+    });
+
+    return {
+      ...merged,
+      signature: ov.signature || merged.signature || null,
+      published_date_display: ov.publishedDate || null,
+      translations: enrichedTranslations,
+    };
+  });
   // Ensure caress-me is featured first for PoetryArtworkSync showcase
   const caress = vaultPoems.filter((p) => p.slug === 'caress-me');
   const rest = vaultPoems.filter((p) => p.slug !== 'caress-me');
@@ -684,6 +728,7 @@ function buildVideosCollection(): VideoSpeech[] {
   const transcriptsPack = loadVideoTranscriptsPack();
   const healthManifest = loadVideoHealthManifest();
   const playlistSeriesMap = loadYoutubePlaylistSeriesMap();
+  const videoLangOverlay = loadVideoLanguagesOverlay();
 
   const customVideos = loadCustomStudioWorks()
     .filter((d) => d.workType === 'video' && (d.status === 'published' || d.status === 'queued_manual_translation'))
@@ -799,9 +844,21 @@ function buildVideosCollection(): VideoSpeech[] {
         ? playlistSeriesMap[ytId]
         : withPack.series_slug;
 
+    const resolvedSpokenLang =
+      withPack.spoken_language ||
+      (ytId ? videoLangOverlay.byYoutubeId?.[ytId] : undefined) ||
+      videoLangOverlay.bySlug?.[withPack.slug] ||
+      (transcriptEntry?.sourceLang as VideoSpeech['spoken_language'] | undefined) ||
+      ((mergedTranslations[0]?.languages_code || 'fa').slice(0, 2).toLowerCase() === 'fr'
+        ? 'fr'
+        : (mergedTranslations[0]?.languages_code || 'fa').slice(0, 2).toLowerCase() === 'en'
+          ? 'en'
+          : 'fa');
+
     return {
       ...withPack,
       series_slug: resolvedSeriesSlug,
+      spoken_language: resolvedSpokenLang,
       duration_seconds:
         withPack.duration_seconds || transcriptEntry?.durationSec || healthEntry?.durationSec || null,
       transcript_segments: transcriptEntry?.segments?.length ? transcriptEntry.segments : undefined,

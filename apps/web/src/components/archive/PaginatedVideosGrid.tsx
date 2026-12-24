@@ -3,12 +3,29 @@
 import React, { Suspense, useEffect, useMemo, useState } from 'react';
 import Link from 'next/link';
 import { useSearchParams } from 'next/navigation';
-import { Search, Calendar, Video, FileText, ChevronLeft, ChevronRight, Film } from 'lucide-react';
-import type { ContentPillar, VideoSpeech, Locale } from '@makaremi/shared';
+import {
+  Search,
+  Calendar,
+  Video,
+  FileText,
+  ChevronLeft,
+  ChevronRight,
+  Film,
+  Languages,
+  Layers,
+  Globe,
+} from 'lucide-react';
+import type { ContentPillar, VideoSpeech, VideoSpokenLanguage, Locale } from '@makaremi/shared';
 import { getLanguageDir, localizeTaxonomyTag, resolveWorkTranslation } from '@/lib/work-language';
 import { cleanSummaryWithoutRawUrls } from '@/lib/link-labeler';
 import { resolveVideoCoverUrl } from '@/lib/media-url';
 import { WorkLanguageBar } from '@/components/i18n/WorkLanguageBar';
+import {
+  SPOKEN_LANGUAGE_ORDER,
+  getSpokenLanguageBadgeClasses,
+  getSpokenLanguageLabel,
+  resolveVideoSpokenLanguage,
+} from '@/lib/video-language';
 
 interface PaginatedVideosGridProps {
   videos: VideoSpeech[];
@@ -22,52 +39,52 @@ const SERIES_FILTERS: Array<{
   label: Record<Locale, string>;
   matchSlugs?: string[];
 }> = [
-    {
-      key: 'all',
-      label: { fa: 'همه ویدیوها', fr: 'Toutes les vidéos', en: 'All Videos' },
-    },
-    {
-      key: 'dar-ravanpajoohi-ba-makaremi',
-      label: { fa: 'در روان‌پژوهی', fr: 'Recherche Psychanalytique', en: 'In Psycho-Research' },
-    },
-    {
-      key: 'negah-e-ravankav',
-      label: { fa: 'نگاه روانکاو', fr: 'Le Regard du Psychanalyste', en: 'The Psychoanalyst’s Gaze' },
-    },
-    {
-      key: 'ravankavi-karbordi',
-      label: { fa: 'روانکاوی کاربردی', fr: 'Psychanalyse Appliquée', en: 'Applied Psychoanalysis' },
-    },
-    {
-      key: 'negah-be-jameeh',
-      label: { fa: 'نگاه به جامعه', fr: 'Regard sur la Société', en: 'Gaze on Society' },
-    },
-    {
-      key: 'sedaye-sokhan-eshgh-hafez',
-      label: { fa: 'صدای سخن عشق (حافظ)', fr: 'La Voix de l’Amour (Hafez)', en: 'Voice of Love (Hafez)' },
-    },
-    {
-      key: 'khat-naghashi',
-      label: { fa: 'خط‌نقاشی', fr: 'Calligraphie-Peinture', en: 'Calligraphy-Painting' },
-    },
-    {
-      key: 'az-namadpardazi-ta-nastaaliq',
-      label: { fa: 'هنر، نستعلیق و یونسکو ۲۰۰۹', fr: 'Art, Nasta’liq & UNESCO 2009', en: 'Art, Nasta’liq & UNESCO' },
-      matchSlugs: ['az-namadpardazi-ta-nastaaliq', 'unesco-2009'],
-    },
-    {
-      key: 'morouri-bar-60-sal-zendegi',
-      label: { fa: 'مستند ۶۰ سال زندگی', fr: 'Documentaire 60 ans', en: '60 Years Documentary' },
-    },
-    {
-      key: 'video-poems',
-      label: { fa: 'شعر و تصویر', fr: 'Poésie & Vidéo', en: 'Video-Poems' },
-    },
-    {
-      key: 'human-rights-speeches',
-      label: { fa: 'حقوق بشر و دادخواهی', fr: 'Droits Humains & Justice', en: 'Human Rights Speeches' },
-    },
-  ];
+  {
+    key: 'all',
+    label: { fa: 'همه ویدیوها', fr: 'Toutes les vidéos', en: 'All Videos' },
+  },
+  {
+    key: 'dar-ravanpajoohi-ba-makaremi',
+    label: { fa: 'در روان‌پژوهی', fr: 'Recherche Psychanalytique', en: 'In Psycho-Research' },
+  },
+  {
+    key: 'negah-e-ravankav',
+    label: { fa: 'نگاه روانکاو', fr: 'Le Regard du Psychanalyste', en: 'The Psychoanalyst’s Gaze' },
+  },
+  {
+    key: 'ravankavi-karbordi',
+    label: { fa: 'روانکاوی کاربردی', fr: 'Psychanalyse Appliquée', en: 'Applied Psychoanalysis' },
+  },
+  {
+    key: 'negah-be-jameeh',
+    label: { fa: 'نگاه به جامعه', fr: 'Regard sur la Société', en: 'Gaze on Society' },
+  },
+  {
+    key: 'sedaye-sokhan-eshgh-hafez',
+    label: { fa: 'صدای سخن عشق (حافظ)', fr: 'La Voix de l’Amour (Hafez)', en: 'Voice of Love (Hafez)' },
+  },
+  {
+    key: 'khat-naghashi',
+    label: { fa: 'خط‌نقاشی', fr: 'Calligraphie-Peinture', en: 'Calligraphy-Painting' },
+  },
+  {
+    key: 'az-namadpardazi-ta-nastaaliq',
+    label: { fa: 'هنر، نستعلیق و یونسکو ۲۰۰۹', fr: 'Art, Nasta’liq & UNESCO 2009', en: 'Art, Nasta’liq & UNESCO' },
+    matchSlugs: ['az-namadpardazi-ta-nastaaliq', 'unesco-2009'],
+  },
+  {
+    key: 'morouri-bar-60-sal-zendegi',
+    label: { fa: 'مستند ۶۰ سال زندگی', fr: 'Documentaire 60 ans', en: '60 Years Documentary' },
+  },
+  {
+    key: 'video-poems',
+    label: { fa: 'شعر و تصویر', fr: 'Poésie & Vidéo', en: 'Video-Poems' },
+  },
+  {
+    key: 'human-rights-speeches',
+    label: { fa: 'حقوق بشر و دادخواهی', fr: 'Droits Humains & Justice', en: 'Human Rights Speeches' },
+  },
+];
 
 function matchesSeriesFilter(vid: VideoSpeech, seriesKey: string): boolean {
   if (seriesKey === 'all') return true;
@@ -85,6 +102,7 @@ function VideosUrlSync({
     series: string;
     pillar: 'all' | ContentPillar;
     theme: string;
+    lang: 'all' | VideoSpokenLanguage;
     query: string | null;
     hasDeepFilter: boolean;
   }) => void;
@@ -94,6 +112,7 @@ function VideosUrlSync({
     const sParam = searchParams.get('series');
     const pParam = searchParams.get('pillar');
     const tParam = searchParams.get('theme');
+    const lParam = searchParams.get('lang');
     const qParam = searchParams.get('q');
 
     let hasDeepFilter = false;
@@ -117,11 +136,17 @@ function VideosUrlSync({
       hasDeepFilter = true;
     }
 
+    let lang: 'all' | VideoSpokenLanguage = 'all';
+    if (lParam === 'fa' || lParam === 'fr' || lParam === 'en' || lParam === 'bilingual') {
+      lang = lParam;
+      hasDeepFilter = true;
+    }
+
     const theme = tParam || 'all';
     if (tParam) hasDeepFilter = true;
     if (qParam) hasDeepFilter = true;
 
-    onSync({ series, pillar, theme, query: qParam, hasDeepFilter });
+    onSync({ series, pillar, theme, lang, query: qParam, hasDeepFilter });
   }, [searchParams, onSync]);
   return null;
 }
@@ -135,6 +160,8 @@ export function PaginatedVideosGrid({ videos, locale }: PaginatedVideosGridProps
   const [selectedSeries, setSelectedSeries] = useState<string>('all');
   const [selectedPillar, setSelectedPillar] = useState<'all' | ContentPillar>('all');
   const [selectedTheme, setSelectedTheme] = useState<string>('all');
+  const [selectedLang, setSelectedLang] = useState<'all' | VideoSpokenLanguage>('all');
+  const [groupByLanguage, setGroupByLanguage] = useState<boolean>(true);
   const [onlyTranscript, setOnlyTranscript] = useState<boolean>(false);
   const [page, setPage] = useState(1);
   const [showOriginalIds, setShowOriginalIds] = useState<Record<string, boolean>>({});
@@ -148,12 +175,14 @@ export function PaginatedVideosGrid({ videos, locale }: PaginatedVideosGridProps
       series: string;
       pillar: 'all' | ContentPillar;
       theme: string;
+      lang: 'all' | VideoSpokenLanguage;
       query: string | null;
       hasDeepFilter: boolean;
     }) => {
       setSelectedSeries(p.series);
       setSelectedPillar(p.pillar);
       setSelectedTheme(p.theme);
+      setSelectedLang(p.lang);
       if (p.query) setQuery(p.query);
       setPage(1);
       if (p.hasDeepFilter) {
@@ -189,7 +218,13 @@ export function PaginatedVideosGrid({ videos, locale }: PaginatedVideosGridProps
   }, [videos]);
 
   const syncFiltersToUrl = React.useCallback(
-    (next: { series?: string; pillar?: 'all' | ContentPillar; theme?: string; q?: string }) => {
+    (next: {
+      series?: string;
+      pillar?: 'all' | ContentPillar;
+      theme?: string;
+      lang?: 'all' | VideoSpokenLanguage;
+      q?: string;
+    }) => {
       try {
         const url = new URL(window.location.href);
         if (next.series !== undefined) {
@@ -203,6 +238,10 @@ export function PaginatedVideosGrid({ videos, locale }: PaginatedVideosGridProps
         if (next.theme !== undefined) {
           if (next.theme === 'all') url.searchParams.delete('theme');
           else url.searchParams.set('theme', next.theme);
+        }
+        if (next.lang !== undefined) {
+          if (next.lang === 'all') url.searchParams.delete('lang');
+          else url.searchParams.set('lang', next.lang);
         }
         if (next.q !== undefined) {
           if (!next.q.trim()) url.searchParams.delete('q');
@@ -229,7 +268,8 @@ export function PaginatedVideosGrid({ videos, locale }: PaginatedVideosGridProps
     }
   };
 
-  const filtered = useMemo(() => {
+  // First stage: filter by category (series + pillar + theme + transcript + search) BEFORE language filter
+  const categoryMatched = useMemo(() => {
     const q = query.trim().toLowerCase();
     return videos.filter((vid) => {
       if (!matchesSeriesFilter(vid, selectedSeries)) return false;
@@ -245,26 +285,178 @@ export function PaginatedVideosGrid({ videos, locale }: PaginatedVideosGridProps
       const allTexts = (vid.translations || [])
         .map((t) => `${t.title || ''} ${t.description || ''}`)
         .join(' ');
-      const localizedThemes = (vid.themes || []).map((th) => `${th} ${localizeTaxonomyTag(th, locale)}`).join(' ');
+      const localizedThemes = (vid.themes || [])
+        .map((th) => `${th} ${localizeTaxonomyTag(th, locale)}`)
+        .join(' ');
       const hay = `${allTexts} ${localizedThemes} ${vid.slug}`.toLowerCase();
       return hay.includes(q);
     });
   }, [videos, locale, query, selectedSeries, selectedPillar, selectedTheme, onlyTranscript]);
 
+  // Dynamic spoken-language breakdown INSIDE the currently active category
+  const langBucketsInCategory = useMemo(() => {
+    const buckets: Record<VideoSpokenLanguage, VideoSpeech[]> = {
+      fa: [],
+      fr: [],
+      en: [],
+      bilingual: [],
+    };
+    for (const vid of categoryMatched) {
+      buckets[resolveVideoSpokenLanguage(vid)].push(vid);
+    }
+    return buckets;
+  }, [categoryMatched]);
+
+  const presentLanguagesInCategory = useMemo(
+    () => SPOKEN_LANGUAGE_ORDER.filter((l) => langBucketsInCategory[l].length > 0),
+    [langBucketsInCategory]
+  );
+
+  // Second stage: apply spoken-language filter
+  const filtered = useMemo(() => {
+    if (selectedLang === 'all') return categoryMatched;
+    return langBucketsInCategory[selectedLang];
+  }, [categoryMatched, langBucketsInCategory, selectedLang]);
+
   const totalPages = Math.max(1, Math.ceil(filtered.length / PAGE_SIZE));
   const safePage = Math.min(page, totalPages);
   const pageItems = filtered.slice((safePage - 1) * PAGE_SIZE, safePage * PAGE_SIZE);
+
+  // Group current visible items by spoken language when "All Languages" is active & category spans 2+ languages
+  const shouldRenderLanguageGroups =
+    selectedLang === 'all' &&
+    groupByLanguage &&
+    presentLanguagesInCategory.length >= 2 &&
+    (selectedSeries !== 'all' || selectedPillar !== 'all' || selectedTheme !== 'all' || filtered.length <= 120);
+
+  const renderVideoCard = (vid: VideoSpeech) => {
+    const resolved = resolveWorkTranslation({
+      collection: 'videos',
+      slug: vid.slug,
+      translations: vid.translations,
+      siteLocale: locale,
+    });
+    const isShowingTranslated = resolved.hasTranslation && !showOriginalIds[vid.id];
+    const origTrans = resolved.originalRecord;
+    const displayTitle =
+      isShowingTranslated && resolved.translatedRecord?.title
+        ? resolved.translatedRecord.title
+        : origTrans?.title || vid.slug;
+    const displayDesc = cleanSummaryWithoutRawUrls(
+      isShowingTranslated && resolved.translatedRecord?.summary
+        ? resolved.translatedRecord.summary
+        : origTrans?.description
+    );
+    const activeDir =
+      isShowingTranslated && resolved.hasTranslation
+        ? getLanguageDir(locale)
+        : getLanguageDir(resolved.originalLang);
+    const spokenLang = resolveVideoSpokenLanguage(vid);
+
+    const href =
+      vid.pillar === 'human_rights_dadkhahi'
+        ? `/${locale}/human-rights/speeches/${vid.slug}`
+        : `/${locale}/media/videos/${vid.slug}`;
+
+    return (
+      <article
+        key={vid.id}
+        className="archival-lift min-w-0 rounded-2xl bg-[var(--surface-card)] border border-[var(--border-subtle)] hover:shadow-xl transition-all overflow-hidden flex flex-col justify-between"
+      >
+        <Link href={href} className="block aspect-video w-full overflow-hidden bg-neutral-900 relative">
+          <img
+            src={resolveVideoCoverUrl(vid, displayTitle)}
+            alt={displayTitle}
+            loading="lazy"
+            decoding="async"
+            className="w-full h-full object-cover"
+          />
+          <span
+            className={`absolute top-2 end-2 inline-flex items-center gap-1 px-2 py-0.5 rounded-md border text-[10px] font-bold backdrop-blur-xs ${getSpokenLanguageBadgeClasses(spokenLang)}`}
+          >
+            <Globe size={10} className="shrink-0" />
+            <span>
+              {tx(
+                `گفتار: ${getSpokenLanguageLabel(spokenLang, locale)}`,
+                getSpokenLanguageLabel(spokenLang, locale),
+                getSpokenLanguageLabel(spokenLang, locale)
+              )}
+            </span>
+          </span>
+          {(vid.translations || []).some((t) => Boolean(t.transcript_markdown)) && (
+            <span className="absolute bottom-2 end-2 inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-black/75 text-white text-[10px] font-mono">
+              <FileText size={10} className="shrink-0" />
+              {isFa ? 'متن کامل' : isFr ? 'Texte' : 'Transcript'}
+            </span>
+          )}
+          {(vid.video_health_status === 'private' || vid.video_health_status === 'unavailable') && (
+            <span className="absolute top-2 start-2 px-2 py-0.5 rounded-md bg-amber-700/90 text-white text-[10px] font-bold">
+              {tx('رکورد آرشیوی', 'Archive', 'Archival')}
+            </span>
+          )}
+        </Link>
+
+        <div className="p-5 space-y-3 flex-1 flex flex-col justify-between min-w-0">
+          <div className="space-y-2 min-w-0">
+            <WorkLanguageBar
+              originalLang={resolved.originalLang}
+              siteLocale={locale}
+              isTranslated={isShowingTranslated}
+              hasTranslation={resolved.hasTranslation}
+              onToggle={() => toggleVideoTranslation(vid.id)}
+              compact
+            />
+
+            <div className="flex items-center justify-between text-[11px] text-[var(--foreground-muted)] font-mono tabular-nums">
+              <span className="flex items-center gap-1 shrink-0">
+                <Calendar size={12} className="shrink-0" />
+                {vid.event_date}
+              </span>
+              <span className="inline-flex items-center gap-1 shrink-0">
+                <Video size={12} className="shrink-0" />
+                {vid.youtube_video_id ? 'YouTube' : vid.vimeo_url ? 'Vimeo' : 'Archive'}
+              </span>
+            </div>
+
+            <div dir={activeDir} className="space-y-1.5">
+              <h3 className="text-base font-bold text-[var(--foreground)] break-words">
+                <Link href={href} className="hover:text-[var(--primary)] transition-colors">
+                  {displayTitle}
+                </Link>
+              </h3>
+
+              {displayDesc && displayDesc !== displayTitle && (
+                <p className="text-xs text-[var(--foreground-muted)] line-clamp-2 leading-relaxed break-words">
+                  {displayDesc}
+                </p>
+              )}
+            </div>
+          </div>
+
+          <div className="border-t border-[var(--border-subtle)] pt-3 flex items-center justify-between gap-2 text-xs">
+            <span className="text-[11px] text-[var(--foreground-muted)] truncate min-w-0">
+              {localizeTaxonomyTag(vid.themes?.[0], locale) || vid.event_location}
+            </span>
+            <Link href={href} className="font-bold text-[var(--primary)] hover:underline shrink-0 whitespace-nowrap">
+              {isFa ? 'مشاهده ←' : isFr ? 'Voir →' : 'Watch →'}
+            </Link>
+          </div>
+        </div>
+      </article>
+    );
+  };
 
   return (
     <div className="space-y-6">
       <Suspense fallback={null}>
         <VideosUrlSync onSync={handleUrlSync} />
       </Suspense>
-      {/* Series Filter Pills (Synced with Mega Menu ?series= & Top Series Cards) */}
+
+      {/* Series Filter Pills */}
       <div className="space-y-2">
         <div className="inline-flex items-center gap-1.5 text-xs font-mono font-bold text-amber-700 dark:text-amber-400">
           <Film size={14} />
-          <span>{tx('فیلتر بر اساس مجموعه ویدیویی:', 'Filtrer par série :', 'Filter by Video Series:')}</span>
+          <span>{tx('۱. دسته‌بندی موضوعی و مجموعه ویدیویی:', '1. Filtrer par série :', '1. Filter by Video Category:')}</span>
         </div>
         <div className="flex flex-wrap items-center gap-1.5">
           {SERIES_FILTERS.map((s) => {
@@ -281,12 +473,97 @@ export function PaginatedVideosGrid({ videos, locale }: PaginatedVideosGridProps
                   setPage(1);
                   syncFiltersToUrl({ series: s.key, pillar: 'all' });
                 }}
-                className={`px-3 py-1.5 rounded-xl text-xs font-bold transition-all cursor-pointer tabular-nums ${isSelected
-                  ? 'bg-[var(--primary)] text-[var(--primary-foreground)] shadow-xs'
-                  : 'bg-[var(--surface-sunken)] text-[var(--foreground-muted)] border border-[var(--border-subtle)] hover:text-[var(--foreground)]'
-                  }`}
+                className={`px-3 py-1.5 rounded-xl text-xs font-bold transition-all cursor-pointer tabular-nums ${
+                  isSelected
+                    ? 'bg-[var(--primary)] text-[var(--primary-foreground)] shadow-xs'
+                    : 'bg-[var(--surface-sunken)] text-[var(--foreground-muted)] border border-[var(--border-subtle)] hover:text-[var(--foreground)]'
+                }`}
               >
                 {s.label[locale]} ({count})
+              </button>
+            );
+          })}
+        </div>
+      </div>
+
+      {/* Spoken-Language Categorization Bar INSIDE Active Category */}
+      <div className="rounded-2xl bg-[var(--surface-card)] border border-[var(--border-subtle)] p-3.5 space-y-2.5">
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <div className="inline-flex items-center gap-1.5 text-xs font-bold text-[var(--foreground)]">
+            <Languages size={15} className="text-[var(--primary)]" />
+            <span>
+              {tx(
+                '۲. تفکیک بر اساس زبان گفتار ویدیو در این دسته‌بندی:',
+                '2. Filtrer par langue parlée dans cette catégorie :',
+                '2. Filter by spoken language inside this category:'
+              )}
+            </span>
+          </div>
+
+          {presentLanguagesInCategory.length >= 2 && selectedLang === 'all' && (
+            <button
+              type="button"
+              aria-pressed={groupByLanguage}
+              onClick={() => setGroupByLanguage((g) => !g)}
+              className={`inline-flex items-center gap-1.5 px-3 py-1 rounded-xl text-[11px] font-bold border transition-colors cursor-pointer ${
+                groupByLanguage
+                  ? 'bg-amber-500/15 border-amber-500/40 text-amber-800 dark:text-amber-300'
+                  : 'bg-[var(--surface-sunken)] border-[var(--border-subtle)] text-[var(--foreground-muted)]'
+              }`}
+            >
+              <Layers size={13} />
+              <span>
+                {tx(
+                  'تفکیک خودکار بخش‌ها بر اساس زبان',
+                  'Séparer les sections par langue',
+                  'Group sections by language'
+                )}
+              </span>
+            </button>
+          )}
+        </div>
+
+        <div className="flex flex-wrap items-center gap-1.5">
+          <button
+            type="button"
+            aria-pressed={selectedLang === 'all'}
+            onClick={() => {
+              setSelectedLang('all');
+              setPage(1);
+              syncFiltersToUrl({ lang: 'all' });
+            }}
+            className={`px-3 py-1.5 rounded-xl text-xs font-bold transition-all cursor-pointer tabular-nums ${
+              selectedLang === 'all'
+                ? 'bg-[var(--primary)] text-[var(--primary-foreground)] shadow-xs'
+                : 'bg-[var(--surface-sunken)] text-[var(--foreground-muted)] border border-[var(--border-subtle)] hover:text-[var(--foreground)]'
+            }`}
+          >
+            {tx('همه زبان‌ها', 'Toutes les langues', 'All Languages')} ({categoryMatched.length})
+          </button>
+
+          {SPOKEN_LANGUAGE_ORDER.map((lang) => {
+            const count = langBucketsInCategory[lang].length;
+            const isSelected = selectedLang === lang;
+            return (
+              <button
+                key={lang}
+                type="button"
+                aria-pressed={isSelected}
+                disabled={count === 0 && !isSelected}
+                onClick={() => {
+                  setSelectedLang(lang);
+                  setPage(1);
+                  syncFiltersToUrl({ lang });
+                }}
+                className={`px-3 py-1.5 rounded-xl text-xs font-bold transition-all tabular-nums ${
+                  isSelected
+                    ? 'bg-[var(--primary)] text-[var(--primary-foreground)] shadow-xs cursor-pointer'
+                    : count === 0
+                      ? 'bg-[var(--surface-sunken)] text-[var(--foreground-muted)]/45 border border-[var(--border-subtle)] cursor-not-allowed'
+                      : 'bg-[var(--surface-sunken)] text-[var(--foreground)] border border-[var(--border-subtle)] hover:border-[var(--primary)] cursor-pointer'
+                }`}
+              >
+                {getSpokenLanguageLabel(lang, locale)} ({count})
               </button>
             );
           })}
@@ -348,10 +625,11 @@ export function PaginatedVideosGrid({ videos, locale }: PaginatedVideosGridProps
               setOnlyTranscript((v) => !v);
               setPage(1);
             }}
-            className={`px-3.5 py-2 rounded-xl text-xs font-bold border transition-colors cursor-pointer shrink-0 ${onlyTranscript
-              ? 'bg-[var(--primary)] text-[var(--primary-foreground)] border-transparent'
-              : 'bg-[var(--surface-card)] text-[var(--foreground)] border-[var(--border-subtle)]'
-              }`}
+            className={`px-3.5 py-2 rounded-xl text-xs font-bold border transition-colors cursor-pointer shrink-0 ${
+              onlyTranscript
+                ? 'bg-[var(--primary)] text-[var(--primary-foreground)] border-transparent'
+                : 'bg-[var(--surface-card)] text-[var(--foreground)] border-[var(--border-subtle)]'
+            }`}
           >
             {tx('دارای متن پیاده‌شده', 'Avec transcription', 'With Transcript')}
           </button>
@@ -365,10 +643,11 @@ export function PaginatedVideosGrid({ videos, locale }: PaginatedVideosGridProps
                 setSelectedTheme('all');
                 setPage(1);
               }}
-              className={`px-2.5 py-1 rounded-full text-[11px] font-bold transition-colors cursor-pointer ${selectedTheme === 'all'
-                ? 'bg-[var(--primary)] text-[var(--primary-foreground)]'
-                : 'bg-[var(--surface-card)] text-[var(--foreground-muted)] border border-[var(--border-subtle)]'
-                }`}
+              className={`px-2.5 py-1 rounded-full text-[11px] font-bold transition-colors cursor-pointer ${
+                selectedTheme === 'all'
+                  ? 'bg-[var(--primary)] text-[var(--primary-foreground)]'
+                  : 'bg-[var(--surface-card)] text-[var(--foreground-muted)] border border-[var(--border-subtle)]'
+              }`}
             >
               {tx(`همه موضوعات (${videos.length})`, `Tous (${videos.length})`, `All Topics (${videos.length})`)}
             </button>
@@ -380,10 +659,11 @@ export function PaginatedVideosGrid({ videos, locale }: PaginatedVideosGridProps
                   setSelectedTheme(theme);
                   setPage(1);
                 }}
-                className={`px-2.5 py-1 rounded-full text-[11px] font-medium transition-colors cursor-pointer ${selectedTheme === theme
-                  ? 'bg-[var(--primary)] text-[var(--primary-foreground)]'
-                  : 'bg-[var(--surface-card)] text-[var(--foreground-muted)] border border-[var(--border-subtle)] hover:text-[var(--foreground)]'
-                  }`}
+                className={`px-2.5 py-1 rounded-full text-[11px] font-medium transition-colors cursor-pointer ${
+                  selectedTheme === theme
+                    ? 'bg-[var(--primary)] text-[var(--primary-foreground)]'
+                    : 'bg-[var(--surface-card)] text-[var(--foreground-muted)] border border-[var(--border-subtle)] hover:text-[var(--foreground)]'
+                }`}
               >
                 {localizeTaxonomyTag(theme, locale)}
               </button>
@@ -394,28 +674,36 @@ export function PaginatedVideosGrid({ videos, locale }: PaginatedVideosGridProps
 
       <div className="flex items-center justify-between text-xs text-[var(--foreground-muted)] font-mono tabular-nums">
         <span>
-          {tx(
-            `نمایش ${pageItems.length} از ${filtered.length} ویدیو`,
-            `${pageItems.length} sur ${filtered.length} vidéos`,
-            `Showing ${pageItems.length} of ${filtered.length} videos`
-          )}
+          {shouldRenderLanguageGroups
+            ? tx(
+                `${filtered.length} ویدیو در ${presentLanguagesInCategory.length} گروه زبانی`,
+                `${filtered.length} vidéos en ${presentLanguagesInCategory.length} groupes linguistiques`,
+                `${filtered.length} videos across ${presentLanguagesInCategory.length} language groups`
+              )
+            : tx(
+                `نمایش ${pageItems.length} از ${filtered.length} ویدیو`,
+                `${pageItems.length} sur ${filtered.length} vidéos`,
+                `Showing ${pageItems.length} of ${filtered.length} videos`
+              )}
         </span>
-        <span>
-          {safePage} / {totalPages}
-        </span>
+        {!shouldRenderLanguageGroups && (
+          <span>
+            {safePage} / {totalPages}
+          </span>
+        )}
       </div>
 
       {/* Empty State */}
-      {pageItems.length === 0 ? (
+      {filtered.length === 0 ? (
         <div
           role="status"
           className="p-10 rounded-2xl bg-[var(--surface-sunken)] border border-[var(--border-subtle)] text-center space-y-3"
         >
           <p className="text-sm font-bold text-[var(--foreground)]">
             {tx(
-              'ویدیویی مطابق فیلتر یا جستجوی شما یافت نشد.',
-              'Aucune vidéo ne correspond à vos critères.',
-              'No videos matched your search or filter criteria.'
+              'ویدیویی مطابق دسته‌بندی و زبان انتخاب‌شده یافت نشد.',
+              'Aucune vidéo ne correspond à cette catégorie et cette langue.',
+              'No videos matched the selected category and spoken language.'
             )}
           </p>
           <button
@@ -425,122 +713,66 @@ export function PaginatedVideosGrid({ videos, locale }: PaginatedVideosGridProps
               setSelectedSeries('all');
               setSelectedPillar('all');
               setSelectedTheme('all');
+              setSelectedLang('all');
               setOnlyTranscript(false);
               setPage(1);
+              syncFiltersToUrl({ series: 'all', pillar: 'all', theme: 'all', lang: 'all', q: '' });
             }}
             className="px-4 py-2 rounded-xl text-xs font-bold bg-[var(--primary)] text-[var(--primary-foreground)] cursor-pointer"
           >
-            {tx('پاک کردن فیلترها', 'Réinitialiser', 'Reset filters')}
+            {tx('پاک کردن همه فیلترها', 'Réinitialiser', 'Reset all filters')}
           </button>
         </div>
-      ) : (
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-          {pageItems.map((vid) => {
-            const resolved = resolveWorkTranslation({
-              collection: 'videos',
-              slug: vid.slug,
-              translations: vid.translations,
-              siteLocale: locale,
-            });
-            const isShowingTranslated = resolved.hasTranslation && !showOriginalIds[vid.id];
-            const origTrans = resolved.originalRecord;
-            const displayTitle =
-              isShowingTranslated && resolved.translatedRecord?.title
-                ? resolved.translatedRecord.title
-                : origTrans?.title || vid.slug;
-            const displayDesc = cleanSummaryWithoutRawUrls(
-              isShowingTranslated && resolved.translatedRecord?.summary
-                ? resolved.translatedRecord.summary
-                : origTrans?.description
-            );
-            const activeDir = isShowingTranslated && resolved.hasTranslation
-              ? getLanguageDir(locale)
-              : getLanguageDir(resolved.originalLang);
-
-            const href =
-              vid.pillar === 'human_rights_dadkhahi'
-                ? `/${locale}/human-rights/speeches/${vid.slug}`
-                : `/${locale}/media/videos/${vid.slug}`;
-
+      ) : shouldRenderLanguageGroups ? (
+        /* Category-Internal Spoken-Language Grouped View */
+        <div className="space-y-10">
+          {presentLanguagesInCategory.map((lang) => {
+            const list = langBucketsInCategory[lang];
             return (
-              <article
-                key={vid.id}
-                className="archival-lift min-w-0 rounded-2xl bg-[var(--surface-card)] border border-[var(--border-subtle)] hover:shadow-xl transition-all overflow-hidden flex flex-col justify-between"
-              >
-                <Link href={href} className="block aspect-video w-full overflow-hidden bg-neutral-900 relative">
-                  <img
-                    src={resolveVideoCoverUrl(vid, displayTitle)}
-                    alt={displayTitle}
-                    loading="lazy"
-                    decoding="async"
-                    className="w-full h-full object-cover"
-                  />
-                  {(vid.translations || []).some((t) => Boolean(t.transcript_markdown)) && (
-                    <span className="absolute bottom-2 end-2 inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-black/75 text-white text-[10px] font-mono">
-                      <FileText size={10} className="shrink-0" />
-                      {isFa ? 'متن کامل' : isFr ? 'Texte' : 'Transcript'}
+              <section key={lang} className="space-y-4">
+                <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[var(--border-subtle)] pb-2.5">
+                  <div className="flex items-center gap-2.5">
+                    <span
+                      className={`inline-flex items-center gap-1.5 px-3 py-1 rounded-xl border text-xs font-extrabold ${getSpokenLanguageBadgeClasses(lang)}`}
+                    >
+                      <Globe size={13} />
+                      <span>{getSpokenLanguageLabel(lang, locale)}</span>
                     </span>
-                  )}
-                  {(vid.video_health_status === 'private' || vid.video_health_status === 'unavailable') && (
-                    <span className="absolute top-2 start-2 px-2 py-0.5 rounded-md bg-amber-700/90 text-white text-[10px] font-bold">
-                      {tx('رکورد آرشیوی', 'Archive', 'Archival')}
-                    </span>
-                  )}
-                </Link>
-
-                <div className="p-5 space-y-3 flex-1 flex flex-col justify-between min-w-0">
-                  <div className="space-y-2 min-w-0">
-                    <WorkLanguageBar
-                      originalLang={resolved.originalLang}
-                      siteLocale={locale}
-                      isTranslated={isShowingTranslated}
-                      hasTranslation={resolved.hasTranslation}
-                      onToggle={() => toggleVideoTranslation(vid.id)}
-                      compact
-                    />
-
-                    <div className="flex items-center justify-between text-[11px] text-[var(--foreground-muted)] font-mono tabular-nums">
-                      <span className="flex items-center gap-1 shrink-0">
-                        <Calendar size={12} className="shrink-0" />
-                        {vid.event_date}
-                      </span>
-                      <span className="inline-flex items-center gap-1 shrink-0">
-                        <Video size={12} className="shrink-0" />
-                        {vid.youtube_video_id ? 'YouTube' : vid.vimeo_url ? 'Vimeo' : 'Archive'}
-                      </span>
-                    </div>
-
-                    <div dir={activeDir} className="space-y-1.5">
-                      <h3 className="text-base font-bold text-[var(--foreground)] break-words">
-                        <Link href={href} className="hover:text-[var(--primary)] transition-colors">
-                          {displayTitle}
-                        </Link>
-                      </h3>
-
-                      {displayDesc && displayDesc !== displayTitle && (
-                        <p className="text-xs text-[var(--foreground-muted)] line-clamp-2 leading-relaxed break-words">
-                          {displayDesc}
-                        </p>
+                    <h3 className="text-base font-black text-[var(--foreground)]">
+                      {tx(
+                        `ویدیوهای ${getSpokenLanguageLabel(lang, locale)} این دسته‌بندی (${list.length})`,
+                        `Vidéos en ${getSpokenLanguageLabel(lang, locale).toLowerCase()} (${list.length})`,
+                        `${getSpokenLanguageLabel(lang, locale)} Videos in This Category (${list.length})`
                       )}
-                    </div>
+                    </h3>
                   </div>
-
-                  <div className="border-t border-[var(--border-subtle)] pt-3 flex items-center justify-between gap-2 text-xs">
-                    <span className="text-[11px] text-[var(--foreground-muted)] truncate min-w-0">
-                      {localizeTaxonomyTag(vid.themes?.[0], locale) || vid.event_location}
-                    </span>
-                    <Link href={href} className="font-bold text-[var(--primary)] hover:underline shrink-0 whitespace-nowrap">
-                      {isFa ? 'مشاهده ←' : isFr ? 'Voir →' : 'Watch →'}
-                    </Link>
-                  </div>
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setSelectedLang(lang);
+                      setPage(1);
+                      syncFiltersToUrl({ lang });
+                    }}
+                    className="text-xs font-bold text-[var(--primary)] hover:underline cursor-pointer"
+                  >
+                    {tx('فقط همین زبان ←', 'Filtrer cette langue →', 'Only this language →')}
+                  </button>
                 </div>
-              </article>
+
+                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                  {list.map(renderVideoCard)}
+                </div>
+              </section>
             );
           })}
         </div>
+      ) : (
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+          {pageItems.map(renderVideoCard)}
+        </div>
       )}
 
-      {totalPages > 1 && (
+      {!shouldRenderLanguageGroups && totalPages > 1 && (
         <nav
           aria-label={tx('صفحه‌بندی ویدیوها', 'Pagination des vidéos', 'Videos Pagination')}
           className="flex items-center justify-center gap-2 pt-4"

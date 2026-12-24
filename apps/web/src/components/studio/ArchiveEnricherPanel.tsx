@@ -9,6 +9,7 @@ import {
   FolderPlus,
   Link2,
   Loader2,
+  Mic,
   Plus,
   Search,
   Subtitles,
@@ -44,9 +45,13 @@ const LINK_PLATFORMS: ListboxOption<string>[] = [
 
 interface ArchiveEnricherPanelProps {
   onEnrichedSuccess: () => void;
+  onOpenArtworkVoiceStudio?: (artworkSlug: string) => void;
 }
 
-export function ArchiveEnricherPanel({ onEnrichedSuccess }: ArchiveEnricherPanelProps) {
+export function ArchiveEnricherPanel({
+  onEnrichedSuccess,
+  onOpenArtworkVoiceStudio,
+}: ArchiveEnricherPanelProps) {
   const [collectionFilter, setCollectionFilter] = useState('all');
   const [searchQuery, setSearchQuery] = useState('');
   const [works, setWorks] = useState<TranslationWorkSummary[]>([]);
@@ -501,6 +506,27 @@ export function ArchiveEnricherPanel({ onEnrichedSuccess }: ArchiveEnricherPanel
                 onChange={setDocAsset}
                 customLabel="ج) پیوست سند PDF یا مدرک استاندارد جدید به این اثر"
               />
+              {selectedWork.collection === 'artworks' && onOpenArtworkVoiceStudio && (
+                <div className="rounded-xl bg-amber-500/10 border border-amber-500/35 p-3.5 flex flex-wrap items-center justify-between gap-3">
+                  <div className="text-xs space-y-0.5">
+                    <div className="font-extrabold text-amber-900 dark:text-amber-200 flex items-center gap-1.5">
+                      <Mic size={14} />
+                      <span>ثبت پیام صوتی استاد برای این مجموعه یا تابلوهای منفرد آن</span>
+                    </div>
+                    <p className="text-[11px] text-[var(--foreground-muted)]">
+                      ضبط نامحدود با شکل موج زنده و ذخیره خودکار اضطراری در استودیوی اختصاصی خط‌نقاشی
+                    </p>
+                  </div>
+                  <button
+                    type="button"
+                    onClick={() => onOpenArtworkVoiceStudio(selectedWork.slug)}
+                    className="px-3.5 py-2 rounded-xl bg-amber-600 hover:bg-amber-700 text-white text-xs font-extrabold cursor-pointer"
+                  >
+                    باز کردن استودیوی صدای این خط‌نقاشی ←
+                  </button>
+                </div>
+              )}
+
               {selectedWork.collection === 'books' && (
                 <StandardUploadDropzone
                   slot="book_front_cover"

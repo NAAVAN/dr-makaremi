@@ -1,4 +1,4 @@
-import type { ContentPillar, ContentStatus } from './content';
+import type { ArtworkVoiceMessage, ContentPillar, ContentStatus, VideoSpokenLanguage } from './content';
 import type { Locale } from './i18n';
 
 export type StudioWorkType =
@@ -12,6 +12,7 @@ export type StudioWorkType =
 
 export type MediaSlotKey =
   | 'artwork_iiif'
+  | 'artwork_voice_message'
   | 'book_front_cover'
   | 'book_back_cover'
   | 'book_spine'
@@ -130,6 +131,7 @@ export interface StudioWorkDraft {
   isbnOrDimensions: string;
   externalUrl: string;
   youtubeOrVideoUrl?: string;
+  spokenLanguage?: VideoSpokenLanguage;
   dossiers?: string[];
   featured?: boolean;
   scheduledPublishAt?: string | null;
@@ -185,6 +187,7 @@ export interface WorkEnrichmentOverlay {
   links: EnrichmentLinkItem[];
   notes: EnrichmentNoteItem[];
   documents: EnrichmentDocumentItem[];
+  artworkVoiceMessages?: ArtworkVoiceMessage[];
   bookCoverOverrides?: {
     frontCoverDataUrl?: string;
     backCoverDataUrl?: string;

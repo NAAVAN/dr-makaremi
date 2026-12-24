@@ -13,6 +13,7 @@
     "@makaremi/shared": "workspace:*",
     "@neondatabase/serverless": "^1.2.1",
     "@serwist/next": "^9.0.10",
+    "@vercel/blob": "^3.0.1",
     "idb-keyval": "^6.2.1",
     "lucide-react": "^0.468.0",
     "motion": "^14.14.0",

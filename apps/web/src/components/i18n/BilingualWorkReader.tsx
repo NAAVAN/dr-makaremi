@@ -8,6 +8,7 @@ import type { StoredWorkTranslation } from '@/lib/translations-store';
 import { renderSafeMarkdown } from '@/lib/markdown';
 import { cleanSummaryWithoutRawUrls, extractUrlsFromText } from '@/lib/link-labeler';
 import { DestinationLinkButton } from '@/components/common/DestinationLinkButton';
+import { PoemStanzasCanvas } from '@/components/gallery/PoemStanzasCanvas';
 
 export type BilingualViewMode = 'original' | 'translated' | 'side-by-side';
 
@@ -114,18 +115,17 @@ export function BilingualWorkReader({
             )}
           </div>
         )}
-        {tr.verses && tr.verses.length > 0 && (
-          <div className="space-y-4 py-2">
-            {tr.verses.map((v) => (
-              <div
-                key={v.line_index}
-                className="p-3.5 rounded-xl bg-[var(--surface-artifact)] border border-[var(--border-subtle)] space-y-1 font-serif text-base text-[var(--foreground)] leading-loose"
-              >
-                <p>{v.hemistich_a}</p>
-                {v.hemistich_b && <p className="text-[var(--foreground-muted)]">{v.hemistich_b}</p>}
-              </div>
-            ))}
-          </div>
+        {((tr.stanzas && tr.stanzas.length > 0) || (tr.verses && tr.verses.length > 0)) && (
+          <PoemStanzasCanvas
+            stanzas={tr.stanzas}
+            legacyVerses={tr.verses}
+            epigraph={tr.epigraph}
+            signature={tr.signature}
+            publishedDate={tr.published_date_display}
+            commentaryMarkdown={tr.commentary_markdown}
+            contentLocale={siteLocale}
+            uiLocale={siteLocale}
+          />
         )}
         {tr.body_markdown && (
           <div className="font-serif text-base sm:text-lg leading-loose text-[var(--foreground)] space-y-4">

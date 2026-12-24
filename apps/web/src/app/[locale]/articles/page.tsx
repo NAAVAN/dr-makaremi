@@ -118,18 +118,18 @@ export default async function AllArticlesArchivePage({
 
         <h1 className="text-3xl sm:text-4xl font-black text-[var(--foreground)] tracking-tight">
           {isFa
-            ? 'آرشیو جامع مقالات، جستارها و اخبار دکتر حسن مکارمی'
+            ? 'خبر و بلاگ · آرشیو مقالات، جستارها و اخبار دکتر حسن مکارمی'
             : isFr
-              ? 'Archives Complètes des Articles, Essais & Actualités'
-              : 'Complete Archive of Essays, Research Articles & News'}
+              ? 'Actualités & Blog · Archives des Articles et Essais'
+              : 'News & Blog · Complete Archive of Essays & Articles'}
         </h1>
 
         <p className="text-sm text-[var(--foreground-muted)] max-w-3xl leading-relaxed">
           {isFa
-            ? 'دسترسی یکپارچه به تمام مقالات، یادداشت‌ها و اخبار منتشرشده در هر چهار ستون اندیشه (روانکاوی لکانی، مطالعات راهبردی و جامعه، هنر و حافظ، و حقوق بشر و دادخواهی) با فیلتر زنده بر اساس موضوع، دسته‌بندی وردپرس و زبان.'
+            ? 'بخش مستقل خبر و بلاگ با دسترسی یکپارچه به تمام اخبار، یادداشت‌ها و مقالات پژوهشی در حوزه‌های روانکاوی لکانی، مطالعات راهبردی و جامعه، هنر و خط‌نقاشی، و حقوق بشر و دادخواهی.'
             : isFr
-              ? 'Accès unifié à l’ensemble des articles, essais et actualités publiés dans les quatre domaines : psychanalyse, recherche & société, art & poésie, et droits humains.'
-              : 'Unified access to all migrated essays, clinical articles, and news across psychoanalysis, strategy & society, art & poetry, and human rights.'}
+              ? 'Espace indépendant Actualités & Blog rassemblant l’ensemble des actualités, essais et articles publiés : psychanalyse, recherche & société, art, et droits humains.'
+              : 'Dedicated News & Blog hub bringing together all news announcements, clinical essays, and scholarly articles across psychoanalysis, strategy & society, art, and human rights.'}
         </p>
       </header>
 

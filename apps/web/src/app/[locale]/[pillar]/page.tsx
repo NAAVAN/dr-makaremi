@@ -13,7 +13,7 @@ import { isValidLocale, SUPPORTED_LOCALES, type Locale } from '@/lib/i18n';
 import { buildTrilingualMetadata } from '@/lib/seo-helpers';
 import type { ContentPillar } from '@makaremi/shared';
 import { cleanSummaryWithoutRawUrls } from '@/lib/link-labeler';
-import { resolveVideoCoverUrl } from '@/lib/media-url';
+import { LanguageGroupedVideosShelf } from '@/components/archive/LanguageGroupedVideosShelf';
 
 const PILLAR_SLUGS: Record<Locale, string[]> = {
   fa: ['psychoanalysis', 'art', 'strategy', 'human-rights'],
@@ -43,14 +43,14 @@ const PILLAR_META: Record<
     faSlug: '/art',
     frSlug: '/art',
     title: {
-      fa: 'هنر، خوشنویسی مدرن، شعر و حافظ',
-      fr: 'Art, Calligraphie Contemporaine & Poésie',
-      en: 'Modern Art, Persian Calligraphy & Poetry',
+      fa: 'هنر و خط‌نقاشی مدرن (گالری IIIF و نمایشگاه‌ها)',
+      fr: 'Art & Calligraphie-Peinture Contemporaine',
+      en: 'Modern Art & Persian Calligraphy-Painting',
     },
     desc: {
-      fa: 'آرشیو مقالات هنر و زیبایی‌شناسی، ۲۹ مجموعه گالری نقاشی‌خط، ۲۷ نمایشگاه بین‌المللی و دفتر ۳۰۰ شعر دکتر حسن مکارمی.',
-      fr: 'Articles sur l’art, 29 galeries calligraphiques, 27 expositions internationales et 300 poèmes du Dr Hassan Makaremi.',
-      en: 'Art essays, 29 calligraphy galleries, 27 international exhibitions, and 300 poems by Dr. Hassan Makaremi.',
+      fa: 'آرشیو مقالات هنر و زیبایی‌شناسی، ۲۹ مجموعه گالری خط‌نقاشی با زوم IIIF و ۲۷ نمایشگاه بین‌المللی دکتر حسن مکارمی.',
+      fr: 'Articles sur l’art, 29 galeries de calligraphie-peinture IIIF et 27 expositions internationales du Dr Hassan Makaremi.',
+      en: 'Art essays, 29 IIIF calligraphy-painting galleries, and 27 international exhibitions by Dr. Hassan Makaremi.',
     },
   },
   cultural_strategy: {
@@ -142,9 +142,9 @@ export default async function PillarHubPage({
       en: 'Lacanian Psychoanalysis',
     },
     art_calligraphy: {
-      fa: 'هنر، خوشنویسی، شعر و حافظ',
-      fr: 'Art, Calligraphie & Poésie',
-      en: 'Modern Art, Calligraphy & Poetry',
+      fa: 'هنر و خط‌نقاشی مدرن',
+      fr: 'Art & Calligraphie-Peinture',
+      en: 'Modern Art & Calligraphy-Painting',
     },
     cultural_strategy: {
       fa: 'مطالعات راهبردی، پژوهش و جامعه',
@@ -171,10 +171,9 @@ export default async function PillarHubPage({
       ]
       : pillarKey === 'art_calligraphy'
         ? [
-          { href: `/${locale}/gallery`, label: tx('گالری IIIF و ۲۹ مجموعه تابلو', 'Galerie IIIF', 'IIIF Gallery & 29 Series'), icon: Palette },
+          { href: `/${locale}/gallery`, label: tx('گالری IIIF و ۲۹ مجموعه خط‌نقاشی', 'Galerie IIIF', 'IIIF Gallery & 29 Series'), icon: Palette },
           { href: `/${locale}/gallery#exhibitions-hall`, label: tx('۲۷ نمایشگاه بین‌المللی', '27 Expositions', '27 International Exhibitions'), icon: Palette },
-          { href: `/${locale}/hafez`, label: tx('قطب حافظ‌پژوهی', 'Pôle Hafez', 'Hafezology Hub'), icon: Feather },
-          { href: `/${locale}/poetry`, label: tx('دفتر ۳۰۰ شعر و تصویر', '300 Poèmes', '300 Poems & Art'), icon: Feather },
+          { href: `/${locale}/media?series=khat-naghashi#videos-archive`, label: tx('ویدیوهای خط‌نقاشی و یونسکو', 'Vidéos Art & UNESCO', 'Calligraphy & UNESCO Videos'), icon: Video },
           { href: `/${locale}/${pillar}/articles`, label: tx(`${articles.length} مقاله هنر`, `${articles.length} Articles Art`, `${articles.length} Art Articles`), icon: Sparkles },
         ]
         : pillarKey === 'cultural_strategy'
@@ -307,47 +306,13 @@ export default async function PillarHubPage({
             </Link>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
-            {pillarVideos.slice(0, 6).map((vid) => {
-              const vTrans =
-                vid.translations?.find((t) => t.languages_code.startsWith(locale)) ||
-                vid.translations?.[0];
-              const vHref =
-                vid.pillar === 'human_rights_dadkhahi'
-                  ? `/${locale}/human-rights/speeches/${vid.slug}`
-                  : `/${locale}/media/videos/${vid.slug}`;
-              return (
-                <Link
-                  key={vid.id}
-                  href={vHref}
-                  className="group rounded-2xl bg-[var(--surface-card)] border border-[var(--border-subtle)] hover:border-[var(--primary)] hover:shadow-md transition-all overflow-hidden flex flex-col justify-between"
-                >
-                  <div className="aspect-video w-full overflow-hidden bg-neutral-900">
-                    <img
-                      src={resolveVideoCoverUrl(vid, vTrans?.title || vid.slug)}
-                      alt={vTrans?.title || vid.slug}
-                      loading="lazy"
-                      decoding="async"
-                      className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
-                    />
-                  </div>
-                  <div className="p-4 space-y-2 flex-1 flex flex-col justify-between">
-                    <div>
-                      <span className="text-[10px] font-mono text-[var(--foreground-muted)]">
-                        {vid.event_date}
-                      </span>
-                      <h3 className="text-sm font-bold text-[var(--foreground)] group-hover:text-[var(--primary)] leading-snug line-clamp-2 mt-1">
-                        {vTrans?.title || vid.slug}
-                      </h3>
-                    </div>
-                    <span className="text-xs font-bold text-[var(--primary)]">
-                      {tx('مشاهده ویدیو ←', 'Regarder →', 'Watch video →')}
-                    </span>
-                  </div>
-                </Link>
-              );
-            })}
-          </div>
+          <LanguageGroupedVideosShelf
+            videos={pillarVideos}
+            locale={locale}
+            maxPerLanguage={6}
+            maxFlat={6}
+            mediaArchiveBaseHref={`/${locale}/media?pillar=${pillarKey}`}
+          />
         </section>
       )}
 

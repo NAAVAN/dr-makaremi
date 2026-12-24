@@ -7,6 +7,8 @@ import { getNeonSql, isNeonDatabaseConfigured } from '@/lib/commerce/db';
 
 export const STUDIO_UPLOAD_CHUNK_BYTES = 2 * 1024 * 1024; // 2 MiB raw binary (~2.67 MB base64 JSON, well below Vercel 4.5 MB limit)
 export const MAX_SINGLE_CHUNK_BYTES = Math.floor(2.75 * 1024 * 1024);
+export const MAX_STUDIO_UPLOAD_CHUNKS = 2000; // Up to ~4 GB theoretical chunked stream ceiling
+const BLOB_PROMOTE_MAX_BYTES = 24 * 1024 * 1024; // Files > 24 MB use direct client Vercel Blob upload when token is configured
 
 export interface StoredBinaryAssetMeta {
   assetId: string;
@@ -260,7 +262,7 @@ export async function appendAssetChunk(input: {
   if (!/^ast_[a-z0-9_]+$/i.test(input.assetId)) {
     return { ok: false, error: 'Invalid assetId format' };
   }
-  if (!Number.isInteger(input.chunkIndex) || input.chunkIndex < 0 || input.chunkIndex > 100) {
+  if (!Number.isInteger(input.chunkIndex) || input.chunkIndex < 0 || input.chunkIndex > MAX_STUDIO_UPLOAD_CHUNKS) {
     return { ok: false, error: 'Invalid chunkIndex' };
   }
 
@@ -329,51 +331,88 @@ export async function completeChunkedAssetUpload(input: {
       return { ok: false, error: 'Upload session not found' };
     }
     const row = metaRows[0];
-    const chunkRows = (await sql`
-      SELECT chunk_index, chunk_b64, byte_length
+    const chunkMetaRows = (await sql`
+      SELECT chunk_index, byte_length
       FROM cms_binary_asset_chunks
       WHERE asset_id = ${input.assetId}
       ORDER BY chunk_index ASC
-    `) as Array<{ chunk_index: number; chunk_b64: string; byte_length: number }>;
+    `) as Array<{ chunk_index: number; byte_length: number }>;
 
-    if (chunkRows.length !== input.expectedChunks || chunkRows.length === 0) {
+    if (chunkMetaRows.length !== input.expectedChunks || chunkMetaRows.length === 0) {
       return {
         ok: false,
-        error: `Expected ${input.expectedChunks} chunks, received ${chunkRows.length}`,
+        error: `Expected ${input.expectedChunks} chunks, received ${chunkMetaRows.length}`,
       };
     }
 
-    const buffers: Buffer[] = [];
-    for (let i = 0; i < chunkRows.length; i++) {
-      if (Number(chunkRows[i].chunk_index) !== i) {
+    let assembledBytes = 0;
+    for (let i = 0; i < chunkMetaRows.length; i++) {
+      if (Number(chunkMetaRows[i].chunk_index) !== i) {
         return { ok: false, error: `Missing chunk sequence at index ${i}` };
       }
-      buffers.push(Buffer.from(chunkRows[i].chunk_b64, 'base64'));
+      assembledBytes += Number(chunkMetaRows[i].byte_length || 0);
     }
 
-    const fullBuffer = Buffer.concat(buffers);
-    if (fullBuffer.length > input.maxPolicyBytes) {
+    if (assembledBytes > input.maxPolicyBytes) {
       await sql`DELETE FROM cms_binary_assets WHERE asset_id = ${input.assetId}`;
       return { ok: false, error: `Assembled file exceeds ${input.maxPolicyBytes} byte policy ceiling` };
     }
 
     const mimeType = String(row.mime_type || 'application/octet-stream');
-    const magic = verifyBinaryMagicHeader(fullBuffer, mimeType);
-    if (!magic.ok) {
-      await sql`DELETE FROM cms_binary_assets WHERE asset_id = ${input.assetId}`;
-      return magic;
+    const safeFileName = String(row.safe_file_name || 'asset.bin');
+    const hash = crypto.createHash('sha256');
+    const shouldCollectForBlob =
+      Boolean((process.env.BLOB_READ_WRITE_TOKEN || '').trim()) &&
+      assembledBytes <= BLOB_PROMOTE_MAX_BYTES;
+    const buffersForBlob: Buffer[] = [];
+    let verifiedTotalBytes = 0;
+
+    // Stream chunk-by-chunk in small batches to avoid RAM spikes on multi-hour voice recordings
+    const BATCH_SIZE = 4;
+    for (let startIdx = 0; startIdx < chunkMetaRows.length; startIdx += BATCH_SIZE) {
+      const endIdx = Math.min(chunkMetaRows.length - 1, startIdx + BATCH_SIZE - 1);
+      const batchRows = (await sql`
+        SELECT chunk_index, chunk_b64
+        FROM cms_binary_asset_chunks
+        WHERE asset_id = ${input.assetId}
+          AND chunk_index >= ${startIdx}
+          AND chunk_index <= ${endIdx}
+        ORDER BY chunk_index ASC
+      `) as Array<{ chunk_index: number; chunk_b64: string }>;
+
+      for (const bRow of batchRows) {
+        const buf = Buffer.from(bRow.chunk_b64, 'base64');
+        if (Number(bRow.chunk_index) === 0) {
+          const magic = verifyBinaryMagicHeader(buf, mimeType);
+          if (!magic.ok) {
+            await sql`DELETE FROM cms_binary_assets WHERE asset_id = ${input.assetId}`;
+            return magic;
+          }
+        }
+        verifiedTotalBytes += buf.length;
+        hash.update(buf);
+        if (shouldCollectForBlob) {
+          buffersForBlob.push(buf);
+        }
+      }
     }
 
-    const sha256Hex = crypto.createHash('sha256').update(fullBuffer).digest('hex');
-    const safeFileName = String(row.safe_file_name || 'asset.bin');
-    const blobUrl = await tryPromoteToVercelBlob(input.assetId, safeFileName, mimeType, fullBuffer);
+    if (verifiedTotalBytes > input.maxPolicyBytes) {
+      await sql`DELETE FROM cms_binary_assets WHERE asset_id = ${input.assetId}`;
+      return { ok: false, error: `Assembled file exceeds ${input.maxPolicyBytes} byte policy ceiling` };
+    }
+
+    const sha256Hex = hash.digest('hex');
+    const blobUrl = shouldCollectForBlob
+      ? await tryPromoteToVercelBlob(input.assetId, safeFileName, mimeType, Buffer.concat(buffersForBlob))
+      : null;
     const backend: StoredBinaryAssetMeta['storageBackend'] = blobUrl ? 'vercel_blob' : 'neon_chunks';
 
     await sql`
       UPDATE cms_binary_assets
       SET
-        total_bytes = ${fullBuffer.length},
-        chunk_count = ${chunkRows.length},
+        total_bytes = ${verifiedTotalBytes},
+        chunk_count = ${chunkMetaRows.length},
         sha256_hex = ${sha256Hex},
         storage_backend = ${backend},
         external_blob_url = ${blobUrl},
@@ -392,9 +431,9 @@ export async function completeChunkedAssetUpload(input: {
       fileName: String(row.file_name),
       safeFileName,
       mimeType,
-      totalBytes: fullBuffer.length,
-      originalSizeBytes: Number(row.original_size_bytes || fullBuffer.length),
-      chunkCount: chunkRows.length,
+      totalBytes: verifiedTotalBytes,
+      originalSizeBytes: Number(row.original_size_bytes || verifiedTotalBytes),
+      chunkCount: chunkMetaRows.length,
       sha256Hex,
       width: row.width !== null && row.width !== undefined ? Number(row.width) : null,
       height: row.height !== null && row.height !== undefined ? Number(row.height) : null,
@@ -412,38 +451,63 @@ export async function completeChunkedAssetUpload(input: {
     };
   }
 
-  // Local filesystem fallback
+  // Local filesystem fallback (streaming sequential assembly — zero giant RAM spike)
   const assetDir = path.join(getLocalAssetsRoot(), input.assetId);
   const metaPath = path.join(assetDir, 'meta.json');
   if (!fs.existsSync(metaPath)) {
     return { ok: false, error: 'Local upload session not found' };
   }
   const meta = JSON.parse(fs.readFileSync(metaPath, 'utf8')) as StoredBinaryAssetMeta;
-  const buffers: Buffer[] = [];
-  for (let i = 0; i < input.expectedChunks; i++) {
-    const chunkPath = path.join(assetDir, `chunk_${String(i).padStart(4, '0')}.bin`);
-    if (!fs.existsSync(chunkPath)) {
-      return { ok: false, error: `Missing local chunk at index ${i}` };
-    }
-    buffers.push(fs.readFileSync(chunkPath));
-  }
-
-  const fullBuffer = Buffer.concat(buffers);
-  if (fullBuffer.length > input.maxPolicyBytes) {
-    fs.rmSync(assetDir, { recursive: true, force: true });
-    return { ok: false, error: `Assembled file exceeds ${input.maxPolicyBytes} byte policy ceiling` };
-  }
-  const magic = verifyBinaryMagicHeader(fullBuffer, meta.mimeType);
-  if (!magic.ok) {
-    fs.rmSync(assetDir, { recursive: true, force: true });
-    return magic;
-  }
-
-  const sha256Hex = crypto.createHash('sha256').update(fullBuffer).digest('hex');
-  const blobUrl = await tryPromoteToVercelBlob(input.assetId, meta.safeFileName, meta.mimeType, fullBuffer);
-
   const assembledPath = path.join(assetDir, 'payload.bin');
-  fs.writeFileSync(assembledPath, fullBuffer);
+  const hash = crypto.createHash('sha256');
+  let totalLocalBytes = 0;
+
+  const outFd = fs.openSync(assembledPath, 'w');
+  try {
+    for (let i = 0; i < input.expectedChunks; i++) {
+      const chunkPath = path.join(assetDir, `chunk_${String(i).padStart(4, '0')}.bin`);
+      if (!fs.existsSync(chunkPath)) {
+        fs.closeSync(outFd);
+        fs.rmSync(assembledPath, { force: true });
+        return { ok: false, error: `Missing local chunk at index ${i}` };
+      }
+      const chunkBuf = fs.readFileSync(chunkPath);
+      if (i === 0) {
+        const magic = verifyBinaryMagicHeader(chunkBuf, meta.mimeType);
+        if (!magic.ok) {
+          fs.closeSync(outFd);
+          fs.rmSync(assetDir, { recursive: true, force: true });
+          return magic;
+        }
+      }
+      totalLocalBytes += chunkBuf.length;
+      if (totalLocalBytes > input.maxPolicyBytes) {
+        fs.closeSync(outFd);
+        fs.rmSync(assetDir, { recursive: true, force: true });
+        return { ok: false, error: `Assembled file exceeds ${input.maxPolicyBytes} byte policy ceiling` };
+      }
+      hash.update(chunkBuf);
+      fs.writeSync(outFd, chunkBuf);
+    }
+  } finally {
+    try {
+      fs.closeSync(outFd);
+    } catch {
+      // already closed on error path
+    }
+  }
+
+  const sha256Hex = hash.digest('hex');
+  const blobUrl =
+    Boolean((process.env.BLOB_READ_WRITE_TOKEN || '').trim()) && totalLocalBytes <= BLOB_PROMOTE_MAX_BYTES
+      ? await tryPromoteToVercelBlob(
+          input.assetId,
+          meta.safeFileName,
+          meta.mimeType,
+          fs.readFileSync(assembledPath)
+        )
+      : null;
+
   for (let i = 0; i < input.expectedChunks; i++) {
     const chunkPath = path.join(assetDir, `chunk_${String(i).padStart(4, '0')}.bin`);
     if (fs.existsSync(chunkPath)) fs.unlinkSync(chunkPath);
@@ -451,7 +515,7 @@ export async function completeChunkedAssetUpload(input: {
 
   const updatedMeta: StoredBinaryAssetMeta = {
     ...meta,
-    totalBytes: fullBuffer.length,
+    totalBytes: totalLocalBytes,
     chunkCount: input.expectedChunks,
     sha256Hex,
     storageBackend: blobUrl ? 'vercel_blob' : 'local_fs',
@@ -537,4 +601,148 @@ export async function getStoredBinaryAsset(
   if (!chunkRows.length) return null;
   const buffer = Buffer.concat(chunkRows.map((c) => Buffer.from(c.chunk_b64, 'base64')));
   return { meta, buffer };
+}
+
+/**
+ * Memory-safe byte-range reader for 206 Partial Content audio/PDF streaming.
+ * Reads ONLY the exact byte slice from local FS or ONLY the overlapping 1–2 chunks from Neon Postgres.
+ */
+export async function getStoredBinaryAssetRange(
+  assetId: string,
+  meta: StoredBinaryAssetMeta,
+  startByte: number,
+  endByte: number
+): Promise<Buffer | null> {
+  if (!/^ast_[a-z0-9_]+$/i.test(assetId)) return null;
+  const clampedStart = Math.max(0, startByte);
+  const clampedEnd = Math.min(meta.totalBytes - 1, endByte);
+  if (clampedEnd < clampedStart) return null;
+  const wantedLen = clampedEnd - clampedStart + 1;
+
+  // Local FS direct file slice (O(1) seek, never reads entire file)
+  const localDir = path.join(getLocalAssetsRoot(), assetId);
+  const payloadPath = path.join(localDir, 'payload.bin');
+  if (fs.existsSync(payloadPath)) {
+    const fd = fs.openSync(payloadPath, 'r');
+    try {
+      const out = Buffer.alloc(wantedLen);
+      const bytesRead = fs.readSync(fd, out, 0, wantedLen, clampedStart);
+      return out.subarray(0, bytesRead);
+    } finally {
+      fs.closeSync(fd);
+    }
+  }
+
+  if (!isNeonDatabaseConfigured()) return null;
+
+  await ensureStudioAssetsSchema();
+  const sql = getNeonSql();
+  const indexRows = (await sql`
+    SELECT chunk_index, byte_length
+    FROM cms_binary_asset_chunks
+    WHERE asset_id = ${assetId}
+    ORDER BY chunk_index ASC
+  `) as Array<{ chunk_index: number; byte_length: number }>;
+
+  if (!indexRows.length) return null;
+
+  let cursor = 0;
+  const overlapping: Array<{ chunkIndex: number; chunkStart: number; chunkEnd: number }> = [];
+  for (const r of indexRows) {
+    const len = Number(r.byte_length || 0);
+    const cStart = cursor;
+    const cEnd = cursor + len - 1;
+    if (cEnd >= clampedStart && cStart <= clampedEnd) {
+      overlapping.push({ chunkIndex: Number(r.chunk_index), chunkStart: cStart, chunkEnd: cEnd });
+    }
+    cursor += len;
+    if (cStart > clampedEnd) break;
+  }
+
+  if (!overlapping.length) return null;
+  const firstIdx = overlapping[0].chunkIndex;
+  const lastIdx = overlapping[overlapping.length - 1].chunkIndex;
+
+  const dataRows = (await sql`
+    SELECT chunk_index, chunk_b64
+    FROM cms_binary_asset_chunks
+    WHERE asset_id = ${assetId}
+      AND chunk_index >= ${firstIdx}
+      AND chunk_index <= ${lastIdx}
+    ORDER BY chunk_index ASC
+  `) as Array<{ chunk_index: number; chunk_b64: string }>;
+
+  const chunkMap = new Map<number, Buffer>();
+  for (const row of dataRows) {
+    chunkMap.set(Number(row.chunk_index), Buffer.from(row.chunk_b64, 'base64'));
+  }
+
+  const slices: Buffer[] = [];
+  for (const span of overlapping) {
+    const buf = chunkMap.get(span.chunkIndex);
+    if (!buf) continue;
+    const localStart = Math.max(0, clampedStart - span.chunkStart);
+    const localEnd = Math.min(buf.length - 1, clampedEnd - span.chunkStart);
+    if (localEnd >= localStart) {
+      slices.push(buf.subarray(localStart, localEnd + 1));
+    }
+  }
+
+  return slices.length ? Buffer.concat(slices) : null;
+}
+
+/**
+ * Creates a chunk-by-chunk ReadableStream for full 200 OK downloads without loading multi-hour recordings into RAM.
+ */
+export function createStoredBinaryAssetStream(
+  assetId: string,
+  meta: StoredBinaryAssetMeta
+): ReadableStream<Uint8Array> {
+  const localDir = path.join(getLocalAssetsRoot(), assetId);
+  const payloadPath = path.join(localDir, 'payload.bin');
+
+  if (fs.existsSync(payloadPath)) {
+    const nodeStream = fs.createReadStream(payloadPath, { highWaterMark: 512 * 1024 });
+    return new ReadableStream<Uint8Array>({
+      start(controller) {
+        nodeStream.on('data', (chunk) => {
+          controller.enqueue(new Uint8Array(typeof chunk === 'string' ? Buffer.from(chunk) : chunk));
+        });
+        nodeStream.on('end', () => controller.close());
+        nodeStream.on('error', (err) => controller.error(err));
+      },
+      cancel() {
+        nodeStream.destroy();
+      },
+    });
+  }
+
+  let nextChunkIndex = 0;
+  const totalChunks = Math.max(1, meta.chunkCount || 1);
+  return new ReadableStream<Uint8Array>({
+    async pull(controller) {
+      if (nextChunkIndex >= totalChunks || !isNeonDatabaseConfigured()) {
+        controller.close();
+        return;
+      }
+      try {
+        await ensureStudioAssetsSchema();
+        const sql = getNeonSql();
+        const rows = (await sql`
+          SELECT chunk_b64
+          FROM cms_binary_asset_chunks
+          WHERE asset_id = ${assetId} AND chunk_index = ${nextChunkIndex}
+          LIMIT 1
+        `) as Array<{ chunk_b64: string }>;
+        nextChunkIndex++;
+        if (!rows.length) {
+          controller.close();
+          return;
+        }
+        controller.enqueue(new Uint8Array(Buffer.from(rows[0].chunk_b64, 'base64')));
+      } catch (err) {
+        controller.error(err);
+      }
+    },
+  });
 }

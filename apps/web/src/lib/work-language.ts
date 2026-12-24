@@ -23,6 +23,10 @@ export interface BaseTranslationLike {
     hemistich_b?: string | null;
     translation_text?: string | null;
   }> | null;
+  stanzas?: string[][] | null;
+  epigraph?: string | null;
+  signature?: string | null;
+  published_date_display?: string | null;
 }
 
 const PERSIAN_CHAR_RE = /[\u0600-\u06FF]/;
@@ -179,6 +183,10 @@ export function resolveWorkTranslation<T extends BaseTranslationLike>(params: {
               translation_text: v.translation_text || undefined,
             }))
           : undefined,
+        stanzas: nativeMatch.stanzas || undefined,
+        epigraph: nativeMatch.epigraph || undefined,
+        signature: nativeMatch.signature || undefined,
+        published_date_display: nativeMatch.published_date_display || undefined,
         provenance: 'editorial_verified',
         updated_at: '2026-11-22',
       },

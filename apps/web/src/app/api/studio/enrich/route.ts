@@ -188,6 +188,7 @@ export async function POST(request: NextRequest) {
     links: nextLinks,
     notes: nextNotes,
     documents: nextDocuments,
+    artworkVoiceMessages: existing.artworkVoiceMessages,
     bookCoverOverrides: {
       ...(existing.bookCoverOverrides || {}),
       ...(data.bookCoverOverrides || {}),

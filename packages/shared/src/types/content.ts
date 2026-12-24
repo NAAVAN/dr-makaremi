@@ -153,6 +153,31 @@ export interface ArtworkTranslation {
   curator_critique_markdown?: string | null;
 }
 
+export interface ArtworkVoiceMessage {
+  id: string;
+  artworkSlug: string;
+  /** null/undefined = Series-level curatorial audio guide; string/number id = specific painting plate */
+  plateId?: string | number | null;
+  plateIndex?: number | null;
+  plateImageUrl?: string | null;
+  plateUrl?: string | null;
+  plateTitle?: string | null;
+  locale: 'fa' | 'fr' | 'en';
+  title?: string;
+  assetId?: string;
+  audioUrl: string;
+  mimeType: string;
+  durationSeconds: number;
+  durationSec?: number;
+  sizeBytes: number;
+  /** Compact 48-64 normalized peaks (0..1) for museum waveform visualization */
+  waveformPeaks?: number[];
+  transcriptMarkdown?: string | null;
+  storageBackend?: 'vercel_blob' | 'neon_chunks' | 'local_fs' | 'inline_data_url';
+  recordedAt: string;
+  signatureEd25519?: string;
+}
+
 export interface Artwork {
   id: string;
   wp_id?: number;
@@ -166,6 +191,7 @@ export interface Artwork {
   artform: 'calligraphy' | 'painting' | 'drawing';
   linked_poem_id?: string | null;
   audio_recitation_file_id?: string | null;
+  voice_messages?: ArtworkVoiceMessage[];
   legacy_wp_slug?: string | null;
   status: ContentStatus;
   created_at: string;
@@ -210,6 +236,16 @@ export interface PoemTranslation {
   languages_code: string;
   title: string;
   verses: PoemVerse[];
+  /** Authentic WordPress stanza blocks (`mk-strophe`): each stanza is an ordered array of lines */
+  stanzas?: string[][];
+  /** Optional epigraph (`mk-quote-poem`) rendered above stanzas */
+  epigraph?: string | null;
+  /** Optional author summary (`mk-summary`) */
+  summary?: string | null;
+  /** Author signature & place/date plaque (`mk-sign-poem`), strictly separate from verses */
+  signature?: string | null;
+  /** Display publication date (e.g. '2015/02/23') matching original WordPress archive */
+  published_date_display?: string | null;
   commentary_markdown?: string | null;
 }
 
@@ -218,6 +254,7 @@ export interface Poem {
   wp_id?: number;
   slug: string;
   creation_year?: number | null;
+  published_date_display?: string | null;
   audio_recitation_file_id?: string | null;
   linked_artwork_id?: string | null;
   artwork_image_url?: string | null;
@@ -286,6 +323,8 @@ export interface VideoHealthManifest {
   flaggedForStudio: VideoHealthEntry[];
 }
 
+export type VideoSpokenLanguage = 'fa' | 'fr' | 'en' | 'bilingual';
+
 export interface VideoSpeech {
   id: string;
   wp_id?: number;
@@ -293,6 +332,7 @@ export interface VideoSpeech {
   event_date: string;
   event_location?: string | null;
   pillar: ContentPillar;
+  spoken_language?: VideoSpokenLanguage;
   youtube_video_id?: string | null;
   vimeo_url?: string | null;
   thumbnail_url?: string | null;

@@ -60,12 +60,13 @@ export default async function PoetryOverviewPage({
   const featuredPoem = rawPoems[0];
   const featuredArtwork = artworks[0];
 
-  // Lightweight preview payload for fast archive page load (full verses load on detail page)
+  // Lightweight preview payload for fast archive page load (full stanzas load on detail page)
   const poems = rawPoems.map((p) => ({
     ...p,
     translations: p.translations?.map((t) => ({
       ...t,
       commentary_markdown: undefined,
+      stanzas: t.stanzas && t.stanzas.length > 0 ? [t.stanzas[0].slice(0, 4)] : undefined,
       verses: (t.verses || []).slice(0, 2),
     })),
   }));
@@ -74,14 +75,14 @@ export default async function PoetryOverviewPage({
     <div className="space-y-14">
       <header className="space-y-4 border-b border-[var(--border-subtle)] pb-6">
         <div className="inline-flex items-center gap-2 text-xs font-mono uppercase text-[var(--primary)] font-bold">
-          <Music size={16} />
-          <span>{tx('شعر، دکلمه و هنر تجسمی', 'Poésie & Musique', 'Poetry, Recitation & Visual Art')}</span>
+          <Feather size={16} />
+          <span>{tx('دفتر مستقل اشعار و سروده‌ها', 'Recueil de Poèmes', 'Independent Poems Archive')}</span>
         </div>
         <h1 className="text-3xl sm:text-4xl font-black text-[var(--foreground)] tracking-tight">
           {tx(
-            'شعر و تصویر؛ تجلی دکلمه صوتی و خوشنویسی نوگرا',
-            'Poésie & Image : Récitation et Calligraphie Synchronisée',
-            'Poetry & Image: Audio Recitation and Synchronised Calligraphy'
+            'اشعار و سروده‌های دکتر حسن مکارمی (۳۰۰ شعر فارسی و فرانسوی)',
+            'Poèmes du Dr Hassan Makaremi (300 Poèmes & Image)',
+            'Poems by Dr. Hassan Makaremi (300 Bilingual Poems)'
           )}
         </h1>
         <p className="text-sm text-[var(--foreground-muted)] max-w-2xl leading-relaxed">

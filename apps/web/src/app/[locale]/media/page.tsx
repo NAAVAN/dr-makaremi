@@ -7,6 +7,11 @@ import { getVideoSpeeches, VIDEO_SERIES_CATALOG } from '@/lib/cms';
 import { getVideoTranscriptionProgress } from '@/lib/video-transcription-stats';
 import { isValidLocale, SUPPORTED_LOCALES, type Locale } from '@/lib/i18n';
 import { PaginatedVideosGrid } from '@/components/archive/PaginatedVideosGrid';
+import {
+  SPOKEN_LANGUAGE_ORDER,
+  getSpokenLanguageLabel,
+  resolveVideoSpokenLanguage,
+} from '@/lib/video-language';
 import { buildTrilingualMetadata } from '@/lib/seo-helpers';
 
 export async function generateStaticParams() {
@@ -71,13 +76,13 @@ export default async function MediaCatalogPage({
       })),
     }));
 
-  const countSeriesEpisodes = (slug: string) => {
+  const getSeriesVideos = (slug: string) => {
     if (slug === 'az-namadpardazi-ta-nastaaliq') {
       return videos.filter(
         (v) => v.series_slug === 'az-namadpardazi-ta-nastaaliq' || v.series_slug === 'unesco-2009'
-      ).length;
+      );
     }
-    return videos.filter((v) => v.series_slug === slug).length;
+    return videos.filter((v) => v.series_slug === slug);
   };
 
   return (
@@ -156,11 +161,16 @@ export default async function MediaCatalogPage({
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
           {VIDEO_SERIES_CATALOG.map((series) => {
-            const realCount = countSeriesEpisodes(series.slug) || series.episodeCount;
+            const seriesVideos = getSeriesVideos(series.slug);
+            const realCount = seriesVideos.length || series.episodeCount;
+            const langBreakdown = SPOKEN_LANGUAGE_ORDER.map((lang) => ({
+              lang,
+              count: seriesVideos.filter((v) => resolveVideoSpokenLanguage(v) === lang).length,
+            })).filter((item) => item.count > 0);
+
             return (
-              <Link
+              <article
                 key={series.id}
-                href={`/${locale}/media?series=${series.slug}#videos-archive`}
                 className="group p-6 rounded-2xl bg-[var(--surface-sunken)] border border-[var(--border-subtle)] hover:border-[var(--primary)] hover:shadow-lg transition-all space-y-4 flex flex-col justify-between"
               >
                 <div className="space-y-3">
@@ -174,12 +184,30 @@ export default async function MediaCatalogPage({
                   </div>
 
                   <h3 className="text-lg font-bold text-[var(--foreground)] group-hover:text-[var(--primary)] transition-colors leading-snug">
-                    {series.title[locale]}
+                    <Link href={`/${locale}/media?series=${series.slug}#videos-archive`}>
+                      {series.title[locale]}
+                    </Link>
                   </h3>
 
                   <p className="text-xs text-[var(--foreground-muted)] leading-relaxed">
                     {series.description[locale]}
                   </p>
+
+                  {/* Per-Series Spoken-Language Breakdown Chips */}
+                  {langBreakdown.length > 0 && (
+                    <div className="flex flex-wrap items-center gap-1.5 pt-1">
+                      {langBreakdown.map(({ lang, count }) => (
+                        <Link
+                          key={lang}
+                          href={`/${locale}/media?series=${series.slug}&lang=${lang}#videos-archive`}
+                          className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-[var(--surface-card)] border border-[var(--border-subtle)] hover:border-[var(--primary)] text-[11px] font-bold text-[var(--foreground)] transition-colors tabular-nums"
+                        >
+                          <span>{getSpokenLanguageLabel(lang, locale)}</span>
+                          <span className="font-mono text-[var(--primary)]">({count})</span>
+                        </Link>
+                      ))}
+                    </div>
+                  )}
 
                   <ul className="space-y-1.5 pt-2 border-t border-[var(--border-subtle)] text-xs text-[var(--foreground)]">
                     {series.sampleTopics[locale].map((t, i) => (
@@ -191,17 +219,20 @@ export default async function MediaCatalogPage({
                   </ul>
                 </div>
 
-                <div className="pt-3 border-t border-[var(--border-subtle)] flex items-center justify-between text-xs font-bold text-[var(--primary)]">
+                <Link
+                  href={`/${locale}/media?series=${series.slug}#videos-archive`}
+                  className="pt-3 border-t border-[var(--border-subtle)] flex items-center justify-between text-xs font-bold text-[var(--primary)] hover:underline"
+                >
                   <span>
                     {tx(
-                      `مشاهده ${realCount} ویدیوی این مجموعه`,
-                      `Voir les ${realCount} vidéos de cette série`,
-                      `View all ${realCount} videos in this series`
+                      `مشاهده ${realCount} ویدیوی این مجموعه به تفکیک زبان`,
+                      `Voir les ${realCount} vidéos par langue`,
+                      `View all ${realCount} videos by language`
                     )}
                   </span>
                   {isFa ? <ArrowLeft size={14} /> : <ArrowRight size={14} />}
-                </div>
-              </Link>
+                </Link>
+              </article>
             );
           })}
         </div>

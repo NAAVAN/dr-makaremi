@@ -63,7 +63,7 @@ function getPillarDisplayLabel(pillar: ContentPillar | 'all', locale: Locale): s
     case 'cultural_strategy':
       return isFa ? 'پژوهش، جامعه و راهبرد' : isFr ? 'Recherche & Société' : 'Research & Strategy';
     case 'art_calligraphy':
-      return isFa ? 'هنر، شعر و حافظ' : isFr ? 'Art, Poésie & Hafez' : 'Art, Poetry & Hafez';
+      return isFa ? 'هنر و خط‌نقاشی' : isFr ? 'Art & Calligraphie' : 'Art & Calligraphy';
     case 'human_rights_dadkhahi':
       return isFa ? 'حقوق بشر و دادخواهی' : isFr ? 'Droits Humains' : 'Human Rights';
   }
@@ -88,6 +88,7 @@ function ArticlesUrlSync({
     dossier: string | null;
     query: string | null;
     lang: 'all' | 'fa' | 'fr' | 'en' | null;
+    view: 'all' | 'news' | 'blog' | null;
   }) => void;
 }) {
   const searchParams = useSearchParams();
@@ -97,6 +98,7 @@ function ArticlesUrlSync({
     const dParam = searchParams.get('dossier');
     const qParam = searchParams.get('q');
     const lParam = searchParams.get('lang');
+    const vParam = searchParams.get('view');
     onSync({
       pillar: pParam ? normalizePillarParam(pParam) : 'all',
       category: cParam || 'all',
@@ -106,9 +108,17 @@ function ArticlesUrlSync({
         lParam === 'fa' || lParam === 'fr' || lParam === 'en' || lParam === 'all'
           ? lParam
           : null,
+      view: vParam === 'news' || vParam === 'blog' || vParam === 'all' ? vParam : null,
     });
   }, [searchParams, onSync]);
   return null;
+}
+
+function isNewsArticle(art: Article): boolean {
+  return (art.categories || []).some((c) => {
+    const norm = c.trim().toLowerCase();
+    return norm === 'اخبار' || norm === 'خبر' || norm === 'news' || norm === 'actualités' || norm === 'actualites';
+  });
 }
 
 export function PaginatedArticlesGrid({
@@ -122,6 +132,7 @@ export function PaginatedArticlesGrid({
   const isUnifiedMode = pillarSlug === 'all';
 
   const [query, setQuery] = useState('');
+  const [viewMode, setViewMode] = useState<'all' | 'news' | 'blog'>('all');
   const [langFilter, setLangFilter] = useState<'all' | 'fa' | 'fr' | 'en'>('all');
   const [pillarFilter, setPillarFilter] = useState<'all' | ContentPillar>('all');
   const [categoryFilter, setCategoryFilter] = useState<string>('all');
@@ -185,16 +196,28 @@ export function PaginatedArticlesGrid({
       dossier: string | null;
       query: string | null;
       lang: 'all' | 'fa' | 'fr' | 'en' | null;
+      view: 'all' | 'news' | 'blog' | null;
     }) => {
       setPillarFilter(p.pillar);
       setCategoryFilter(p.category);
       if (p.dossier) setDossierFilter(p.dossier);
       if (p.query) setQuery(p.query);
       if (p.lang) setLangFilter(p.lang);
+      if (p.view) setViewMode(p.view);
       setPage(1);
     },
     []
   );
+
+  const viewCounts = useMemo(() => {
+    let news = 0;
+    let blog = 0;
+    for (const a of articles) {
+      if (isNewsArticle(a)) news++;
+      else blog++;
+    }
+    return { all: articles.length, news, blog };
+  }, [articles]);
 
   // Precompute dossier membership per article
   const articleDossiersMap = useMemo(() => {
@@ -251,6 +274,12 @@ export function PaginatedArticlesGrid({
         art.translations?.find((t) => t.languages_code.startsWith(locale)) ||
         art.translations?.[0];
 
+      if (isUnifiedMode && viewMode === 'news' && !isNewsArticle(art)) {
+        return false;
+      }
+      if (isUnifiedMode && viewMode === 'blog' && isNewsArticle(art)) {
+        return false;
+      }
       if (isUnifiedMode && pillarFilter !== 'all' && art.pillar !== pillarFilter) {
         return false;
       }
@@ -319,6 +348,7 @@ export function PaginatedArticlesGrid({
     articles,
     locale,
     isUnifiedMode,
+    viewMode,
     pillarFilter,
     dossierFilter,
     articleDossiersMap,
@@ -345,6 +375,65 @@ export function PaginatedArticlesGrid({
       <Suspense fallback={null}>
         <ArticlesUrlSync onSync={handleUrlSync} />
       </Suspense>
+
+      {/* News vs. Blog Dedicated Switcher (Separates News stream from Scholarly Blog essays cleanly) */}
+      {isUnifiedMode && (
+        <div
+          role="tablist"
+          aria-label={tx('تفکیک خبر و بلاگ', 'Actualités et Blog', 'News & Blog Views')}
+          className="flex flex-wrap items-center gap-2 p-2 rounded-2xl bg-[var(--surface-card)] border border-[var(--border-subtle)]"
+        >
+          {(
+            [
+              {
+                id: 'all',
+                label: tx(
+                  `همه مطالب خبر و بلاگ (${viewCounts.all})`,
+                  `Tout : Actualités & Blog (${viewCounts.all})`,
+                  `All News & Blog (${viewCounts.all})`
+                ),
+              },
+              {
+                id: 'news',
+                label: tx(
+                  `اخبار و رویدادها (${viewCounts.news})`,
+                  `Actualités & Événements (${viewCounts.news})`,
+                  `News & Events (${viewCounts.news})`
+                ),
+              },
+              {
+                id: 'blog',
+                label: tx(
+                  `بلاگ، یادداشت‌ها و مقالات پژوهشی (${viewCounts.blog})`,
+                  `Blog & Essais (${viewCounts.blog})`,
+                  `Blog & Research Essays (${viewCounts.blog})`
+                ),
+              },
+            ] as const
+          ).map((tab) => {
+            const active = viewMode === tab.id;
+            return (
+              <button
+                key={tab.id}
+                type="button"
+                role="tab"
+                aria-selected={active}
+                onClick={() => {
+                  setViewMode(tab.id);
+                  setPage(1);
+                }}
+                className={`px-4 py-2 rounded-xl text-xs font-extrabold transition-all cursor-pointer tabular-nums ${
+                  active
+                    ? 'bg-[var(--primary)] text-[var(--primary-foreground)] shadow-xs'
+                    : 'bg-[var(--surface-sunken)] text-[var(--foreground-muted)] hover:text-[var(--foreground)]'
+                }`}
+              >
+                {tab.label}
+              </button>
+            );
+          })}
+        </div>
+      )}
 
       {/* Curated Thematic Dossiers / Reading Paths Strip (Phase 5) */}
       {isUnifiedMode && (

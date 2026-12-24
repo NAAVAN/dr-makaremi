@@ -3,8 +3,9 @@
 import React, { Suspense, useEffect, useMemo, useState } from 'react';
 import Link from 'next/link';
 import { useSearchParams } from 'next/navigation';
-import { Search, Images, Layers, Sparkles } from 'lucide-react';
+import { Search, Images, Layers, Sparkles, Mic } from 'lucide-react';
 import { IIIFDeepZoomViewer } from './IIIFDeepZoomViewer';
+import { ArtworkVoiceGuidePlayer } from './ArtworkVoiceGuidePlayer';
 import { InlineWorkAcquisitionBar } from '@/components/commerce/InlineWorkAcquisitionBar';
 import { resolveProxiedMediaUrl } from '@/lib/media-url';
 import type { Artwork, CommerceCatalogItem, Locale } from '@makaremi/shared';
@@ -21,6 +22,7 @@ function ArtworksVaultShowcaseInner({ artworks, commerceProducts = [], locale }:
   const tx = (fa: string, fr: string, en: string) => (isFa ? fa : isFr ? fr : en);
   const searchParams = useSearchParams();
   const [query, setQuery] = useState('');
+  const [onlyWithVoice, setOnlyWithVoice] = useState(false);
   const [selectedArtworkId, setSelectedArtworkId] = useState<string>(artworks[0]?.id || '');
   const [selectedImageUrl, setSelectedImageUrl] = useState<string | null>(
     artworks[0]?.image_url || artworks[0]?.gallery_images?.[0]?.url || null
@@ -43,17 +45,23 @@ function ArtworksVaultShowcaseInner({ artworks, commerceProducts = [], locale }:
     }
   }, [searchParams, artworks]);
 
+  const totalVoiceEnabledSeries = useMemo(
+    () => artworks.filter((a) => (a.voice_messages?.length || 0) > 0).length,
+    [artworks]
+  );
+
   const filtered = useMemo(() => {
     const q = query.trim().toLowerCase();
-    if (!q) return artworks;
     return artworks.filter((a) => {
+      if (onlyWithVoice && !(a.voice_messages && a.voice_messages.length > 0)) return false;
+      if (!q) return true;
       const allText = (a.translations || [])
         .map((t) => `${t.title || ''} ${t.description_markdown || ''}`)
         .join(' ')
         .toLowerCase();
       return allText.includes(q);
     });
-  }, [artworks, query]);
+  }, [artworks, query, onlyWithVoice]);
 
   const activeArtwork =
     artworks.find((a) => a.id === selectedArtworkId) || filtered[0] || artworks[0];
@@ -63,6 +71,7 @@ function ArtworksVaultShowcaseInner({ artworks, commerceProducts = [], locale }:
 
   const activeImages = activeArtwork?.gallery_images || [];
   const viewerImage = selectedImageUrl || activeArtwork?.image_url || activeImages[0]?.url || null;
+  const activePlate = activeImages.find((img) => img.url === viewerImage) || activeImages[0] || null;
 
   const selectArtwork = (art: Artwork) => {
     setSelectedArtworkId(art.id);
@@ -87,6 +96,17 @@ function ArtworksVaultShowcaseInner({ artworks, commerceProducts = [], locale }:
             locale={locale}
           />
 
+          {/* Professor's Voice Guide Player (Series-level or Plate-specific) */}
+          {activeArtwork.voice_messages && activeArtwork.voice_messages.length > 0 && (
+            <ArtworkVoiceGuidePlayer
+              messages={activeArtwork.voice_messages}
+              activePlateId={activePlate ? String(activePlate.id) : null}
+              activePlateUrl={viewerImage}
+              artworkTitle={activeTrans?.title || activeArtwork.slug}
+              locale={locale}
+            />
+          )}
+
           {/* Selected Series Description & Multi-Canvas Strip */}
           <div className="p-5 rounded-2xl bg-[var(--surface-sunken)] border border-[var(--border-subtle)] space-y-4">
             <div className="flex flex-wrap items-center justify-between gap-2">
@@ -107,25 +127,41 @@ function ArtworksVaultShowcaseInner({ artworks, commerceProducts = [], locale }:
 
             {activeImages.length > 1 && (
               <div className="flex items-center gap-2.5 overflow-x-auto pb-2">
-                {activeImages.map((img, i) => (
-                  <button
-                    key={`${img.id}-${i}`}
-                    type="button"
-                    onClick={() => setSelectedImageUrl(img.url)}
-                    className={`shrink-0 w-20 h-20 rounded-xl overflow-hidden border-2 transition-all cursor-pointer ${viewerImage === img.url
-                      ? 'border-[var(--primary)] scale-105'
-                      : 'border-transparent opacity-75 hover:opacity-100'
+                {activeImages.map((img, i) => {
+                  const plateHasVoice = Boolean(
+                    activeArtwork.voice_messages?.some(
+                      (m) => m.plateId === String(img.id) || m.plateImageUrl === img.url
+                    )
+                  );
+                  return (
+                    <button
+                      key={`${img.id}-${i}`}
+                      type="button"
+                      onClick={() => setSelectedImageUrl(img.url)}
+                      className={`relative shrink-0 w-20 h-20 rounded-xl overflow-hidden border-2 transition-all cursor-pointer ${
+                        viewerImage === img.url
+                          ? 'border-[var(--primary)] scale-105'
+                          : 'border-transparent opacity-75 hover:opacity-100'
                       }`}
-                  >
-                    <img
-                      src={resolveProxiedMediaUrl(img.url, 'art', img.alt || img.title) || img.url}
-                      alt={img.alt || img.title}
-                      loading="lazy"
-                      decoding="async"
-                      className="w-full h-full object-cover"
-                    />
-                  </button>
-                ))}
+                    >
+                      <img
+                        src={resolveProxiedMediaUrl(img.url, 'art', img.alt || img.title) || img.url}
+                        alt={img.alt || img.title}
+                        loading="lazy"
+                        decoding="async"
+                        className="w-full h-full object-cover"
+                      />
+                      {plateHasVoice && (
+                        <span
+                          title={tx('دارای پیام صوتی استاد', 'Message vocal de l’artiste', 'Artist voice message')}
+                          className="absolute top-1 end-1 w-5 h-5 rounded-full bg-amber-500 text-white flex items-center justify-center shadow"
+                        >
+                          <Mic size={11} />
+                        </span>
+                      )}
+                    </button>
+                  );
+                })}
               </div>
             )}
           </div>
@@ -185,19 +221,42 @@ function ArtworksVaultShowcaseInner({ artworks, commerceProducts = [], locale }:
             </span>
           </div>
 
-          <div className="relative w-full sm:w-72">
-            <Search
-              size={14}
-              className="absolute top-1/2 -translate-y-1/2 start-3 text-[var(--foreground-muted)] pointer-events-none"
-            />
-            <input
-              type="search"
-              value={query}
-              onChange={(e) => setQuery(e.target.value)}
-              placeholder={tx('فیلتر عنوان تابلو یا مجموعه...', 'Filtrer les tableaux...', 'Filter artworks or series...')}
-              aria-label={tx('فیلتر گالری آثار', 'Filtrer les œuvres', 'Filter artworks')}
-              className="w-full ps-9 pe-3 py-1.5 rounded-xl bg-[var(--surface-card)] border border-[var(--border-subtle)] text-xs text-[var(--foreground)] focus:outline-none focus:border-[var(--primary)]"
-            />
+          <div className="flex flex-wrap items-center gap-2 w-full sm:w-auto">
+            {totalVoiceEnabledSeries > 0 && (
+              <button
+                type="button"
+                aria-pressed={onlyWithVoice}
+                onClick={() => setOnlyWithVoice((v) => !v)}
+                className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-bold border transition-colors cursor-pointer ${
+                  onlyWithVoice
+                    ? 'bg-amber-600 text-white border-amber-600'
+                    : 'bg-[var(--surface-card)] text-amber-800 dark:text-amber-300 border-amber-500/40 hover:border-amber-500'
+                }`}
+              >
+                <Mic size={13} />
+                <span>
+                  {tx(
+                    `دارای پیام صوتی استاد (${totalVoiceEnabledSeries})`,
+                    `Avec voix de l’artiste (${totalVoiceEnabledSeries})`,
+                    `With Artist Voice (${totalVoiceEnabledSeries})`
+                  )}
+                </span>
+              </button>
+            )}
+            <div className="relative flex-1 sm:w-72">
+              <Search
+                size={14}
+                className="absolute top-1/2 -translate-y-1/2 start-3 text-[var(--foreground-muted)] pointer-events-none"
+              />
+              <input
+                type="search"
+                value={query}
+                onChange={(e) => setQuery(e.target.value)}
+                placeholder={tx('فیلتر عنوان تابلو یا مجموعه...', 'Filtrer les tableaux...', 'Filter artworks or series...')}
+                aria-label={tx('فیلتر گالری آثار', 'Filtrer les œuvres', 'Filter artworks')}
+                className="w-full ps-9 pe-3 py-1.5 rounded-xl bg-[var(--surface-card)] border border-[var(--border-subtle)] text-xs text-[var(--foreground)] focus:outline-none focus:border-[var(--primary)]"
+              />
+            </div>
           </div>
         </div>
 
@@ -257,6 +316,12 @@ function ArtworksVaultShowcaseInner({ artworks, commerceProducts = [], locale }:
                     {(art.gallery_images?.length || 0) > 0 && (
                       <span className="absolute bottom-2 end-2 px-2 py-0.5 rounded-md bg-black/70 text-white text-[10px] font-mono tabular-nums">
                         {art.gallery_images?.length}
+                      </span>
+                    )}
+                    {art.voice_messages && art.voice_messages.length > 0 && (
+                      <span className="absolute top-2 start-2 inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-amber-600/95 text-white text-[10px] font-bold shadow">
+                        <Mic size={10} />
+                        <span>{tx('صدای استاد', 'Voix', 'Voice')}</span>
                       </span>
                     )}
                   </div>

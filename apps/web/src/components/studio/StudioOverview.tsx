@@ -13,6 +13,7 @@ import {
   FolderPlus,
   KeyRound,
   Languages,
+  Mic,
   RefreshCw,
   Save,
   ShieldCheck,
@@ -24,6 +25,7 @@ import type { VideoTranscriptionProgressSnapshot } from '@/lib/video-transcripti
 export type StudioTabId =
   | 'overview'
   | 'create'
+  | 'artwork_voice'
   | 'enrich'
   | 'translations'
   | 'commerce'
@@ -103,6 +105,15 @@ export function StudioOverview({
             >
               <FilePlus2 size={18} />
               <span>ثبت و انتشار اثر جدید</span>
+            </button>
+
+            <button
+              type="button"
+              onClick={() => onNavigateTab('artwork_voice')}
+              className="min-h-[44px] inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl bg-amber-500/15 hover:bg-amber-500/25 border border-amber-500/40 text-amber-900 dark:text-amber-200 font-bold text-sm transition-colors"
+            >
+              <Mic size={17} className="text-amber-600 dark:text-amber-400" />
+              <span>ضبط پیام صوتی خط‌نقاشی‌ها (نامحدود)</span>
             </button>
 
             <button

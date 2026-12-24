@@ -22,6 +22,10 @@ export interface StoredWorkTranslation {
   body_markdown?: string;
   commentary_markdown?: string;
   verses?: TranslatedPoemVerse[];
+  stanzas?: string[][];
+  epigraph?: string | null;
+  signature?: string | null;
+  published_date_display?: string | null;
   provenance: 'editorial_verified' | 'glossary_locked_ai';
   updated_at: string;
 }

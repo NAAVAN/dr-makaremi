@@ -21,6 +21,7 @@ const MEDIA_SLOT_ENUM = z.enum([
   'article_or_exhibition_cover',
   'document_pdf',
   'audio_intro',
+  'artwork_voice_message',
   'video_asset',
 ]);
 
@@ -30,8 +31,8 @@ const UploadActionSchema = z.discriminatedUnion('action', [
     slot: MEDIA_SLOT_ENUM,
     fileName: z.string().min(1).max(260),
     mimeType: z.string().min(1).max(140),
-    totalBytes: z.number().int().positive().max(60 * 1024 * 1024),
-    originalSizeBytes: z.number().int().positive().max(100 * 1024 * 1024).optional(),
+    totalBytes: z.number().int().positive().max(500 * 1024 * 1024),
+    originalSizeBytes: z.number().int().positive().max(500 * 1024 * 1024).optional(),
     width: z.number().int().positive().max(20000).optional(),
     height: z.number().int().positive().max(20000).optional(),
     wasConvertedToWebP: z.boolean().optional(),
@@ -39,14 +40,14 @@ const UploadActionSchema = z.discriminatedUnion('action', [
   z.object({
     action: z.literal('chunk'),
     assetId: z.string().min(5).max(80),
-    chunkIndex: z.number().int().min(0).max(100),
+    chunkIndex: z.number().int().min(0).max(2000),
     chunkBase64: z.string().min(1).max(3_900_000),
   }),
   z.object({
     action: z.literal('complete'),
     assetId: z.string().min(5).max(80),
     slot: MEDIA_SLOT_ENUM,
-    expectedChunks: z.number().int().min(1).max(100),
+    expectedChunks: z.number().int().min(1).max(2000),
   }),
 ]);
 
@@ -57,7 +58,7 @@ const HEADERS = {
 };
 
 export async function POST(request: NextRequest) {
-  const rl = checkRateLimit(request, { windowMs: 60000, maxRequests: 180 }, 'studio_upload_post');
+  const rl = checkRateLimit(request, { windowMs: 60000, maxRequests: 600 }, 'studio_upload_post');
   if (!rl.allowed) return rl.response!;
 
   if (!isStudioRequestAuthorized(request)) {

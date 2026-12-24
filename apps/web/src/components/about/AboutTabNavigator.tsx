@@ -1,14 +1,13 @@
 'use client';
 
 import React, { Suspense, useEffect, useState } from 'react';
-import { useSearchParams } from 'next/navigation';
+import { useRouter, useSearchParams } from 'next/navigation';
 import {
   GraduationCap,
   Globe,
   Mic,
   FileCheck2,
   Film,
-  Mail,
   BookOpen,
 } from 'lucide-react';
 import type { Locale } from '@makaremi/shared';
@@ -25,17 +24,21 @@ const TAB_TO_SECTION: Record<string, string> = {
   references: 'human-rights-references',
   documentary: 'bio-documentary',
   conferences: 'conferences-archive',
-  contact: 'contact-section',
 };
 
 function AboutTabNavigatorInner({ locale, conferenceCount }: AboutTabNavigatorProps) {
   const isFa = locale === 'fa';
   const isFr = locale === 'fr';
+  const router = useRouter();
   const searchParams = useSearchParams();
   const [activeTab, setActiveTab] = useState<string>('cv');
 
   useEffect(() => {
     const tabParam = searchParams.get('tab')?.toLowerCase() || '';
+    if (tabParam === 'contact') {
+      router.replace(`/${locale}/contact`);
+      return;
+    }
     const sectionId = TAB_TO_SECTION[tabParam];
     if (sectionId) {
       setActiveTab(tabParam);
@@ -46,7 +49,7 @@ function AboutTabNavigatorInner({ locale, conferenceCount }: AboutTabNavigatorPr
         }, 120);
       }
     }
-  }, [searchParams]);
+  }, [searchParams, router, locale]);
 
   const items = [
     {
@@ -94,13 +97,6 @@ function AboutTabNavigatorInner({ locale, conferenceCount }: AboutTabNavigatorPr
         : isFr
           ? `6. Conférences (${conferenceCount})`
           : `6. Conferences & Symposia (${conferenceCount})`,
-    },
-    {
-      key: 'contact',
-      sectionId: 'contact-section',
-      icon: Mail,
-      iconColor: 'text-emerald-600',
-      label: isFa ? '۷. تماس با استاد' : isFr ? '7. Contact' : '7. Contact',
     },
   ];
 

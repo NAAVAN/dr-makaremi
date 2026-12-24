@@ -119,12 +119,25 @@ export async function GET(request: NextRequest) {
         poem.translations?.find((t) => t.languages_code.startsWith(locale)) ||
         poem.translations?.[0];
       markdown = `# ${trans?.title || poem.slug}\n\n`;
-      markdown += `**Author:** Dr. Hassan Makaremi\n\n`;
-      if (trans?.verses) {
+      markdown += `**Author:** Dr. Hassan Makaremi\n`;
+      if (trans?.published_date_display || poem.published_date_display) {
+        markdown += `**Published:** ${trans?.published_date_display || poem.published_date_display}\n`;
+      }
+      markdown += `\n`;
+      if (trans?.epigraph) {
+        markdown += `> ${trans.epigraph.replace(/\n/g, '\n> ')}\n\n`;
+      }
+      if (trans?.stanzas && trans.stanzas.length > 0) {
+        markdown += trans.stanzas.map((st) => st.join('\n')).join('\n\n');
+        markdown += '\n\n';
+      } else if (trans?.verses) {
         markdown += trans.verses
-          .map((v) => `${v.hemistich_a} ... ${v.hemistich_b || ''}`)
+          .flatMap((v) => [v.hemistich_a, v.hemistich_b].filter(Boolean))
           .join('\n');
         markdown += '\n\n';
+      }
+      if (trans?.signature || poem.signature) {
+        markdown += `— *${trans?.signature || poem.signature}*\n\n`;
       }
       if (trans?.commentary_markdown) {
         markdown += `## Commentary\n${trans.commentary_markdown}\n`;
@@ -323,6 +336,29 @@ export async function GET(request: NextRequest) {
               : 'human-rights';
       markdown += `- [${tr?.title || a.slug}](https://makaremi.com/${locale}/${pSeg}/articles/${a.slug}) (${a.published_at?.slice(0, 10) || ''})\n`;
     }
+  }
+
+  // 6.5 Dedicated Contact Page: /[locale]/contact
+  if (!markdown && segments.length === 2 && segments[1] === 'contact') {
+    markdown = [
+      `# Contact Dr. Hassan Makaremi (Paris) | تماس با استاد دکتر حسن مکارمی`,
+      ``,
+      `- **Canonical URL:** https://makaremi.com/${locale}/contact`,
+      `- **Official Email:** contact@makaremi.com`,
+      `- **Atelier & Office:** Paris, France`,
+      ``,
+      `## Inquiry Channels`,
+      `- **Academic Lectures, Psychoanalysis & Hafez Seminars:** mailto:contact@makaremi.com`,
+      `- **Calligraphy-Painting Exhibitions & Museum Loans:** mailto:contact@makaremi.com`,
+      `- **Original Artworks, Fine Art Prints & Books:** https://makaremi.com/${locale}/shop`,
+      `- **AI Research Assistant (Articles, Books, Poems, 555 Lectures):** https://makaremi.com/${locale}/assistant`,
+      ``,
+      `## Official Legal Notices (France / EU)`,
+      `- Mentions légales: https://makaremi.com/${locale}/legal/mentions-legales`,
+      `- Conditions Générales de Vente (CGV): https://makaremi.com/${locale}/legal/cgv`,
+      `- Privacy Policy (RGPD): https://makaremi.com/${locale}/legal/confidentialite`,
+      `- 14-Day Right of Withdrawal: https://makaremi.com/${locale}/legal/retractation`,
+    ].join('\n');
   }
 
   // 7. Books Catalogue fallback: /[locale]/books

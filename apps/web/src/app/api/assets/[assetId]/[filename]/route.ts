@@ -1,5 +1,11 @@
 import { NextRequest, NextResponse } from 'next/server';
-import { getStoredBinaryAsset } from '@/lib/studio/blob-storage';
+import {
+  createStoredBinaryAssetStream,
+  getStoredBinaryAsset,
+  getStoredBinaryAssetRange,
+} from '@/lib/studio/blob-storage';
+
+const STREAM_RANGE_WINDOW_BYTES = 4 * 1024 * 1024; // 4 MiB progressive window for open-ended Range requests
 
 function buildDispositionHeader(safeFileName: string, originalFileName: string): string {
   const encodedOriginal = encodeURIComponent(originalFileName || safeFileName);
@@ -45,12 +51,14 @@ export async function GET(
     return NextResponse.json({ ok: false, error: 'Asset not found' }, { status: 404 });
   }
 
+  const { meta } = metaCheck;
+
   // If promoted to Vercel Blob CDN, redirect seamlessly to global edge blob URL
-  if (metaCheck.meta.externalBlobUrl) {
-    return NextResponse.redirect(metaCheck.meta.externalBlobUrl, 307);
+  if (meta.externalBlobUrl) {
+    return NextResponse.redirect(meta.externalBlobUrl, 307);
   }
 
-  const etag = metaCheck.meta.sha256Hex ? `"${metaCheck.meta.sha256Hex}"` : null;
+  const etag = meta.sha256Hex ? `"${meta.sha256Hex}"` : null;
   const ifNoneMatch = request.headers.get('if-none-match');
   if (etag && ifNoneMatch === etag) {
     return new NextResponse(null, {
@@ -62,12 +70,6 @@ export async function GET(
     });
   }
 
-  const full = await getStoredBinaryAsset(assetId, true);
-  if (!full || !full.buffer) {
-    return NextResponse.json({ ok: false, error: 'Asset payload missing' }, { status: 404 });
-  }
-
-  const { meta, buffer } = full;
   const baseHeaders: Record<string, string> = {
     'Content-Type': meta.mimeType,
     'Content-Disposition': buildDispositionHeader(meta.safeFileName, meta.fileName),
@@ -77,37 +79,49 @@ export async function GET(
   };
   if (etag) baseHeaders.ETag = etag;
 
-  // Support HTTP byte-range requests for audio seeking & progressive PDF streaming
+  // Support HTTP byte-range requests for instant audio seeking & progressive streaming (reads ONLY overlapping chunks!)
   const rangeHeader = request.headers.get('range');
-  if (rangeHeader && rangeHeader.startsWith('bytes=')) {
+  if (rangeHeader && rangeHeader.startsWith('bytes=') && meta.totalBytes > 0) {
     const [startStr, endStr] = rangeHeader.replace('bytes=', '').split('-');
-    const start = Number.parseInt(startStr, 10);
-    const end = endStr ? Number.parseInt(endStr, 10) : buffer.length - 1;
+    const parsedStart = Number.parseInt(startStr, 10);
+    const start = Number.isFinite(parsedStart) && parsedStart >= 0 ? parsedStart : 0;
+    const requestedEnd = endStr ? Number.parseInt(endStr, 10) : NaN;
+    const end = Number.isFinite(requestedEnd)
+      ? Math.min(meta.totalBytes - 1, requestedEnd)
+      : Math.min(meta.totalBytes - 1, start + STREAM_RANGE_WINDOW_BYTES - 1);
 
-    if (
-      Number.isFinite(start) &&
-      Number.isFinite(end) &&
-      start >= 0 &&
-      end >= start &&
-      end < buffer.length
-    ) {
-      const slice = buffer.subarray(start, end + 1);
-      return new NextResponse(new Uint8Array(slice), {
-        status: 206,
+    if (start >= meta.totalBytes || end < start) {
+      return new NextResponse(null, {
+        status: 416,
         headers: {
-          ...baseHeaders,
-          'Content-Range': `bytes ${start}-${end}/${buffer.length}`,
-          'Content-Length': String(slice.length),
+          'Content-Range': `bytes */${meta.totalBytes}`,
         },
       });
     }
+
+    const slice = await getStoredBinaryAssetRange(assetId, meta, start, end);
+    if (!slice) {
+      return NextResponse.json({ ok: false, error: 'Asset range missing' }, { status: 404 });
+    }
+
+    const actualEnd = start + slice.length - 1;
+    return new NextResponse(new Uint8Array(slice), {
+      status: 206,
+      headers: {
+        ...baseHeaders,
+        'Content-Range': `bytes ${start}-${actualEnd}/${meta.totalBytes}`,
+        'Content-Length': String(slice.length),
+      },
+    });
   }
 
-  return new NextResponse(new Uint8Array(buffer), {
+  // Stream full 200 OK chunk-by-chunk (supports multi-hour audio files without RAM spikes)
+  const stream = createStoredBinaryAssetStream(assetId, meta);
+  return new NextResponse(stream, {
     status: 200,
     headers: {
       ...baseHeaders,
-      'Content-Length': String(buffer.length),
+      'Content-Length': String(meta.totalBytes),
     },
   });
 }

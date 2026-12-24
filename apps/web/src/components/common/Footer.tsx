@@ -68,7 +68,7 @@ export function Footer({ locale }: FooterProps) {
                 href={`/${locale}/articles`}
                 className="hover:text-[var(--primary)] transition-colors font-semibold"
               >
-                {isFa ? 'خبر، بلاگ و آرشیو ۴۰۴ مقاله' : isFr ? 'Actualités & 404 Articles' : 'News & All 404 Articles'}
+                {isFa ? 'خبر و بلاگ (۴۰۴ مقاله و گزارش)' : isFr ? 'Actualités & Blog (404)' : 'News & Blog (404)'}
               </Link>
             </li>
             <li>
@@ -81,10 +81,18 @@ export function Footer({ locale }: FooterProps) {
             </li>
             <li>
               <Link
+                href={`/${locale}/poetry`}
+                className="hover:text-rose-600 transition-colors font-semibold"
+              >
+                {isFa ? 'دفتر مستقل اشعار (۳۰۰ شعر)' : isFr ? 'Poèmes (300)' : 'Poems Archive (300)'}
+              </Link>
+            </li>
+            <li>
+              <Link
                 href={`/${locale}/hafez`}
                 className="hover:text-amber-600 transition-colors font-semibold"
               >
-                {isFa ? 'قطب حافظ‌پژوهی (دیگرشنیدن حافظ)' : isFr ? 'Études sur Hafez' : 'Hafezology Hub'}
+                {isFa ? 'قطب مستقل حافظ‌پژوهی' : isFr ? 'Études sur Hafez' : 'Hafezology Hub'}
               </Link>
             </li>
             <li>
@@ -127,22 +135,17 @@ export function Footer({ locale }: FooterProps) {
             </li>
             <li>
               <Link href={`/${locale}/books`} className="hover:text-[var(--primary)] transition-colors font-semibold">
-                {isFa ? 'تالار کتاب‌های سه‌بعدی و ورق‌خور' : isFr ? 'Bibliothèque 3D Interactive' : '3D Books & Page-Flip Reader'}
+                {isFa ? 'تالار ۳۵ کتاب سه‌بعدی و ورق‌خور' : isFr ? 'Bibliothèque 3D (35 Livres)' : '35 Books & 3D Reader'}
               </Link>
             </li>
             <li>
               <Link href={`/${locale}/gallery`} className="hover:text-[var(--color-art)] transition-colors">
-                {isFa ? 'گالری‌ها (۲۹ سری) و ۲۷ نمایشگاه جهانی' : isFr ? 'Galeries (29) & 27 Expositions' : 'Galleries (29) & 27 Exhibitions'}
-              </Link>
-            </li>
-            <li>
-              <Link href={`/${locale}/poetry`} className="hover:text-[var(--primary)] transition-colors">
-                {isFa ? 'دفتر ۳۰۰ شعر و شعر و تصویر' : isFr ? '300 Poèmes & Image' : '300 Poems & Synchronised Art'}
+                {isFa ? 'گالری خط‌نقاشی (۲۹ سری) و ۲۷ نمایشگاه' : isFr ? 'Galeries (29) & 27 Expositions' : 'Galleries (29) & 27 Exhibitions'}
               </Link>
             </li>
             <li>
               <Link href={`/${locale}/media`} className="hover:text-[var(--color-strategy)] transition-colors">
-                {isFa ? 'آرشیو ۲۶۱ فیلم، سخنرانی و مستند' : isFr ? '261 Vidéos & Conférences' : '261 Video Series & Lectures'}
+                {isFa ? 'آرشیو ۵۷۰ فیلم، سخنرانی و مستند' : isFr ? '570 Vidéos & Conférences' : '570 Video Series & Lectures'}
               </Link>
             </li>
             <li>
@@ -151,8 +154,8 @@ export function Footer({ locale }: FooterProps) {
               </Link>
             </li>
             <li>
-              <Link href={`/${locale}/about?tab=contact`} className="hover:text-[var(--primary)] transition-colors">
-                {isFa ? 'تماس با استاد و دعوت‌های علمی' : isFr ? 'Contact & Mentions Légales' : 'Contact Dr. Makaremi'}
+              <Link href={`/${locale}/contact`} className="hover:text-[var(--primary)] transition-colors font-semibold">
+                {isFa ? 'تماس با استاد (صفحه مستقل پاریس)' : isFr ? 'Contact (Paris)' : 'Contact Dr. Makaremi'}
               </Link>
             </li>
           </ul>

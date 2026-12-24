@@ -95,9 +95,28 @@ export const MEDIA_UPLOAD_POLICIES: Record<MediaSlotKey, MediaUploadPolicy> = {
     allowedExtensions: ['mp3', 'm4a', 'wav', 'webm', 'ogg'],
     allowedMimeTypes: ['audio/mpeg', 'audio/mp4', 'audio/x-m4a', 'audio/wav', 'audio/webm', 'audio/ogg'],
     acceptAttr: '.mp3,.m4a,.wav,.webm,.ogg,audio/*',
-    maxBytes: 15 * 1024 * 1024,
-    maxSizeLabelFa: 'حداکثر ۱۵ مگابایت (معادل حدود ۱۵ دقیقه صدای استاندارد)',
-    preferredStandardFa: 'مدت ۱ تا ۳ دقیقه در محیط آرام، فرمت MP3 یا M4A (یا ضبط مستقیم میکروفون در همین باکس)',
+    maxBytes: 250 * 1024 * 1024,
+    maxSizeLabelFa: 'بدون محدودیت زمانی (تا ۲۵۰ مگابایت / بیش از ۱۷ ساعت صوت فشرده)',
+    preferredStandardFa: 'ضبط مستقیم با میکروفون در همین پیشخوان یا بارگذاری MP3 / M4A / WebM / WAV',
+    autoConvertToWebP: false,
+  },
+  artwork_voice_message: {
+    slot: 'artwork_voice_message',
+    titleFa: 'پیام صوتی استاد برای خط‌نقاشی (بدون محدودیت زمانی)',
+    allowedExtensions: ['webm', 'mp4', 'm4a', 'mp3', 'ogg', 'wav'],
+    allowedMimeTypes: [
+      'audio/webm',
+      'audio/mp4',
+      'audio/x-m4a',
+      'audio/mpeg',
+      'audio/ogg',
+      'audio/wav',
+      'video/mp4',
+    ],
+    acceptAttr: '.webm,.mp4,.m4a,.mp3,.ogg,.wav,audio/*',
+    maxBytes: 500 * 1024 * 1024,
+    maxSizeLabelFa: 'بدون محدودیت زمانی (تا ۵۰۰ مگابایت روی سرور داخلی / تا ۵ ترابایت روی Vercel Blob)',
+    preferredStandardFa: 'ضبط مستقیم در استودیو صدای پیشخوان (با توقف/ادامه و ذخیره خودکار اضطراری) یا آپلود فایل صوتی',
     autoConvertToWebP: false,
   },
   video_asset: {
@@ -292,21 +311,37 @@ export async function uploadBlobChunkedToStudio(input: {
       const sliceBuf = await input.blob.slice(start, end).arrayBuffer();
       const chunkBase64 = arrayBufferToBase64(sliceBuf);
 
-      const chunkRes = await fetch('/api/studio/upload', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          action: 'chunk',
-          assetId,
-          chunkIndex: idx,
-          chunkBase64,
-        }),
-      });
-      const chunkData = await chunkRes.json().catch(() => null);
-      if (!chunkRes.ok || !chunkData?.ok) {
+      let chunkSucceeded = false;
+      let lastChunkError = '';
+      for (let attempt = 0; attempt < 3; attempt++) {
+        try {
+          const chunkRes = await fetch('/api/studio/upload', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+              action: 'chunk',
+              assetId,
+              chunkIndex: idx,
+              chunkBase64,
+            }),
+          });
+          const chunkData = await chunkRes.json().catch(() => null);
+          if (chunkRes.ok && chunkData?.ok) {
+            chunkSucceeded = true;
+            break;
+          }
+          lastChunkError = chunkData?.error || `خطای HTTP ${chunkRes.status}`;
+        } catch (err) {
+          lastChunkError = err instanceof Error ? err.message : 'اختلال موقت شبکه';
+        }
+        if (attempt < 2) {
+          await new Promise((r) => setTimeout(r, 700 * (attempt + 1)));
+        }
+      }
+      if (!chunkSucceeded) {
         return {
           ok: false,
-          error: chunkData?.error || `ارسال قطعهٔ ${idx + 1} از ${totalChunks} با خطا مواجه شد.`,
+          error: lastChunkError || `ارسال قطعهٔ ${idx + 1} از ${totalChunks} با خطا مواجه شد.`,
         };
       }
       const pct = Math.min(94, Math.round(10 + ((idx + 1) / totalChunks) * 82));
@@ -339,6 +374,96 @@ export async function uploadBlobChunkedToStudio(input: {
       error: err instanceof Error ? err.message : 'خطای شبکه هنگام بارگذاری تکه‌تکهٔ فایل.',
     };
   }
+}
+
+/**
+ * Dual-Tier Unlimited Audio Uploader:
+ * - Tier 1 (Primary when BLOB_READ_WRITE_TOKEN is active): Direct multipart upload to Vercel Blob CDN (up to 5 TB).
+ * - Tier 2 (Immediate fallback with zero extra config): Chunked 2 MiB streaming upload to Neon Postgres / local FS (up to 500 MB / ~35h speech).
+ */
+export async function uploadAudioUnlimitedToStudio(input: {
+  blob: Blob;
+  slot?: MediaSlotKey;
+  fileName: string;
+  mimeType: string;
+  onProgress?: (percent: number, stageLabel?: string) => void;
+}): Promise<
+  | { ok: true; asset: StudioStandardisedAsset; storageTier: 'vercel_blob' | 'neon_chunks' | 'local_fs' }
+  | { ok: false; error: string }
+> {
+  const slot: MediaSlotKey = input.slot || 'artwork_voice_message';
+  const totalBytes = input.blob.size;
+  if (totalBytes === 0) {
+    return { ok: false, error: 'فایل صوتی خالی است (۰ بایت).' };
+  }
+
+  try {
+    input.onProgress?.(3, 'بررسی زیرساخت ذخیره‌سازی ابری...');
+    const probeRes = await fetch('/api/studio/audio-upload-token', {
+      method: 'GET',
+      cache: 'no-store',
+    }).catch(() => null);
+    const probeJson = probeRes && probeRes.ok ? await probeRes.json().catch(() => null) : null;
+
+    if (probeJson?.ok && probeJson?.enabled) {
+      try {
+        input.onProgress?.(8, 'ارسال مستقیم چندبخشی به Vercel Blob CDN...');
+        const { upload } = await import('@vercel/blob/client');
+        const safeStem = input.fileName
+          .replace(/[^\w.-]+/g, '-')
+          .replace(/-+/g, '-')
+          .slice(0, 60) || 'voice-message.webm';
+        const pathname = `studio/voice/${Date.now().toString(36)}-${safeStem}`;
+        const blobResult = await upload(pathname, input.blob, {
+          access: 'public',
+          handleUploadUrl: '/api/studio/audio-upload-token',
+          multipart: totalBytes > 5 * 1024 * 1024,
+          contentType: input.mimeType || 'audio/webm',
+          onUploadProgress: (ev) => {
+            if (typeof ev?.percentage === 'number') {
+              input.onProgress?.(Math.min(99, Math.max(10, Math.round(ev.percentage))), 'در حال ارسال به CDN جهانی...');
+            }
+          },
+        });
+        input.onProgress?.(100, 'ذخیره در Vercel Blob CDN تکمیل شد.');
+        const asset: StudioStandardisedAsset = {
+          url: blobResult.url,
+          dataUrl: blobResult.url,
+          storageBackend: 'vercel_blob',
+          slot,
+          fileName: input.fileName,
+          mimeType: input.mimeType || blobResult.contentType || 'audio/webm',
+          sizeBytes: totalBytes,
+          originalSizeBytes: totalBytes,
+          wasConvertedToWebP: false,
+        };
+        return { ok: true, asset, storageTier: 'vercel_blob' };
+      } catch {
+        // Fall through cleanly to Tier 2 chunked storage if direct blob upload fails
+        input.onProgress?.(8, 'انتقال خودکار به مسیر ذخیره‌سازی تکه‌تکهٔ سرور...');
+      }
+    }
+  } catch {
+    // Fall through to Tier 2
+  }
+
+  const tier2 = await uploadBlobChunkedToStudio({
+    blob: input.blob,
+    slot,
+    fileName: input.fileName,
+    mimeType: input.mimeType,
+    originalSizeBytes: totalBytes,
+    wasConvertedToWebP: false,
+    onProgress: (pct) => input.onProgress?.(pct, 'ارسال تکه‌تکهٔ امن به مخزن سرور...'),
+  });
+  if (!tier2.ok) return tier2;
+
+  const backend = tier2.asset.storageBackend === 'vercel_blob'
+    ? 'vercel_blob'
+    : tier2.asset.storageBackend === 'local_fs'
+      ? 'local_fs'
+      : 'neon_chunks';
+  return { ok: true, asset: tier2.asset, storageTier: backend };
 }
 
 /**
@@ -507,7 +632,11 @@ export function validateDataUrlServerSide(
     };
   }
 
-  if (/^https:\/\/[a-z0-9.-]*\.public\.blob\.vercel-storage\.com\/studio\/ast_[a-zA-Z0-9_]+\//i.test(trimmed)) {
+  if (
+    /^https:\/\/[a-z0-9.-]*\.public\.blob\.vercel-storage\.com\/studio\/(?:ast_[a-zA-Z0-9_]+|voice)\//i.test(
+      trimmed
+    )
+  ) {
     return {
       ok: true,
       mimeType: policy.allowedMimeTypes[0] || 'application/octet-stream',

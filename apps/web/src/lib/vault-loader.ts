@@ -8,11 +8,13 @@ import type {
   Exhibition,
   Poem,
   VideoSpeech,
+  VideoSpokenLanguage,
   VideoTranscriptRecord,
   VideoHealthManifest,
   ArchivePage,
   MediaAsset,
 } from '@makaremi/shared';
+import type { PoemStanzaOverlayEntry } from './poetry/stanzas';
 
 function resolveDataSubdir(
   subdir: 'vault' | 'translations' | 'transcripts' | 'curator-overlays' | 'commerce'
@@ -195,6 +197,24 @@ export function loadChannelOverlayVideos(): VideoSpeech[] {
 
 export function loadYoutubePlaylistSeriesMap(): Record<string, string> {
   return readOverlayJson<Record<string, string>>('youtube-playlist-series-map.json', {});
+}
+
+export function loadPoemsStanzasOverlay(): Record<string, PoemStanzaOverlayEntry> {
+  return readOverlayJson<Record<string, PoemStanzaOverlayEntry>>('poems-stanzas-overlay.json', {});
+}
+
+export interface VideoLanguagesOverlay {
+  version?: string;
+  counts?: Record<string, number>;
+  byYoutubeId: Record<string, VideoSpokenLanguage>;
+  bySlug: Record<string, VideoSpokenLanguage>;
+}
+
+export function loadVideoLanguagesOverlay(): VideoLanguagesOverlay {
+  return readOverlayJson<VideoLanguagesOverlay>('video-languages-overlay.json', {
+    byYoutubeId: {},
+    bySlug: {},
+  });
 }
 
 export function loadVaultArtworks(): Artwork[] {
