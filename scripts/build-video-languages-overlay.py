@@ -13,6 +13,7 @@ ROOT = pathlib.Path(__file__).resolve().parent.parent
 VAULT_VIDEOS = ROOT / "packages/shared/src/data/vault/videos.json"
 CHANNEL_VIDEOS = ROOT / "packages/shared/src/data/curator-overlays/youtube-channel-videos.json"
 TRANSCRIPTS = ROOT / "packages/shared/src/data/transcripts/videos.json"
+TRUE_LANG_MANIFEST = ROOT / "packages/shared/src/data/transcripts/video-true-language-manifest.json"
 OUT_PATH = ROOT / "packages/shared/src/data/curator-overlays/video-languages-overlay.json"
 
 FR_STOPWORDS = {
@@ -96,6 +97,17 @@ def main():
     v_ch = v_ch_raw.get("videos", v_ch_raw) if isinstance(v_ch_raw, dict) else v_ch_raw
     t_raw = json.loads(TRANSCRIPTS.read_text(encoding="utf-8"))
     t_map = t_raw.get("transcripts", t_raw)
+    manifest_videos = {}
+    if TRUE_LANG_MANIFEST.exists():
+        manifest_videos = json.loads(TRUE_LANG_MANIFEST.read_text(encoding="utf-8")).get("videos", {})
+
+    def map_to_ui_lang(raw_lang: str | None) -> str | None:
+        if raw_lang in ("fa", "fr", "en", "bilingual"):
+            return raw_lang
+        if raw_lang in ("es", "ru", "de", "it"):
+            # International non-Persian talks (Spanish/Russian UNESCO/Novgorod) map to 'bilingual' (international/multilingual) or 'en'
+            return "bilingual"
+        return None
 
     by_youtube_id: dict[str, str] = {}
     by_slug: dict[str, str] = {}
@@ -110,11 +122,22 @@ def main():
         dedupe_key = yt or slug
 
         lang: str | None = None
-        if yt and yt in MANUAL_SPOKEN_OVERRIDES:
+        # Priority 1: Stage 1 YouTube-verified true spoken language manifest (NEVER fooled by forced-Persian gibberish!)
+        if yt and yt in manifest_videos:
+            m_entry = manifest_videos[yt]
+            m_lang = map_to_ui_lang(m_entry.get("trueLang"))
+            if m_lang:
+                lang = m_lang
+        # Priority 2: Re-transcribed true language record in transcripts/videos.json
+        if not lang and yt and yt in t_map and isinstance(t_map[yt], dict) and t_map[yt].get("retranscribedTrueLang"):
+            lang = map_to_ui_lang(t_map[yt].get("sourceLang"))
+        # Priority 3: Verified manual overrides
+        if not lang and yt and yt in MANUAL_SPOKEN_OVERRIDES:
             lang = MANUAL_SPOKEN_OVERRIDES[yt]
-        elif slug in MANUAL_SPOKEN_OVERRIDES:
+        elif not lang and slug in MANUAL_SPOKEN_OVERRIDES:
             lang = MANUAL_SPOKEN_OVERRIDES[slug]
-        else:
+        # Priority 4: Transcript / title heuristic fallback
+        if not lang:
             tr = (t_map.get(yt) if yt else None) or t_map.get(slug)
             t_text = (tr.get("transcriptMarkdown") or "")[:4000] if isinstance(tr, dict) else ""
             detected, is_bi = classify_text(t_text)

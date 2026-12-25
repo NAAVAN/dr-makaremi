@@ -34,5 +34,35 @@
     "slug": "exposition-hassan-makaremi-mairie-d-or-10nordvf9va",
     "reason": "no_speech_or_music_only (37 chars)",
     "checkedAt": "2026-12-03T07:01:00.391996+00:00"
+  },
+  "Xf5jaOFsmwU": {
+    "youtubeVideoId": "Xf5jaOFsmwU",
+    "slug": "white-paradis-of-alpes-xf5jaofsmwu",
+    "reason": "instrumental_music_only: Instrumental/music video with Whisper hallucinations",
+    "checkedAt": "2026-12-25T09:35:12.893168+00:00"
+  },
+  "LQBOZXWu7Ns": {
+    "youtubeVideoId": "LQBOZXWu7Ns",
+    "slug": "piano-a-quatre-mains-pendant-la-soiree-lqbozxwu7ns",
+    "reason": "instrumental_music_only: Instrumental/music video with Whisper hallucinations",
+    "checkedAt": "2026-12-25T09:35:12.893261+00:00"
+  },
+  "E_xeZRvMAHw": {
+    "youtubeVideoId": "E_xeZRvMAHw",
+    "slug": "some-minutes-with-damavand-the-nice-da-exezrvmahw",
+    "reason": "instrumental_music_only: Instrumental/music video with Whisper hallucinations",
+    "checkedAt": "2026-12-25T09:35:12.893287+00:00"
+  },
+  "xXMAzbCW5Mc": {
+    "youtubeVideoId": "xXMAzbCW5Mc",
+    "slug": "mozart-oboe-concerto-adagio-non-troppo-xxmazbcw5mc",
+    "reason": "instrumental_music_only: Instrumental/music video with Whisper hallucinations",
+    "checkedAt": "2026-12-25T09:35:12.893311+00:00"
+  },
+  "3NycM9lYdRI": {
+    "youtubeVideoId": "3NycM9lYdRI",
+    "slug": "relaxing-piano-music-romantic-music-be-3nycm9lydri",
+    "reason": "instrumental_music_only: Instrumental/music video with Whisper hallucinations",
+    "checkedAt": "2026-12-25T09:35:12.893820+00:00"
   }
 }

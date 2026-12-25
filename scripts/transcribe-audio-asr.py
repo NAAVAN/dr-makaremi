@@ -20,6 +20,7 @@ Features:
 """
 
 import argparse
+import base64
 import html
 import json
 import os
@@ -162,8 +163,26 @@ def build_glossary_prompt(lang: str) -> str:
             "Conférence du Dr Hassan Makaremi : psychanalyse lacanienne, Jacques Lacan, "
             "Françoise Dolto, Gérard Pommier, Écouter autrement, Opération Nom-du-Père, "
             "État limite, Nœud borroméen, Le Symbolique, L'Imaginaire, Le Réel, "
-            "Hafez de Chiraz, Terre culturelle de l'Iran, calligraphie persane, LDDHI, Khavaran."
+            "Hafez de Chiraz, Terre culturelle de l'Iran, calligraphie persane, UNESCO, LDDHI, Khavaran."
         )
+    if lang == "en":
+        return (
+            "Lecture featuring Dr. Hassan Makaremi: Persian calligraphy, Nasta'liq, Shekasteh, "
+            "UNESCO cultural diversity, Hafez of Shiraz, Michael Barry, Lacanian psychoanalysis, "
+            "Jacques Lacan, Iranian cultural heritage, human rights, LDDHI, Geneva."
+        )
+    if lang == "es":
+        return (
+            "Conferencia sobre la caligrafía persa y el cine iraní con el Dr. Hassan Makaremi, "
+            "UNESCO, Hafez de Shiraz, arte y cultura iraní."
+        )
+    if lang == "ru":
+        return (
+            "Международная выставка каллиграфии, персидская каллиграфия, Хасан Макареми, "
+            "Музей современной каллиграфии в Москве, Великий Новгород."
+        )
+    if lang in ("auto", "bilingual"):
+        return ""
     return (
         "سخنرانی دکتر حسن مکارمی: سلامی چو بوی خوش آشنایی، در روان‌پژوهی، نگاه روان‌کاو، "
         "روان‌کاوی لکانی، ژاک لکان، فروید، فرانسواز دولتو، ژرار پومیه، دگرشنیدن، "
@@ -613,6 +632,44 @@ def post_multipart_transcription(endpoint_url: str, api_key: str, fields: dict, 
             raise RuntimeError(f"HTTP {e.code}: {err_body[:300]}")
 
 
+WHISPER_LANG_MAP = {
+    "persian": "fa",
+    "farsi": "fa",
+    "fa": "fa",
+    "french": "fr",
+    "fr": "fr",
+    "english": "en",
+    "en": "en",
+    "spanish": "es",
+    "es": "es",
+    "russian": "ru",
+    "ru": "ru",
+    "german": "de",
+    "de": "de",
+    "arabic": "ar",
+    "ar": "ar",
+}
+
+
+def is_hallucinated_segment(seg: dict) -> bool:
+    """Drops Whisper music/silence hallucinations & looping repetition segments using verbose_json metrics."""
+    no_speech = float(seg.get("no_speech_prob") or 0.0)
+    comp_ratio = float(seg.get("compression_ratio") or 1.0)
+    avg_logprob = float(seg.get("avg_logprob") or 0.0)
+    if no_speech > 0.78:
+        return True
+    if comp_ratio > 2.45:
+        return True
+    if avg_logprob < -1.25 and no_speech > 0.45:
+        return True
+    txt = str(seg.get("text") or "").strip()
+    if not txt:
+        return True
+    if re.fullmatch(r"[\s\[\(\]\)\.,!،؟…\-]*(?:music|musique|applause|موسیقی|موزیک|تشویق)[\s\[\(\]\)\.,!،؟…\-]*", txt, re.I):
+        return True
+    return False
+
+
 def transcribe_via_cloud_api(
     provider: str,
     model_name: str,
@@ -626,24 +683,38 @@ def transcribe_via_cloud_api(
         if provider == "groq"
         else "https://api.openai.com/v1/audio/transcriptions"
     )
-    chunks, total_dur = slice_audio_to_mp3_chunks(raw_audio, work_dir, chunk_sec=1500)
+    # For bilingual/auto-detect videos, use shorter 300s (5-min) chunks so each speaker/language switch is detected cleanly!
+    is_auto = lang in ("auto", "bilingual")
+    chunk_sec = 300 if is_auto else 1500
+    chunks, total_dur = slice_audio_to_mp3_chunks(raw_audio, work_dir, chunk_sec=chunk_sec)
     all_segments = []
+    detected_langs: list[str] = []
 
     for offset_sec, mp3_path in chunks:
         resp_fmt = "verbose_json" if (provider == "groq" or model_name == "whisper-1") else "json"
-        fields = {
+        fields: dict = {
             "model": model_name,
-            "language": lang if lang in ("fa", "fr", "en") else "fa",
             "response_format": resp_fmt,
             "temperature": "0",
-            "prompt": build_glossary_prompt(lang),
         }
+        # CRITICAL: NEVER force language="fa" when lang is auto/bilingual!
+        if lang in ("fa", "fr", "en", "es", "ru", "de"):
+            fields["language"] = lang
+            prompt_txt = build_glossary_prompt(lang)
+            if prompt_txt:
+                fields["prompt"] = prompt_txt
+
         data = post_multipart_transcription(endpoint, api_key, fields, mp3_path)
+        chunk_lang_raw = str(data.get("language") or lang or "").lower().strip()
+        chunk_lang = WHISPER_LANG_MAP.get(chunk_lang_raw, lang if lang not in ("auto", "bilingual") else "fa")
+        detected_langs.append(chunk_lang)
 
         raw_segs = data.get("segments")
         if isinstance(raw_segs, list) and len(raw_segs) > 0:
             for s in raw_segs:
-                txt = normalize_persian(s.get("text", "")) if lang == "fa" else str(s.get("text", "")).strip()
+                if is_hallucinated_segment(s):
+                    continue
+                txt = normalize_persian(s.get("text", "")) if chunk_lang == "fa" else str(s.get("text", "")).strip()
                 if txt:
                     all_segments.append(
                         {
@@ -655,16 +726,165 @@ def transcribe_via_cloud_api(
         else:
             full_text = str(data.get("text", "")).strip()
             if full_text:
-                txt = normalize_persian(full_text) if lang == "fa" else full_text
+                txt = normalize_persian(full_text) if chunk_lang == "fa" else full_text
                 all_segments.append(
                     {
                         "startSec": round(offset_sec, 2),
-                        "endSec": round(offset_sec + min(1500.0, max(1.0, total_dur - offset_sec)), 2),
+                        "endSec": round(offset_sec + min(float(chunk_sec), max(1.0, total_dur - offset_sec)), 2),
                         "text": txt,
                     }
                 )
 
-    return all_segments, total_dur
+    return all_segments, total_dur, detected_langs
+
+
+def transcribe_via_gemini_audio(
+    model_name: str,
+    api_key: str,
+    raw_audio: Path,
+    hint_lang: str,
+    work_dir: Path,
+):
+    """
+    Native multimodal audio transcription via Gemini 2.5 Flash:
+      - Zero forced-language distortion: transcribes each spoken utterance in its TRUE language
+        (French, English, Spanish, Russian, Persian, or Bilingual code-switching).
+      - Built-in instrumental/music rejection (returns music_only + empty segments).
+      - Uses 480s (8-min) 32kbps MP3 chunks (~1.9 MB each) so per-segment timestamps stay sharp.
+    """
+    chunk_sec = 480
+    chunks, total_dur = slice_audio_to_mp3_chunks(raw_audio, work_dir, chunk_sec=chunk_sec)
+    endpoint = f"https://generativelanguage.googleapis.com/v1beta/models/{model_name}:generateContent?key={api_key}"
+
+    all_segments = []
+    detected_langs: list[str] = []
+
+    hint_note = (
+        f"Metadata suggests the primary language may be '{hint_lang}', but ALWAYS trust the ACTUAL audio you hear."
+        if hint_lang in ("fr", "en", "es", "ru", "fa")
+        else "This recording may be French, English, Spanish, Russian, Persian, or bilingual code-switching. ALWAYS transcribe each segment in the EXACT language actually spoken in the audio."
+    )
+
+    sys_prompt = (
+        "You are an ultra-accurate verbatim scholarly audio transcriber for Dr. Hassan Makaremi's international archive "
+        "(Paris, UNESCO, Moscow Museum of Modern Calligraphy, Sorbonne, Lacanian psychoanalysis, Hafez of Shiraz, LDDHI).\n"
+        f"{hint_note}\n"
+        "STRICT RULES:\n"
+        "1. NEVER transliterate French, English, Spanish, or Russian speech into Persian/Arabic script. Write every utterance in its true native script and orthography.\n"
+        "2. For Persian speech: use accurate standard Persian spelling, ZWNJ (می‌، نمی‌، ‌ها), and Dr. Makaremi's terminology "
+        "(دکتر حسن مکارمی، ژاک لکان، روان‌کاوی، دگرشنیدن، فرانسواز دولتو، ژرار پومیه، حافظ شیرازی، سرزمین فرهنگی ایران، خاوران، دادخواهی) while preserving his warm natural spoken phrasing.\n"
+        "3. For French/English/Spanish/Russian speech: spell proper names accurately (Hassan Makaremi, Jacques Lacan, Hafez de Chiraz, Françoise Dolto, Gérard Pommier, Michael Barry, UNESCO, Mina Rad, Nahideh Anzalichi, Association Culture Libre, LDDHI).\n"
+        "4. If the chunk is ONLY instrumental music, applause, or silence with NO intelligible human speech, return {\"detectedLanguage\": \"music_only\", \"segments\": []}.\n"
+        "5. Break speech into natural 8-to-25 second segments with accurate integer `startSec` and `endSec` offsets relative to the START of this audio clip (starting at 0).\n"
+        "6. Output STRICT JSON matching: {\"detectedLanguage\": \"fr|en|fa|es|ru|bilingual|music_only\", \"segments\": [{\"startSec\": 0, \"endSec\": 15, \"text\": \"...\"}]}"
+    )
+
+    for offset_sec, mp3_path in chunks:
+        chunk_dur = get_audio_duration_sec(mp3_path) or float(chunk_sec)
+        b64_audio = base64.b64encode(mp3_path.read_bytes()).decode("ascii")
+        payload = {
+            "system_instruction": {"parts": [{"text": sys_prompt}]},
+            "contents": [
+                {
+                    "role": "user",
+                    "parts": [
+                        {"inline_data": {"mime_type": "audio/mp3", "data": b64_audio}},
+                        {
+                            "text": (
+                                f"Transcribe this {int(round(chunk_dur))}-second audio clip verbatim with accurate "
+                                "relative startSec/endSec timestamps (0 to clip duration) as JSON."
+                            )
+                        },
+                    ],
+                }
+            ],
+            "generationConfig": {
+                "temperature": 0.0,
+                "responseMimeType": "application/json",
+                "thinkingConfig": {"thinkingLevel": "MINIMAL"},
+            },
+        }
+        raw_body = json.dumps(payload, ensure_ascii=False).encode("utf-8")
+
+        data = None
+        for attempt in range(4):
+            req = urllib.request.Request(
+                endpoint,
+                data=raw_body,
+                method="POST",
+                headers={"Content-Type": "application/json; charset=utf-8"},
+            )
+            try:
+                with urllib.request.urlopen(req, timeout=240) as resp:
+                    resp_json = json.loads(resp.read().decode("utf-8"))
+                cands = resp_json.get("candidates") or []
+                if not cands:
+                    raise RuntimeError("Empty Gemini audio candidates")
+                txt_out = cands[0]["content"]["parts"][0]["text"]
+                data = json.loads(txt_out)
+                break
+            except urllib.error.HTTPError as e:
+                err_body = e.read().decode("utf-8", errors="ignore")
+                if e.code == 429:
+                    wait = 10 * (attempt + 1)
+                    if attempt >= 3:
+                        raise CloudQuotaExhaustedError(f"Gemini audio 429: {err_body[:260]}")
+                    print(f"  [Gemini 429] pausing {wait}s before retry {attempt+1}/3...", flush=True)
+                    time.sleep(wait)
+                    continue
+                if e.code in (401, 403, 404):
+                    raise CloudQuotaExhaustedError(f"Gemini audio auth/model {e.code}: {err_body[:260]}")
+                if e.code >= 500 and attempt < 3:
+                    time.sleep(5 * (attempt + 1))
+                    continue
+                raise RuntimeError(f"Gemini audio HTTP {e.code}: {err_body[:260]}")
+            except json.JSONDecodeError as je:
+                if attempt < 2:
+                    time.sleep(2)
+                    continue
+                raise RuntimeError(f"Gemini audio invalid JSON: {je}")
+
+        if not isinstance(data, dict):
+            continue
+
+        det = str(data.get("detectedLanguage") or "").lower().strip()
+        if det == "music_only":
+            continue
+        mapped_lang = WHISPER_LANG_MAP.get(det, det if det == "bilingual" else "")
+        if mapped_lang:
+            detected_langs.append(mapped_lang)
+
+        raw_segs = data.get("segments") or []
+        prev_end = 0.0
+        for s in raw_segs:
+            if not isinstance(s, dict):
+                continue
+            txt = str(s.get("text") or "").strip()
+            if not txt:
+                continue
+            if re.fullmatch(r"[\s\[\(\]\)\.,!،؟…\-]*(?:music|musique|applause|silence|موسیقی|موزیک|سکوت)[\s\[\(\]\)\.,!،؟…\-]*", txt, re.I):
+                continue
+            if re.search(r"[\u0600-\u06FF]", txt):
+                txt = normalize_persian(txt)
+            if not txt:
+                continue
+            try:
+                st = float(s.get("startSec", prev_end))
+                en = float(s.get("endSec", st + 8.0))
+            except (TypeError, ValueError):
+                st, en = prev_end, prev_end + 8.0
+            st = max(0.0, min(chunk_dur, st))
+            en = max(st + 0.5, min(chunk_dur, en))
+            prev_end = en
+            all_segments.append(
+                {
+                    "startSec": round(offset_sec + st, 2),
+                    "endSec": round(offset_sec + en, 2),
+                    "text": txt,
+                }
+            )
+
+    return all_segments, total_dur, detected_langs
 
 
 def save_json_atomic(path_obj: Path, data):
@@ -687,8 +907,8 @@ def main():
 
     parser = argparse.ArgumentParser(description="Local + Cloud Resumable ASR for Dr. Makaremi videos")
     parser.add_argument("--setup", action="store_true", help="Install yt-dlp and faster-whisper")
-    parser.add_argument("--provider", default="local", choices=["local", "groq", "openai"], help="ASR engine provider")
-    parser.add_argument("--model", default="", help="Model name (default: large-v3-turbo local, whisper-large-v3 groq, whisper-1 openai)")
+    parser.add_argument("--provider", default="local", choices=["local", "groq", "openai", "gemini"], help="ASR engine provider")
+    parser.add_argument("--model", default="", help="Model name (default: large-v3-turbo local, whisper-large-v3 groq, whisper-1 openai, gemini-2.5-flash gemini)")
     parser.add_argument("--device", default="auto", choices=["auto", "cpu", "cuda"], help="Local execution device")
     parser.add_argument("--compute-type", default="auto", help="Local compute type (int8 CPU, float16 CUDA)")
     parser.add_argument("--beam-size", type=int, default=2, help="Local Whisper beam size")
@@ -698,6 +918,7 @@ def main():
     parser.add_argument("--captions-only", action="store_true", help="Only harvest free YouTube captions")
     parser.add_argument("--no-prefer-captions", action="store_true", help="Force ASR even if YouTube captions exist")
     parser.add_argument("--reclean-existing", action="store_true", help="Re-run Persian phonetic normalizer over existing asr_verified records and exit")
+    parser.add_argument("--manifest-retranscribe", action="store_true", help="Stage 2: Purge hallucinated music transcripts and re-transcribe non-FA/bilingual videos from video-true-language-manifest.json")
     parser.add_argument("--only-id", default="", help="Transcribe a single specific YouTube video ID")
     parser.add_argument("--cookies-from-browser", default="", help="Browser name for yt-dlp (chrome, edge, firefox)")
     parser.add_argument("--cookies", default="", help="Optional Netscape cookies.txt path for yt-dlp")
@@ -751,6 +972,8 @@ def main():
             model_name = "whisper-large-v3"
         elif args.provider == "openai":
             model_name = "whisper-1"
+        elif args.provider == "gemini":
+            model_name = "gemini-3.5-flash"
         else:
             model_name = "large-v3-turbo"
 
@@ -765,12 +988,69 @@ def main():
         if not api_key:
             print("ERROR: OPENAI_API_KEY not found in .env.local or environment.", file=sys.stderr)
             sys.exit(1)
+    elif args.provider == "gemini" and not args.captions_only:
+        api_key = (os.environ.get("GEMINI_API_KEY") or os.environ.get("GOOGLE_API_KEY") or "").strip()
+        if not api_key:
+            print("ERROR: GEMINI_API_KEY not found in .env.local or environment.", file=sys.stderr)
+            sys.exit(1)
 
     queue_data = json.loads(QUEUE_FILE.read_text(encoding="utf-8"))
     items = queue_data.get("items", [])
     skipped = json.loads(SKIPPED_FILE.read_text(encoding="utf-8")) if SKIPPED_FILE.exists() else {}
 
-    if args.only_id:
+    if args.manifest_retranscribe:
+        manifest_path = TRANSCRIPTS_DIR / "video-true-language-manifest.json"
+        if not manifest_path.exists():
+            print(f"ERROR: {manifest_path} not found. Run scripts/detect-true-video-languages-by-id.py first.", file=sys.stderr)
+            sys.exit(1)
+        manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
+        m_videos = manifest.get("videos", {})
+
+        # Step 2A: Purge verified instrumental / music-only Whisper hallucinations cleanly
+        purged_music = 0
+        for yt_id, entry in m_videos.items():
+            if entry.get("action") == "music_or_silent":
+                if yt_id in transcripts:
+                    del transcripts[yt_id]
+                    purged_music += 1
+                skipped[yt_id] = {
+                    "youtubeVideoId": yt_id,
+                    "slug": entry.get("slug") or yt_id,
+                    "reason": f"instrumental_music_only: {entry.get('reason', '')}",
+                    "checkedAt": datetime.now(timezone.utc).isoformat(),
+                }
+        if purged_music > 0:
+            save_json_atomic(TRANSCRIPTS_FILE, transcripts)
+            save_json_atomic(SKIPPED_FILE, skipped)
+            print(f"Purged {purged_music} hallucinated instrumental/music transcripts cleanly.", flush=True)
+
+        # Build re-transcription queue for non-FA & bilingual videos not yet re-transcribed cleanly
+        pending = []
+        for yt_id, entry in m_videos.items():
+            act = entry.get("action")
+            if act not in ("retranscribe_non_fa", "retranscribe_bilingual"):
+                continue
+            existing = transcripts.get(yt_id)
+            if existing and existing.get("retranscribedTrueLang"):
+                continue
+            if args.only_id and yt_id != args.only_id:
+                continue
+            pending.append(
+                {
+                    "youtubeVideoId": yt_id,
+                    "slug": entry.get("slug") or yt_id,
+                    "sourceLang": "bilingual" if act == "retranscribe_bilingual" else entry.get("trueLang", "auto"),
+                    "titleFa": entry.get("title") or yt_id,
+                    "durationSec": entry.get("durationSec") or 0,
+                    "_forceNoCaptions": True,
+                    "_manifestAction": act,
+                }
+            )
+        # Process shortest non-Persian videos first so maximum count finishes fast even if quota pauses
+        pending.sort(key=lambda x: x.get("durationSec") or 0)
+        if args.max_duration_sec > 0:
+            pending = [it for it in pending if (it.get("durationSec") or 0) <= args.max_duration_sec]
+    elif args.only_id:
         pending = [it for it in items if it["youtubeVideoId"] == args.only_id]
     else:
         pending = [
@@ -836,8 +1116,8 @@ def main():
 
         with tempfile.TemporaryDirectory(prefix="makaremi_asr_") as tmp:
             try:
-                # Step A: Fast caption-first check unless disabled
-                if not args.no_prefer_captions:
+                # Step A: Fast caption-first check unless disabled or manifest true-language re-ASR
+                if not args.no_prefer_captions and not item.get("_forceNoCaptions"):
                     cap_segments = try_fetch_matching_captions(
                         yt_id,
                         lang,
@@ -885,8 +1165,13 @@ def main():
                     sleep_sec=args.sleep,
                 )
 
-                if args.provider in ("groq", "openai"):
-                    segments, actual_dur = transcribe_via_cloud_api(
+                detected_chunk_langs: list[str] = []
+                if args.provider == "gemini":
+                    segments, actual_dur, detected_chunk_langs = transcribe_via_gemini_audio(
+                        model_name, api_key, raw_audio, lang, Path(tmp)
+                    )
+                elif args.provider in ("groq", "openai"):
+                    segments, actual_dur, detected_chunk_langs = transcribe_via_cloud_api(
                         args.provider, model_name, api_key, raw_audio, lang, Path(tmp)
                     )
                 else:
@@ -899,16 +1184,18 @@ def main():
                     )
                     seg_iter, info = local_model.transcribe(
                         str(wav_out),
-                        language=lang if lang in ("fa", "fr", "en") else "fa",
+                        language=lang if lang in ("fa", "fr", "en", "es", "ru") else None,
                         beam_size=args.beam_size,
                         vad_filter=True,
                         vad_parameters={"min_silence_duration_ms": 600},
                         condition_on_previous_text=False,
-                        initial_prompt=build_glossary_prompt(lang),
+                        initial_prompt=build_glossary_prompt(lang) or None,
                     )
+                    resolved_local_lang = WHISPER_LANG_MAP.get(str(getattr(info, "language", "") or "").lower(), lang)
+                    detected_chunk_langs = [resolved_local_lang]
                     segments = []
                     for s in seg_iter:
-                        txt = normalize_persian(s.text) if lang == "fa" else s.text.strip()
+                        txt = normalize_persian(s.text) if resolved_local_lang == "fa" else s.text.strip()
                         if txt:
                             segments.append(
                                 {
@@ -919,9 +1206,23 @@ def main():
                             )
                     actual_dur = float(info.duration or item.get("durationSec") or 0)
 
-                markdown, chapters = build_markdown_and_chapters(segments, lang)
+                # Determine final resolved sourceLang from actual ASR detections (or actual script ratio for Gemini!)
+                final_lang = lang
+                if detected_chunk_langs:
+                    unique_langs = sorted(set(detected_chunk_langs))
+                    if "bilingual" in unique_langs or ("fa" in unique_langs and len(unique_langs) >= 2):
+                        final_lang = "bilingual"
+                    elif len(unique_langs) == 1:
+                        final_lang = unique_langs[0]
+                    else:
+                        final_lang = max(unique_langs, key=lambda l: detected_chunk_langs.count(l))
+
+                markdown, chapters = build_markdown_and_chapters(segments, final_lang)
                 if len(markdown.strip()) < 60:
                     unavailable_count += 1
+                    if yt_id in transcripts:
+                        del transcripts[yt_id]
+                        save_json_atomic(TRANSCRIPTS_FILE, transcripts)
                     skipped[yt_id] = {
                         "youtubeVideoId": yt_id,
                         "slug": item.get("slug"),
@@ -930,15 +1231,17 @@ def main():
                     }
                     save_json_atomic(SKIPPED_FILE, skipped)
                     print(
-                        f"  SKIP [MUSIC/SILENT]: Transcript too short ({len(markdown.strip())} chars); recorded in asr-skipped-unavailable.json.",
+                        f"  SKIP [MUSIC/SILENT]: Transcript too short ({len(markdown.strip())} chars); removed & recorded in asr-skipped-unavailable.json.",
                         flush=True,
                     )
                     continue
 
-                transcripts[yt_id] = {
+                rec_payload = {
                     "key": yt_id,
-                    "sourceLang": lang,
+                    "sourceLang": final_lang,
                     "method": "asr_verified",
+                    "asrModel": model_name,
+                    "retranscribedTrueLang": True if args.manifest_retranscribe else False,
                     "durationSec": int(actual_dur or item.get("durationSec") or 0),
                     "wordCount": len(markdown.split()),
                     "chapters": chapters,
@@ -946,6 +1249,11 @@ def main():
                     "transcriptMarkdown": markdown,
                     "updatedAt": datetime.now(timezone.utc).isoformat(),
                 }
+                if args.provider == "gemini":
+                    rec_payload["proofreadModel"] = model_name
+                    rec_payload["proofreadProvider"] = "gemini_audio"
+                    rec_payload["proofreadAt"] = rec_payload["updatedAt"]
+                transcripts[yt_id] = rec_payload
                 save_json_atomic(TRANSCRIPTS_FILE, transcripts)
                 completed_asr += 1
                 print(

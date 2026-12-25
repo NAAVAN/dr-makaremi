@@ -492,15 +492,15 @@ export function Header({ locale }: HeaderProps) {
         },
         {
           href: `/${locale}/media?lang=fa#videos-archive`,
-          label: isFa ? 'ویدیوهای فارسی (۵۴۴ اثر)' : isFr ? 'Vidéos en persan (544)' : 'Persian Videos (544)',
+          label: isFa ? 'ویدیوهای فارسی (۴۸۶ اثر)' : isFr ? 'Vidéos en persan (486)' : 'Persian Videos (486)',
         },
         {
           href: `/${locale}/media?lang=fr#videos-archive`,
-          label: isFa ? 'ویدیوهای فرانسوی (۱۵ اثر)' : isFr ? 'Vidéos en français (15)' : 'French Videos (15)',
+          label: isFa ? 'ویدیوهای فرانسوی (۴۷ اثر)' : isFr ? 'Vidéos en français (47)' : 'French Videos (47)',
         },
         {
           href: `/${locale}/media?lang=en#videos-archive`,
-          label: isFa ? 'ویدیوهای انگلیسی و دوزبانه' : isFr ? 'Vidéos en anglais & bilingues' : 'English & Bilingual Videos',
+          label: isFa ? 'ویدیوهای انگلیسی و دوزبانه (۳۷ اثر)' : isFr ? 'Vidéos en anglais & bilingues (37)' : 'English & Bilingual Videos (37)',
         },
         {
           href: `/${locale}/media?series=morouri-bar-60-sal-zendegi#videos-archive`,
