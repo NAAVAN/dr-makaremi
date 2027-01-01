@@ -23,6 +23,7 @@ const SaveVoiceMessageSchema = z.object({
   id: z.string().min(3).max(80).optional(),
   artworkSlug: z.string().min(1).max(200),
   plateId: z.string().max(120).nullable().optional(),
+  photoAssetId: z.string().max(200).nullable().optional(),
   plateIndex: z.number().int().min(0).max(500).nullable().optional(),
   plateImageUrl: z.string().max(2048).nullable().optional(),
   locale: z.enum(['fa', 'fr', 'en']).default('fa'),
@@ -156,10 +157,19 @@ export async function POST(request: NextRequest) {
   };
 
   const nowIso = new Date().toISOString();
+  const inferredFlickrMatch = data.plateImageUrl
+    ? /\/api\/flickr-media\/(?:originals|thumbs)\/(\d+)|staticflickr\.com\/\d+\/(\d+)_/.exec(data.plateImageUrl)
+    : null;
+  const resolvedPhotoAssetId =
+    data.photoAssetId ||
+    (inferredFlickrMatch ? `flickr:${inferredFlickrMatch[1] || inferredFlickrMatch[2]}` : null) ||
+    (data.plateId ? `vault:${data.artworkSlug}:${data.plateId}` : null);
+
   const newMessage: ArtworkVoiceMessage = {
     id: data.id || `avm_${Date.now().toString(36)}_${Math.random().toString(36).slice(2, 6)}`,
     artworkSlug: data.artworkSlug,
     plateId: data.plateId ?? null,
+    photoAssetId: resolvedPhotoAssetId,
     plateIndex: data.plateIndex ?? null,
     plateImageUrl: data.plateImageUrl ?? null,
     locale: data.locale,

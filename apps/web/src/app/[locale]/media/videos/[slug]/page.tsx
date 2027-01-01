@@ -123,19 +123,33 @@ export default async function VideoDetailPage({
   const trans = resolved.originalRecord || vid.translations?.[0];
   const title = resolved.translatedRecord?.title || trans?.title || vid.slug;
 
+  const isTranscriptPublished = vid.transcript_publish_status === 'published';
+
   // Deduplicate & compact timed segments once on the server (~70% smaller RSC payload)
-  const { compactCues, untimedMarkdown } = compactSegmentsForClient(
-    vid.transcript_segments,
-    trans?.transcript_markdown,
-    vid.duration_seconds
-  );
+  // Temporarily hidden on public frontend until Dr. Makaremi reviews and clicks Publish in Pishkhan
+  const { compactCues, untimedMarkdown } = isTranscriptPublished
+    ? compactSegmentsForClient(
+        vid.transcript_segments,
+        trans?.transcript_markdown,
+        vid.duration_seconds
+      )
+    : { compactCues: [], untimedMarkdown: null };
+
+  const publicTranslated = resolved.translatedRecord
+    ? isTranscriptPublished
+      ? resolved.translatedRecord
+      : { ...resolved.translatedRecord, body_markdown: '' }
+    : null;
 
   // Pre-filter locked Lacanian/Cultural glossary terms appearing in this specific lecture
-  const haystackText =
-    compactCues.length > 0
+  const haystackText = isTranscriptPublished
+    ? compactCues.length > 0
       ? compactCues.map((c) => c[2]).join(' ')
-      : `${untimedMarkdown || ''} ${resolved.translatedRecord?.body_markdown || ''}`;
-  const matchedGlossary = filterGlossaryForTranscript(getActiveGlossary(), haystackText);
+      : `${untimedMarkdown || ''} ${publicTranslated?.body_markdown || ''}`
+    : '';
+  const matchedGlossary = isTranscriptPublished
+    ? filterGlossaryForTranscript(getActiveGlossary(), haystackText)
+    : [];
 
   // Compute Prev / Next within same series
   const seriesEpisodes = vid.series_slug
@@ -294,14 +308,14 @@ export default async function VideoDetailPage({
         durationSeconds={vid.duration_seconds}
         videoHealthStatus={vid.video_health_status}
         videoHealthReason={vid.video_health_reason}
-        chapters={vid.transcript_chapters}
+        chapters={isTranscriptPublished ? vid.transcript_chapters : undefined}
         compactCues={compactCues}
-        transcriptMethod={vid.transcript_method}
+        transcriptMethod={isTranscriptPublished ? vid.transcript_method : null}
         originalLang={resolved.originalLang}
         originalTitle={trans?.title}
         originalDescription={trans?.description}
         originalTranscriptMarkdown={untimedMarkdown}
-        translated={resolved.translatedRecord}
+        translated={publicTranslated}
         glossaryTerms={matchedGlossary}
         seriesNavSlot={seriesNavNode}
       />

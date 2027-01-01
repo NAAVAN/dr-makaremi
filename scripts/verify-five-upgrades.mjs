@@ -63,8 +63,8 @@ assert(
   JSON.stringify(videoLangOverlay?.counts)
 );
 assert(
-  videoLangOverlay.counts.fa >= 470 && videoLangOverlay.counts.fr >= 40 && videoLangOverlay.counts.en >= 10 && videoLangOverlay.counts.bilingual >= 15,
-  'Video spoken languages accurately classified (fa >= 470, fr >= 40, en >= 10, bilingual >= 15)',
+  videoLangOverlay.counts.fa >= 490 && videoLangOverlay.counts.fr >= 50 && videoLangOverlay.counts.en >= 4 && videoLangOverlay.counts.bilingual >= 10,
+  'Video spoken languages accurately classified (fa >= 490, fr >= 50, en >= 4, bilingual >= 10)',
   JSON.stringify(videoLangOverlay.counts)
 );
 assert(

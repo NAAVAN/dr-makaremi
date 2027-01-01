@@ -26,6 +26,10 @@ export interface GalleryImageAsset {
   alt?: string | null;
   width?: number | null;
   height?: number | null;
+  /** Canonical DAM asset identifier (e.g. `flickr:29315480273` or `vault:slug:idx`) for many-to-many linking & voice inheritance */
+  photo_asset_id?: string | null;
+  thumb_url?: string | null;
+  source_type?: 'vault' | 'flickr' | 'studio_upload';
 }
 
 export interface MediaAsset {
@@ -158,6 +162,8 @@ export interface ArtworkVoiceMessage {
   artworkSlug: string;
   /** null/undefined = Series-level curatorial audio guide; string/number id = specific painting plate */
   plateId?: string | number | null;
+  /** Canonical DAM photo asset ID so voice messages automatically follow a photo across multiple galleries */
+  photoAssetId?: string | null;
   plateIndex?: number | null;
   plateImageUrl?: string | null;
   plateUrl?: string | null;
@@ -325,6 +331,8 @@ export interface VideoHealthManifest {
 
 export type VideoSpokenLanguage = 'fa' | 'fr' | 'en' | 'bilingual';
 
+export type VideoTranscriptPublishStatus = 'draft_hidden' | 'published';
+
 export interface VideoSpeech {
   id: string;
   wp_id?: number;
@@ -345,12 +353,116 @@ export interface VideoSpeech {
   transcript_segments?: VideoTranscriptSegment[];
   transcript_chapters?: VideoTranscriptChapter[];
   transcript_method?: VideoTranscriptRecord['method'] | null;
+  /** Controls whether the transcript is publicly visible on the frontend ('published') or held in Pishkhan ('draft_hidden') */
+  transcript_publish_status?: VideoTranscriptPublishStatus;
+  /** True when a draft transcript exists in Pishkhan even if hidden on public frontend */
+  has_unpublished_transcript?: boolean;
   video_health_status?: VideoHealthStatus;
   video_health_reason?: string | null;
   canonical_video_slug?: string | null;
   status: ContentStatus;
   created_at: string;
   translations?: VideoSpeechTranslation[];
+}
+
+export interface DamPhotoAsset {
+  photoAssetId: string;
+  sourceType: 'flickr' | 'vault' | 'studio_upload';
+  flickrId?: string | null;
+  streamOrder?: number;
+  originalTitle: string;
+  originalFilename: string;
+  displayTitleFa?: string | null;
+  displayTitleFr?: string | null;
+  displayTitleEn?: string | null;
+  descriptionRaw?: string | null;
+  flickrPageUrl?: string | null;
+  bestSizeKey?: string | null;
+  flickrOriginalUrl?: string | null;
+  flickrThumbUrl?: string | null;
+  localOriginalRelPath?: string | null;
+  localThumbRelPath?: string | null;
+  cdnOriginalUrl?: string | null;
+  cdnThumbUrl?: string | null;
+  resolvedOriginalUrl: string;
+  resolvedThumbUrl: string;
+  width?: number | null;
+  height?: number | null;
+  fileBytes?: number | null;
+  mimeType?: string | null;
+  sha256Hex?: string | null;
+  dhashHex?: string | null;
+  matchedVaultArtworkSlug?: string | null;
+  duplicateOfFlickrId?: string | null;
+  gallerySlugs: string[];
+  hasVoiceMessage?: boolean;
+  updatedAt?: string;
+}
+
+export interface DamCuratedGallery {
+  gallerySlug: string;
+  originType: 'vault_series' | 'custom_gallery';
+  titleFa: string;
+  titleFr?: string | null;
+  titleEn?: string | null;
+  descriptionFa?: string | null;
+  descriptionFr?: string | null;
+  descriptionEn?: string | null;
+  year: number;
+  medium: string;
+  artform: 'calligraphy' | 'painting' | 'drawing';
+  isPublished: boolean;
+  sortOrder: number;
+  coverPhotoAssetId?: string | null;
+  coverImageUrl?: string | null;
+  photoCount: number;
+  createdAt?: string;
+  updatedAt?: string;
+}
+
+export interface DamGalleryPhotoLink {
+  gallerySlug: string;
+  photoAssetId: string;
+  sortOrder: number;
+  isCover: boolean;
+  captionOverrideFa?: string | null;
+  addedAt: string;
+}
+
+export interface DamOverlayState {
+  version: string;
+  updatedAt: string;
+  customGalleries: Record<string, Omit<DamCuratedGallery, 'photoCount'>>;
+  photoMetadataOverrides: Record<
+    string,
+    {
+      displayTitleFa?: string | null;
+      displayTitleFr?: string | null;
+      displayTitleEn?: string | null;
+      descriptionRaw?: string | null;
+      updatedAt: string;
+    }
+  >;
+  /** Many-to-many links keyed by `${gallerySlug}::${photoAssetId}` */
+  links: Record<string, DamGalleryPhotoLink>;
+}
+
+export interface VideoTranscriptPublishOverlay {
+  version: string;
+  /** Global default when a video key is not explicitly listed ('draft_hidden' hides all until Dr. Makaremi publishes) */
+  defaultPublicPolicy: VideoTranscriptPublishStatus;
+  updatedAt: string;
+  byKey: Record<
+    string,
+    {
+      status: VideoTranscriptPublishStatus;
+      publishedAt?: string | null;
+      updatedAt: string;
+      spokenLanguageOverride?: VideoSpokenLanguage | null;
+      seriesSlugOverride?: string | null;
+      editorNote?: string | null;
+    }
+  >;
 }
 
 export type ArchivePageGroup =

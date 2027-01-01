@@ -96,12 +96,13 @@ function ArtworksVaultShowcaseInner({ artworks, commerceProducts = [], locale }:
             locale={locale}
           />
 
-          {/* Professor's Voice Guide Player (Series-level or Plate-specific) */}
+          {/* Professor's Voice Guide Player (Series-level or Plate-specific with Cross-Gallery DAM inheritance) */}
           {activeArtwork.voice_messages && activeArtwork.voice_messages.length > 0 && (
             <ArtworkVoiceGuidePlayer
               messages={activeArtwork.voice_messages}
               activePlateId={activePlate ? String(activePlate.id) : null}
               activePlateUrl={viewerImage}
+              activePhotoAssetId={activePlate?.photo_asset_id || null}
               artworkTitle={activeTrans?.title || activeArtwork.slug}
               locale={locale}
             />
@@ -130,7 +131,10 @@ function ArtworksVaultShowcaseInner({ artworks, commerceProducts = [], locale }:
                 {activeImages.map((img, i) => {
                   const plateHasVoice = Boolean(
                     activeArtwork.voice_messages?.some(
-                      (m) => m.plateId === String(img.id) || m.plateImageUrl === img.url
+                      (m) =>
+                        (img.photo_asset_id && m.photoAssetId === img.photo_asset_id) ||
+                        String(m.plateId) === String(img.id) ||
+                        m.plateImageUrl === img.url
                     )
                   );
                   return (

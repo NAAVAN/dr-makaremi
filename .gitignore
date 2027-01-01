@@ -59,3 +59,7 @@ packages/shared/src/data/commerce/runtime-catalog-deleted.json
 
 # Raw WhatsApp working source photos (production WebP textures live in apps/web/public/images/books/)
 تصاویر جلد کتابها/
+
+# Local studio binary assets & Flickr full-resolution archival mirror (served via R2/Vercel Blob CDN or local route)
+.data/
+apps/web/.data/

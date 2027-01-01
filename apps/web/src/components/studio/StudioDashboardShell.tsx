@@ -8,6 +8,7 @@ import {
   Bot,
   FilePlus2,
   FolderPlus,
+  Images,
   KeyRound,
   Languages,
   LayoutDashboard,
@@ -15,12 +16,15 @@ import {
   Mic,
   ShieldCheck,
   ShoppingBag,
+  Video,
 } from 'lucide-react';
 import type { AiProviderRuntimeStatus, Locale } from '@makaremi/shared';
 import type { VideoTranscriptionProgressSnapshot } from '@/lib/video-transcription-stats';
 import { StudioOverview, type StudioTabId } from './StudioOverview';
 import { WorkCreatorWizard } from './WorkCreatorWizard';
 import { StudioArtworkVoicePanel } from './StudioArtworkVoicePanel';
+import { StudioPhotoGalleryDamPanel } from './StudioPhotoGalleryDamPanel';
+import { StudioVideoTranscriptPanel } from './StudioVideoTranscriptPanel';
 import { ArchiveEnricherPanel } from './ArchiveEnricherPanel';
 import { TranslationControlRoom } from './TranslationControlRoom';
 import { AiAndApiSettingsPanel } from './AiAndApiSettingsPanel';
@@ -95,8 +99,10 @@ export function StudioDashboardShell({
     icon: React.ComponentType<{ size?: number; className?: string }>;
   }> = [
       { id: 'overview', label: 'خانه پیشخوان', icon: LayoutDashboard },
-      { id: 'create', label: 'ثبت اثر جدید', icon: FilePlus2 },
+      { id: 'video_transcripts', label: 'ویدیوها و ویرایش متون', icon: Video },
+      { id: 'photo_dam', label: 'بانک عکس و گالری‌ها', icon: Images },
       { id: 'artwork_voice', label: 'پیام صوتی خط‌نقاشی‌ها', icon: Mic },
+      { id: 'create', label: 'ثبت اثر جدید', icon: FilePlus2 },
       { id: 'enrich', label: 'تکمیل آثار پیشین', icon: FolderPlus },
       { id: 'translations', label: 'کنترل و ویرایش ترجمه‌ها', icon: Languages },
       { id: 'commerce', label: 'فروشگاه و سفارش‌ها', icon: ShoppingBag },
@@ -239,6 +245,20 @@ export function StudioDashboardShell({
             aiStatus={aiStatus}
             onDraftsCountChange={setLocalDraftsCount}
             onPublishedSuccess={refreshOverviewStats}
+          />
+        )}
+
+        {activeTab === 'video_transcripts' && (
+          <StudioVideoTranscriptPanel onUpdated={refreshOverviewStats} />
+        )}
+
+        {activeTab === 'photo_dam' && (
+          <StudioPhotoGalleryDamPanel
+            onUpdated={refreshOverviewStats}
+            onOpenVoiceStudioForGallery={(slug) => {
+              setVoiceStudioInitialSlug(slug);
+              setActiveTab('artwork_voice');
+            }}
           />
         )}
 

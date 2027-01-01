@@ -484,23 +484,23 @@ export function Header({ locale }: HeaderProps) {
         {
           href: `/${locale}/media`,
           label: isFa
-            ? 'آرشیو جامع ۵۷۰ فیلم و سخنرانی (با متن همگام)'
+            ? 'آرشیو جامع ۵۷۰ فیلم، سخنرانی و برنامه تلویزیونی'
             : isFr
               ? 'Archives Complètes des 570 Vidéos & Conférences'
-              : 'Complete 570 Video Lectures & Synced Transcripts',
+              : 'Complete 570 Video Lectures & Broadcasts',
           badge: '570',
         },
         {
           href: `/${locale}/media?lang=fa#videos-archive`,
-          label: isFa ? 'ویدیوهای فارسی (۴۸۶ اثر)' : isFr ? 'Vidéos en persan (486)' : 'Persian Videos (486)',
+          label: isFa ? 'ویدیوهای فارسی (۴۹۹ اثر)' : isFr ? 'Vidéos en persan (499)' : 'Persian Videos (499)',
         },
         {
           href: `/${locale}/media?lang=fr#videos-archive`,
-          label: isFa ? 'ویدیوهای فرانسوی (۴۷ اثر)' : isFr ? 'Vidéos en français (47)' : 'French Videos (47)',
+          label: isFa ? 'ویدیوهای فرانسوی (۵۶ اثر)' : isFr ? 'Vidéos en français (56)' : 'French Videos (56)',
         },
         {
           href: `/${locale}/media?lang=en#videos-archive`,
-          label: isFa ? 'ویدیوهای انگلیسی و دوزبانه (۳۷ اثر)' : isFr ? 'Vidéos en anglais & bilingues (37)' : 'English & Bilingual Videos (37)',
+          label: isFa ? 'ویدیوهای انگلیسی و دوزبانه (۱۵ اثر)' : isFr ? 'Vidéos en anglais & bilingues (15)' : 'English & Bilingual Videos (15)',
         },
         {
           href: `/${locale}/media?series=morouri-bar-60-sal-zendegi#videos-archive`,

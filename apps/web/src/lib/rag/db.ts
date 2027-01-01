@@ -371,6 +371,57 @@ export async function ensureRagTrainingSchema(): Promise<void> {
       )
     `;
     await sql`CREATE INDEX IF NOT EXISTS idx_ai_sec_audit_created ON ai_security_audit_log (created_at DESC)`;
+
+    // 15. Museum-Grade Many-to-Many Photo DAM (Flickr + Vault + Custom Galleries)
+    await sql`
+      CREATE TABLE IF NOT EXISTS cms_curated_galleries (
+        gallery_slug TEXT PRIMARY KEY,
+        origin_type TEXT NOT NULL DEFAULT 'custom_gallery',
+        gallery_json JSONB NOT NULL,
+        updated_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
+      )
+    `;
+    await sql`
+      CREATE TABLE IF NOT EXISTS cms_media_photo_overrides (
+        photo_asset_id TEXT PRIMARY KEY,
+        override_json JSONB NOT NULL,
+        updated_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
+      )
+    `;
+    await sql`
+      CREATE TABLE IF NOT EXISTS cms_gallery_photo_links (
+        gallery_slug TEXT NOT NULL,
+        photo_asset_id TEXT NOT NULL,
+        sort_order INTEGER NOT NULL DEFAULT 0,
+        is_cover BOOLEAN NOT NULL DEFAULT FALSE,
+        caption_override_fa TEXT,
+        added_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
+        PRIMARY KEY (gallery_slug, photo_asset_id)
+      )
+    `;
+    await sql`CREATE INDEX IF NOT EXISTS idx_cms_gallery_links_photo ON cms_gallery_photo_links (photo_asset_id)`;
+    await sql`CREATE INDEX IF NOT EXISTS idx_cms_gallery_links_gallery ON cms_gallery_photo_links (gallery_slug, sort_order)`;
+
+    // 16. Per-Video Transcript Public Visibility Gate & Revision History
+    await sql`
+      CREATE TABLE IF NOT EXISTS cms_video_transcript_publish_state (
+        video_key TEXT PRIMARY KEY,
+        status TEXT NOT NULL DEFAULT 'draft_hidden',
+        meta_json JSONB NOT NULL DEFAULT '{}'::jsonb,
+        published_at TIMESTAMPTZ,
+        updated_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
+      )
+    `;
+    await sql`
+      CREATE TABLE IF NOT EXISTS cms_video_transcript_revisions (
+        revision_id TEXT PRIMARY KEY,
+        video_key TEXT NOT NULL,
+        record_json JSONB NOT NULL,
+        note TEXT,
+        created_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
+      )
+    `;
+    await sql`CREATE INDEX IF NOT EXISTS idx_cms_video_tr_rev_key ON cms_video_transcript_revisions (video_key, created_at DESC)`;
   })().catch((err) => {
     ragSchemaReadyPromise = null;
     throw err;

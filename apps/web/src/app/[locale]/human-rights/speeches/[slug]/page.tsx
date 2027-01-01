@@ -118,18 +118,32 @@ export default async function SpeechDetailPage({
   const trans = resolved.originalRecord || speech.translations?.[0];
   const title = resolved.translatedRecord?.title || trans?.title || speech.slug;
 
-  // Deduplicate & compact timed segments once on the server
-  const { compactCues, untimedMarkdown } = compactSegmentsForClient(
-    speech.transcript_segments,
-    trans?.transcript_markdown,
-    speech.duration_seconds
-  );
+  const isTranscriptPublished = speech.transcript_publish_status === 'published';
 
-  const haystackText =
-    compactCues.length > 0
+  // Deduplicate & compact timed segments once on the server
+  // Temporarily hidden on public frontend until Dr. Makaremi reviews and clicks Publish in Pishkhan
+  const { compactCues, untimedMarkdown } = isTranscriptPublished
+    ? compactSegmentsForClient(
+        speech.transcript_segments,
+        trans?.transcript_markdown,
+        speech.duration_seconds
+      )
+    : { compactCues: [], untimedMarkdown: null };
+
+  const publicTranslated = resolved.translatedRecord
+    ? isTranscriptPublished
+      ? resolved.translatedRecord
+      : { ...resolved.translatedRecord, body_markdown: '' }
+    : null;
+
+  const haystackText = isTranscriptPublished
+    ? compactCues.length > 0
       ? compactCues.map((c) => c[2]).join(' ')
-      : `${untimedMarkdown || ''} ${resolved.translatedRecord?.body_markdown || ''}`;
-  const matchedGlossary = filterGlossaryForTranscript(getActiveGlossary(), haystackText);
+      : `${untimedMarkdown || ''} ${publicTranslated?.body_markdown || ''}`
+    : '';
+  const matchedGlossary = isTranscriptPublished
+    ? filterGlossaryForTranscript(getActiveGlossary(), haystackText)
+    : [];
 
   const currentIdx = allSpeeches.findIndex((s) => s.slug === speech.slug);
   const prevSpeech = currentIdx > 0 ? allSpeeches[currentIdx - 1] : null;
@@ -270,14 +284,14 @@ export default async function SpeechDetailPage({
         durationSeconds={speech.duration_seconds}
         videoHealthStatus={speech.video_health_status}
         videoHealthReason={speech.video_health_reason}
-        chapters={speech.transcript_chapters}
+        chapters={isTranscriptPublished ? speech.transcript_chapters : undefined}
         compactCues={compactCues}
-        transcriptMethod={speech.transcript_method}
+        transcriptMethod={isTranscriptPublished ? speech.transcript_method : null}
         originalLang={resolved.originalLang}
         originalTitle={trans?.title}
         originalDescription={trans?.description}
         originalTranscriptMarkdown={untimedMarkdown}
-        translated={resolved.translatedRecord}
+        translated={publicTranslated}
         glossaryTerms={matchedGlossary}
         seriesNavSlot={speechNavNode}
       />

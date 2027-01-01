@@ -317,7 +317,10 @@ export function buildVideoObjectNode(video: VideoSpeech, locale: Locale = 'fa') 
   const videoUrl = `https://makaremi.com/${locale}/${subPath}`;
   const isoDuration = formatIsoDurationSeconds(video.duration_seconds);
 
-  const chapters = (video.transcript_chapters || []).filter((c) => Boolean(c?.title));
+  const isTranscriptPublished = video.transcript_publish_status === 'published';
+  const chapters = isTranscriptPublished
+    ? (video.transcript_chapters || []).filter((c) => Boolean(c?.title))
+    : [];
   const hasPart =
     chapters.length > 1
       ? chapters.map((ch, idx) => {

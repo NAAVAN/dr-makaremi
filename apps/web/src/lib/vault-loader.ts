@@ -13,6 +13,8 @@ import type {
   VideoHealthManifest,
   ArchivePage,
   MediaAsset,
+  DamOverlayState,
+  VideoTranscriptPublishOverlay,
 } from '@makaremi/shared';
 import type { PoemStanzaOverlayEntry } from './poetry/stanzas';
 
@@ -488,4 +490,79 @@ export function writeVideoTranscriptEntry(
 
 export function loadVideoHealthManifest(): VideoHealthManifest | null {
   return readOverlayJson<VideoHealthManifest | null>('video-health-manifest.json', null);
+}
+
+export interface RawFlickrCatalogPhoto {
+  photoAssetId: string;
+  sourceType: 'flickr';
+  flickrId: string;
+  streamOrder: number;
+  originalTitle: string;
+  originalFilename: string;
+  descriptionRaw?: string;
+  flickrPageUrl?: string;
+  bestSizeKey?: string;
+  flickrOriginalUrl: string;
+  flickrThumbUrl: string;
+  localOriginalRelPath?: string | null;
+  localThumbRelPath?: string | null;
+  cdnOriginalUrl?: string | null;
+  cdnThumbUrl?: string | null;
+  width?: number;
+  height?: number;
+  fileBytes?: number;
+  mimeType?: string;
+  sha256Hex?: string;
+  dhashHex?: string | null;
+  license?: number;
+  matchedVaultArtworkSlug?: string | null;
+  duplicateOfFlickrId?: string | null;
+}
+
+export interface RawFlickrPhotosCatalog {
+  version: string;
+  sourceAccount?: { alias: string; nsid: string; profileUrl: string };
+  generatedAt?: string;
+  totalPhotos: number;
+  totalBytes?: number;
+  totalMegabytes?: number;
+  sizeKeyBreakdown?: Record<string, number>;
+  internalShaDuplicates?: number;
+  matchedVaultCount?: number;
+  photos: RawFlickrCatalogPhoto[];
+}
+
+export function loadFlickrPhotosCatalog(): RawFlickrPhotosCatalog {
+  return readOverlayJson<RawFlickrPhotosCatalog>('flickr-photos-catalog.json', {
+    version: '1.0.0',
+    totalPhotos: 0,
+    photos: [],
+  });
+}
+
+export function loadDamOverlayState(): DamOverlayState {
+  return readOverlayJson<DamOverlayState>('flickr-dam-overlay.json', {
+    version: '1.0.0',
+    updatedAt: new Date(0).toISOString(),
+    customGalleries: {},
+    photoMetadataOverrides: {},
+    links: {},
+  });
+}
+
+export function writeDamOverlayState(state: DamOverlayState): void {
+  writeOverlayJson('flickr-dam-overlay.json', state);
+}
+
+export function loadVideoTranscriptPublishOverlay(): VideoTranscriptPublishOverlay {
+  return readOverlayJson<VideoTranscriptPublishOverlay>('video-transcript-publish-state.json', {
+    version: '1.0.0',
+    defaultPublicPolicy: 'draft_hidden',
+    updatedAt: new Date(0).toISOString(),
+    byKey: {},
+  });
+}
+
+export function writeVideoTranscriptPublishOverlay(state: VideoTranscriptPublishOverlay): void {
+  writeOverlayJson('video-transcript-publish-state.json', state);
 }

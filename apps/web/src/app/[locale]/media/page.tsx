@@ -27,22 +27,31 @@ export async function generateMetadata({
   if (!isValidLocale(locale)) return {};
   const isFa = locale === 'fa';
   const isFr = locale === 'fr';
-  const progress = await getVideoTranscriptionProgress();
-  const totalCount = progress.totalVideosInArchive;
-  const transcribedCount = progress.transcriptPackCount;
+  const rawVideos = await getVideoSpeeches(locale);
+  const visibleVideos = rawVideos.filter((v) => v.slug !== '5668');
+  const totalCount = visibleVideos.length;
+  const publishedTranscriptCount = visibleVideos.filter(
+    (v) => v.transcript_publish_status === 'published'
+  ).length;
   return buildTrilingualMetadata({
     locale,
     path: '/media',
     title: isFa
-      ? `آرشیو ${totalCount} فیلم، سخنرانی و مجموعه تلویزیونی (${transcribedCount} متن پیاده‌سازی‌شده) | دکتر حسن مکارمی`
+      ? publishedTranscriptCount > 0
+        ? `آرشیو ${totalCount} فیلم، سخنرانی و مجموعه تلویزیونی (${publishedTranscriptCount} متن تأییدشده) | دکتر حسن مکارمی`
+        : `آرشیو جامع ${totalCount} فیلم، سخنرانی و مجموعه تلویزیونی | دکتر حسن مکارمی`
       : isFr
-        ? `Archives Vidéos & Conférences (${totalCount} Émissions · ${transcribedCount} Transcrites) | Dr Hassan Makaremi`
-        : `${totalCount} Video Lectures, Broadcast Series & Speeches (${transcribedCount} Transcribed)`,
+        ? publishedTranscriptCount > 0
+          ? `Archives Vidéos & Conférences (${totalCount} Émissions · ${publishedTranscriptCount} Transcrites) | Dr Hassan Makaremi`
+          : `Archives Vidéos & Conférences (${totalCount} Émissions) | Dr Hassan Makaremi`
+        : publishedTranscriptCount > 0
+          ? `${totalCount} Video Lectures, Broadcast Series & Speeches (${publishedTranscriptCount} Transcribed)`
+          : `${totalCount} Video Lectures, Broadcast Series & Speeches`,
     description: isFa
-      ? `آرشیو جامع ${totalCount} برنامه تلویزیونی، سخنرانی و گفت‌وگو (شامل ${transcribedCount} سخنرانی با متن کامل زمان‌دار و قابل جستجو) در روان‌کاوی لکانی، حافظ‌پژوهی و دادخواهی.`
+      ? `آرشیو جامع ${totalCount} برنامه تلویزیونی، سخنرانی و گفت‌وگو در روان‌کاوی لکانی، حافظ‌پژوهی، هنر و دادخواهی دکتر حسن مکارمی.`
       : isFr
-        ? `${totalCount} émissions éducatives, conférences universitaires et séminaires sur Hafez, dont ${transcribedCount} avec transcriptions complètes horodatées.`
-        : `Complete archive of ${totalCount} psychoanalytic broadcasts, Hafez seminars, UNESCO lectures, and speeches, including ${transcribedCount} full timestamped transcripts.`,
+        ? `${totalCount} émissions éducatives, conférences universitaires et séminaires sur Hafez et la psychanalyse lacanienne.`
+        : `Complete archive of ${totalCount} psychoanalytic broadcasts, Hafez seminars, UNESCO lectures, and speeches.`,
     includeMarkdownTwin: false,
   });
 }
@@ -60,21 +69,29 @@ export default async function MediaCatalogPage({
   const tx = (fa: string, fr: string, en: string) => (isFa ? fa : isFr ? fr : en);
 
   const rawVideos = await getVideoSpeeches(locale);
-  const progress = await getVideoTranscriptionProgress(rawVideos);
   const isRealTranscript = (raw?: string | null) =>
     Boolean(raw && raw.replace(/https?:\/\/\S+/gi, '').replace(/\s+/g, ' ').trim().length >= 300);
 
-  // Hide empty ghost record 5668 from public grid while keeping direct slug compatibility
+  // Hide empty ghost record 5668 from public grid AND enforce per-video professor publish gate
   const videos = rawVideos
     .filter((v) => v.slug !== '5668')
-    .map((v) => ({
-      ...v,
-      transcript_segments: undefined,
-      translations: v.translations?.map((t) => ({
-        ...t,
-        transcript_markdown: isRealTranscript(t.transcript_markdown) ? 'available' : null,
-      })),
-    }));
+    .map((v) => {
+      const allowPublicTranscript = v.transcript_publish_status === 'published';
+      return {
+        ...v,
+        transcript_segments: undefined,
+        transcript_chapters: undefined,
+        translations: v.translations?.map((t) => ({
+          ...t,
+          transcript_markdown:
+            allowPublicTranscript && isRealTranscript(t.transcript_markdown) ? 'available' : null,
+        })),
+      };
+    });
+
+  const publishedTranscriptCount = videos.filter((v) =>
+    (v.translations || []).some((t) => Boolean(t.transcript_markdown))
+  ).length;
 
   const getSeriesVideos = (slug: string) => {
     if (slug === 'az-namadpardazi-ta-nastaaliq') {
@@ -108,39 +125,23 @@ export default async function MediaCatalogPage({
           )}
         </p>
 
-        {/* Live Transcription Coverage Progress Banner (Auto-Synced) */}
-        <div className="rounded-2xl bg-[var(--surface-sunken)] border border-emerald-500/30 p-4 space-y-2.5 max-w-3xl">
-          <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
-            <span className="inline-flex items-center gap-1.5 font-extrabold text-emerald-700 dark:text-emerald-400">
-              <FileText size={14} />
-              <span>
-                {tx(
-                  `${progress.transcriptPackCount.toLocaleString('fa-IR')} سخنرانی دارای متن کامل زمان‌دار (${progress.totalTranscriptWords.toLocaleString('fa-IR')} کلمه قابل جستجو)`,
-                  `${progress.transcriptPackCount} conférences avec transcription complète horodatée (${progress.totalTranscriptWords.toLocaleString('fr-FR')} mots)`,
-                  `${progress.transcriptPackCount} lectures with full timestamped transcripts (${progress.totalTranscriptWords.toLocaleString('en-US')} searchable words)`
-                )}
+        {/* Public Published-Transcript Counter Banner (Shown ONLY when professor has published >= 1 reviewed transcript) */}
+        {publishedTranscriptCount > 0 && (
+          <div className="rounded-2xl bg-[var(--surface-sunken)] border border-emerald-500/30 p-4 space-y-2 max-w-3xl">
+            <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
+              <span className="inline-flex items-center gap-1.5 font-extrabold text-emerald-700 dark:text-emerald-400">
+                <FileText size={14} />
+                <span>
+                  {tx(
+                    `${publishedTranscriptCount.toLocaleString('fa-IR')} سخنرانی دارای متن زیرنویس بازنگری‌شده و منتشرشده توسط استاد`,
+                    `${publishedTranscriptCount} conférences avec transcription validée et publiée par l’auteur`,
+                    `${publishedTranscriptCount} lectures with professor-reviewed & published synced transcripts`
+                  )}
+                </span>
               </span>
-            </span>
-            <span className="font-mono font-bold text-emerald-700 dark:text-emerald-400 tabular-nums">
-              {isFa ? `${progress.completionPercent.toLocaleString('fa-IR')}٪ تکمیل‌شده` : `${progress.completionPercent}%`}
-            </span>
+            </div>
           </div>
-          <div className="h-2 w-full rounded-full bg-[var(--surface-card)] border border-[var(--border-subtle)] overflow-hidden">
-            <div
-              className="h-full rounded-full bg-gradient-to-l from-emerald-500 to-teal-600"
-              style={{ width: `${Math.min(100, progress.completionPercent)}%` }}
-            />
-          </div>
-          {progress.asrPendingRemainingCount > 0 && (
-            <p className="text-[11px] text-[var(--foreground-muted)]">
-              {tx(
-                `استخراج هوشمند متن ${progress.asrPendingRemainingCount.toLocaleString('fa-IR')} ویدیوی باقی‌مانده به‌صورت مستمر ادامه دارد و تمام متون جدید بلافاصله در صفحهٔ هر سخنرانی و دستیار هوشمند پژوهشی اضافه می‌شوند.`,
-                `La transcription automatisée des ${progress.asrPendingRemainingCount} vidéos restantes se poursuit en continu et enrichit instantanément l’assistant de recherche.`,
-                `Automated transcription of the remaining ${progress.asrPendingRemainingCount} videos is continuously in progress and automatically indexed into the AI Research Assistant.`
-              )}
-            </p>
-          )}
-        </div>
+        )}
       </header>
 
       {/* SECTION 1: MAJOR VIDEO & TV SERIES (Live Clickable Series Filters!) */}

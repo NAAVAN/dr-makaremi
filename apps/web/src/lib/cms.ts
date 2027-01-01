@@ -31,6 +31,7 @@ import {
   loadPackTranslations,
   loadVideoTranscriptsPack,
   loadVideoHealthManifest,
+  loadVideoTranscriptPublishOverlay,
   invalidateTranslationCache,
   invalidateTranscriptsCache,
   invalidateOverlayCache,
@@ -56,9 +57,12 @@ import { alignTranslatedVersesToStanzas } from './poetry/stanzas';
 import { getSyncTrainingSnapshot } from './rag/training-store';
 import {
   getDynamicTranslationOverridesSync,
+  getDynamicVideoPublishStatesSync,
   getDynamicVideoTranscriptsSync,
+  hydrateDynamicCmsFromNeonIfNeeded,
   registerKbVersionChangeListener,
 } from './studio/neon-cms-store';
+import { applyDamOverlayToArtworksSync } from './studio/dam-store';
 
 const DIRECTUS_URL = process.env.DIRECTUS_URL || 'http://127.0.0.1:8055';
 
@@ -652,12 +656,14 @@ function buildArtworksCollection(): Artwork[] {
     };
   };
 
-  return [
+  const baseArtworks = [
     ...customArtworks.map(attachVoiceMessages),
     ...loadVaultArtworks().map((art) =>
       attachVoiceMessages(mergePackTranslationsForItem(art, 'artworks', 'artworks_id', packArtworks))
     ),
   ];
+
+  return applyDamOverlayToArtworksSync(baseArtworks);
 }
 
 function buildArchivePagesCollection(): ArchivePage[] {
@@ -729,6 +735,8 @@ function buildVideosCollection(): VideoSpeech[] {
   const healthManifest = loadVideoHealthManifest();
   const playlistSeriesMap = loadYoutubePlaylistSeriesMap();
   const videoLangOverlay = loadVideoLanguagesOverlay();
+  const publishOverlay = loadVideoTranscriptPublishOverlay();
+  const dynamicPublishStates = getDynamicVideoPublishStatesSync();
 
   const customVideos = loadCustomStudioWorks()
     .filter((d) => d.workType === 'video' && (d.status === 'published' || d.status === 'queued_manual_translation'))
@@ -839,12 +847,20 @@ function buildVideosCollection(): VideoSpeech[] {
         ? 'no_stream'
         : 'ok');
 
+    const publishMeta =
+      (ytId ? dynamicPublishStates[ytId] : undefined) ||
+      dynamicPublishStates[withPack.slug] ||
+      (ytId ? publishOverlay.byKey?.[ytId] : undefined) ||
+      publishOverlay.byKey?.[withPack.slug];
+
     const resolvedSeriesSlug =
-      (!withPack.series_slug || withPack.series_slug === 'general') && ytId && playlistSeriesMap[ytId]
+      publishMeta?.seriesSlugOverride ||
+      ((!withPack.series_slug || withPack.series_slug === 'general') && ytId && playlistSeriesMap[ytId]
         ? playlistSeriesMap[ytId]
-        : withPack.series_slug;
+        : withPack.series_slug);
 
     const resolvedSpokenLang =
+      publishMeta?.spokenLanguageOverride ||
       withPack.spoken_language ||
       (ytId ? videoLangOverlay.byYoutubeId?.[ytId] : undefined) ||
       videoLangOverlay.bySlug?.[withPack.slug] ||
@@ -854,6 +870,13 @@ function buildVideosCollection(): VideoSpeech[] {
         : (mergedTranslations[0]?.languages_code || 'fa').slice(0, 2).toLowerCase() === 'en'
           ? 'en'
           : 'fa');
+
+    const transcriptPublishStatus =
+      publishMeta?.status || publishOverlay.defaultPublicPolicy || 'draft_hidden';
+
+    const hasAnyRealTranscript =
+      Boolean(transcriptEntry?.segments?.length) ||
+      mergedTranslations.some((t) => isSubstantiveVideoTranscript(t.transcript_markdown));
 
     return {
       ...withPack,
@@ -868,6 +891,8 @@ function buildVideosCollection(): VideoSpeech[] {
         (mergedTranslations.some((t) => isSubstantiveVideoTranscript(t.transcript_markdown))
           ? 'vault_editorial'
           : null),
+      transcript_publish_status: transcriptPublishStatus,
+      has_unpublished_transcript: hasAnyRealTranscript && transcriptPublishStatus !== 'published',
       video_health_status: inferredHealthStatus,
       video_health_reason: healthEntry?.reason || null,
       canonical_video_slug: ytId ? canonicalSlugByYoutubeId.get(ytId) || withPack.slug : withPack.slug,
@@ -949,6 +974,12 @@ export function getLiveCmsCollections() {
     pages: getActivePages(),
     glossary: getActiveGlossary(),
   };
+}
+
+export function isVideoTranscriptPubliclyVisible(
+  video: Pick<VideoSpeech, 'transcript_publish_status'> | null | undefined
+): boolean {
+  return video?.transcript_publish_status === 'published';
 }
 
 export function getVideoHealthManifest() {
@@ -1205,6 +1236,7 @@ export async function getPoemBySlug(slug: string, locale: Locale = 'fa'): Promis
 }
 
 export async function getArtworks(locale: Locale = 'fa'): Promise<Artwork[]> {
+  await hydrateDynamicCmsFromNeonIfNeeded().catch(() => {});
   return prioritizeByLocale(getActiveArtworks(), locale);
 }
 
@@ -1214,6 +1246,7 @@ export async function getArtworkBySlug(slug: string, locale: Locale = 'fa'): Pro
 }
 
 export async function getVideoSpeeches(locale: Locale = 'fa', pillar?: ContentPillar): Promise<VideoSpeech[]> {
+  await hydrateDynamicCmsFromNeonIfNeeded().catch(() => {});
   const videos = getActiveVideos();
   const base = pillar ? videos.filter((v) => v.pillar === pillar) : videos;
   return prioritizeByLocale(base, locale, ['khavaran-justice-session', 'hafez-de-chiraz']);

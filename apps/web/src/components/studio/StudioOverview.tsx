@@ -11,6 +11,7 @@ import {
   Clock,
   FilePlus2,
   FolderPlus,
+  Images,
   KeyRound,
   Languages,
   Mic,
@@ -24,6 +25,8 @@ import type { VideoTranscriptionProgressSnapshot } from '@/lib/video-transcripti
 
 export type StudioTabId =
   | 'overview'
+  | 'video_transcripts'
+  | 'photo_dam'
   | 'create'
   | 'artwork_voice'
   | 'enrich'
@@ -100,17 +103,26 @@ export function StudioOverview({
           <div className="flex flex-col sm:flex-row lg:flex-col gap-3 shrink-0">
             <button
               type="button"
-              onClick={() => onNavigateTab('create')}
-              className="min-h-[48px] inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl bg-[var(--primary)] hover:bg-[var(--primary-hover)] text-[var(--primary-foreground)] font-bold text-sm transition-transform duration-150 active:scale-[0.98]"
+              onClick={() => onNavigateTab('video_transcripts')}
+              className="min-h-[48px] inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-sm transition-transform duration-150 active:scale-[0.98] cursor-pointer"
             >
-              <FilePlus2 size={18} />
-              <span>ثبت و انتشار اثر جدید</span>
+              <Video size={18} />
+              <span>ویرایش و انتشار متون ۵۷۰ ویدیو</span>
+            </button>
+
+            <button
+              type="button"
+              onClick={() => onNavigateTab('photo_dam')}
+              className="min-h-[44px] inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl bg-[var(--primary)] hover:bg-[var(--primary-hover)] text-[var(--primary-foreground)] font-bold text-sm transition-colors cursor-pointer"
+            >
+              <Images size={17} />
+              <span>بانک ۹۹۲ عکس Flickr و گالری‌ها</span>
             </button>
 
             <button
               type="button"
               onClick={() => onNavigateTab('artwork_voice')}
-              className="min-h-[44px] inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl bg-amber-500/15 hover:bg-amber-500/25 border border-amber-500/40 text-amber-900 dark:text-amber-200 font-bold text-sm transition-colors"
+              className="min-h-[44px] inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl bg-amber-500/15 hover:bg-amber-500/25 border border-amber-500/40 text-amber-900 dark:text-amber-200 font-bold text-sm transition-colors cursor-pointer"
             >
               <Mic size={17} className="text-amber-600 dark:text-amber-400" />
               <span>ضبط پیام صوتی خط‌نقاشی‌ها (نامحدود)</span>
@@ -118,11 +130,11 @@ export function StudioOverview({
 
             <button
               type="button"
-              onClick={() => onNavigateTab('translations')}
-              className="min-h-[44px] inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl bg-[var(--surface-sunken)] hover:bg-[var(--primary-light)] border border-[var(--border-medium)] text-[var(--foreground)] font-bold text-sm transition-colors"
+              onClick={() => onNavigateTab('create')}
+              className="min-h-[44px] inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl bg-[var(--surface-sunken)] hover:bg-[var(--primary-light)] border border-[var(--border-medium)] text-[var(--foreground)] font-bold text-sm transition-colors cursor-pointer"
             >
-              <Languages size={17} className="text-[var(--primary)]" />
-              <span>بررسی و ویرایش ترجمه‌ها</span>
+              <FilePlus2 size={17} className="text-[var(--primary)]" />
+              <span>ثبت و انتشار اثر جدید</span>
             </button>
           </div>
         </div>
@@ -279,10 +291,10 @@ export function StudioOverview({
                   </span>
                   <button
                     type="button"
-                    onClick={() => onNavigateTab('enrich')}
+                    onClick={() => onNavigateTab('video_transcripts')}
                     className="text-[11px] hover:underline cursor-pointer"
                   >
-                    مدیریت متن ویدیوها ←
+                    باز کردن استودیوی ویرایش و انتشار متون ←
                   </button>
                 </div>
                 <ul className="space-y-1.5 text-xs">

@@ -619,20 +619,22 @@ export function PaginatedVideosGrid({ videos, locale }: PaginatedVideosGridProps
             />
           </div>
 
-          <button
-            type="button"
-            onClick={() => {
-              setOnlyTranscript((v) => !v);
-              setPage(1);
-            }}
-            className={`px-3.5 py-2 rounded-xl text-xs font-bold border transition-colors cursor-pointer shrink-0 ${
-              onlyTranscript
-                ? 'bg-[var(--primary)] text-[var(--primary-foreground)] border-transparent'
-                : 'bg-[var(--surface-card)] text-[var(--foreground)] border-[var(--border-subtle)]'
-            }`}
-          >
-            {tx('دارای متن پیاده‌شده', 'Avec transcription', 'With Transcript')}
-          </button>
+          {videos.some((vid) => (vid.translations || []).some((t) => Boolean(t.transcript_markdown))) && (
+            <button
+              type="button"
+              onClick={() => {
+                setOnlyTranscript((v) => !v);
+                setPage(1);
+              }}
+              className={`px-3.5 py-2 rounded-xl text-xs font-bold border transition-colors cursor-pointer shrink-0 ${
+                onlyTranscript
+                  ? 'bg-[var(--primary)] text-[var(--primary-foreground)] border-transparent'
+                  : 'bg-[var(--surface-card)] text-[var(--foreground)] border-[var(--border-subtle)]'
+              }`}
+            >
+              {tx('دارای متن پیاده‌شده', 'Avec transcription', 'With Transcript')}
+            </button>
+          )}
         </div>
 
         {topThemes.length > 0 && (

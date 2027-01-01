@@ -8,6 +8,7 @@ interface ArtworkVoiceGuidePlayerProps {
   messages: ArtworkVoiceMessage[];
   activePlateId?: string | null;
   activePlateUrl?: string | null;
+  activePhotoAssetId?: string | null;
   artworkTitle: string;
   locale: Locale;
 }
@@ -29,6 +30,7 @@ export function ArtworkVoiceGuidePlayer({
   messages,
   activePlateId,
   activePlateUrl,
+  activePhotoAssetId,
   artworkTitle,
   locale,
 }: ArtworkVoiceGuidePlayerProps) {
@@ -36,25 +38,26 @@ export function ArtworkVoiceGuidePlayer({
   const isFr = locale === 'fr';
   const tx = (fa: string, fr: string, en: string) => (isFa ? fa : isFr ? fr : en);
 
-  // Resolve plate-specific messages first, followed by series-level messages
+  // Resolve plate-specific messages (including Cross-Gallery DAM photoAssetId inheritance) first, followed by series-level messages
   const resolvedMessages = useMemo(() => {
     const plateMatches = messages.filter(
       (m) =>
-        (activePlateId && m.plateId === activePlateId) ||
+        (activePhotoAssetId && m.photoAssetId === activePhotoAssetId) ||
+        (activePlateId && String(m.plateId) === String(activePlateId)) ||
         (activePlateUrl && m.plateImageUrl === activePlateUrl)
     );
-    const seriesMatches = messages.filter((m) => !m.plateId && !m.plateImageUrl);
+    const seriesMatches = messages.filter((m) => !m.plateId && !m.plateImageUrl && !m.photoAssetId);
     const combined = [...plateMatches, ...seriesMatches];
     // Prioritize current site locale first inside each tier
     return combined.sort((a, b) => {
-      const aPlate = Boolean(a.plateId || a.plateImageUrl) ? 0 : 1;
-      const bPlate = Boolean(b.plateId || b.plateImageUrl) ? 0 : 1;
+      const aPlate = Boolean(a.plateId || a.plateImageUrl || a.photoAssetId) ? 0 : 1;
+      const bPlate = Boolean(b.plateId || b.plateImageUrl || b.photoAssetId) ? 0 : 1;
       if (aPlate !== bPlate) return aPlate - bPlate;
       const aLoc = a.locale === locale ? 0 : 1;
       const bLoc = b.locale === locale ? 0 : 1;
       return aLoc - bLoc;
     });
-  }, [messages, activePlateId, activePlateUrl, locale]);
+  }, [messages, activePlateId, activePlateUrl, activePhotoAssetId, locale]);
 
   const [selectedId, setSelectedId] = useState<string>(resolvedMessages[0]?.id || '');
   const [isPlaying, setIsPlaying] = useState(false);

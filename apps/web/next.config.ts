@@ -66,6 +66,26 @@ const nextConfig: NextConfig = {
         hostname: 'i.ytimg.com',
         pathname: '/vi/**',
       },
+      {
+        protocol: 'https',
+        hostname: 'live.staticflickr.com',
+        pathname: '/**',
+      },
+      {
+        protocol: 'https',
+        hostname: '*.staticflickr.com',
+        pathname: '/**',
+      },
+      {
+        protocol: 'https',
+        hostname: '*.public.blob.vercel-storage.com',
+        pathname: '/**',
+      },
+      {
+        protocol: 'https',
+        hostname: '*.r2.dev',
+        pathname: '/**',
+      },
     ],
   },
 
@@ -112,7 +132,7 @@ const nextConfig: NextConfig = {
                 ? "script-src 'self' 'unsafe-inline' https://js.stripe.com"
                 : "script-src 'self' 'unsafe-inline' 'unsafe-eval' https://js.stripe.com",
               "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://cdn.jsdelivr.net",
-              "img-src 'self' data: blob: https://admin.makaremi.com https://iiif.makaremi.com https://www.makaremi.com https://makaremi.com http://www.makaremi.com https://i.ytimg.com https://hassanmakaremi.com https://www.hassanmakaremi.com",
+              "img-src 'self' data: blob: https://admin.makaremi.com https://iiif.makaremi.com https://www.makaremi.com https://makaremi.com http://www.makaremi.com https://i.ytimg.com https://hassanmakaremi.com https://www.hassanmakaremi.com https://live.staticflickr.com https://*.staticflickr.com https://*.public.blob.vercel-storage.com https://*.r2.dev",
               "font-src 'self' data: https://fonts.gstatic.com https://cdn.jsdelivr.net",
               "connect-src 'self' https://admin.makaremi.com https://iiif.makaremi.com https://api.stripe.com https://checkout.stripe.com https://blob.vercel-storage.com https://*.public.blob.vercel-storage.com",
               "frame-src 'self' https://www.youtube-nocookie.com https://player.vimeo.com https://js.stripe.com https://checkout.stripe.com https://hooks.stripe.com",

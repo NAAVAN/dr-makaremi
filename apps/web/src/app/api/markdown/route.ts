@@ -165,7 +165,7 @@ export async function GET(request: NextRequest) {
         markdown += `**YouTube:** https://www.youtube.com/watch?v=${video.youtube_video_id}\n`;
       }
       markdown += `\n## Description\n${trans?.description || ''}\n\n`;
-      if (trans?.transcript_markdown) {
+      if (video.transcript_publish_status === 'published' && trans?.transcript_markdown) {
         markdown += `## Full Transcript\n${trans.transcript_markdown}\n`;
       }
     }
